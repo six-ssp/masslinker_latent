@@ -1,0 +1,9 @@
+sample_id,study_id,subject_id,polarity,encoded_path,label,split
+studyA_subject001_pos,studyA,subject001,positive,/cloud/encoded/studyA/positive/run001/run001.xlsx,case,train
+studyA_subject001_neg,studyA,subject001,negative,/cloud/encoded/studyA/negative/run001/run001.xlsx,case,train
+studyA_subject002_pos,studyA,subject002,positive,/cloud/encoded/studyA/positive/run002/run002.xlsx,control,train
+studyA_subject003_pos,studyA,subject003,positive,/cloud/encoded/studyA/positive/run003/run003.xlsx,case,val
+studyA_subject004_pos,studyA,subject004,positive,/cloud/encoded/studyA/positive/run004/run004.xlsx,control,val
+studyA_subject005_pos,studyA,subject005,positive,/cloud/encoded/studyA/positive/run005/run005.xlsx,case,test
+studyA_subject006_pos,studyA,subject006,positive,/cloud/encoded/studyA/positive/run006/run006.xlsx,control,test
+

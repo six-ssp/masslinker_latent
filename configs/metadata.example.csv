@@ -1,0 +1,3 @@
+sample_id,organism,sample_material,assay_description
+EXAMPLE_ONLY_001,Homo sapiens,serum,untargeted liquid chromatography mass spectrometry
+EXAMPLE_ONLY_002,Homo sapiens,plasma,非靶向液相色谱质谱分析

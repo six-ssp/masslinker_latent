@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "masslinker-latent"
+version = "0.1.0"
+description = "Pathway-aware MassLinker representation learning and linear evaluation"
+requires-python = ">=3.10"
+dependencies = ["torch>=2.3", "numpy>=1.24", "openpyxl>=3.1", "scikit-learn>=1.3"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+masslinker = "masslinker_latent.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["masslinker_latent*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
