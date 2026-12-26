@@ -1,0 +1,7 @@
+field,split,studies,varying,sources,nonconstant_sources
+age,train,13,13,2932,2932
+sex,train,3,3,486,486
+gender,train,17,17,3327,3327
+age,val,4,4,1089,1089
+sex,val,0,0,0,0
+gender,val,5,4,1117,401

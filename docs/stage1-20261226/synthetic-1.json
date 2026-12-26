@@ -1,0 +1,47 @@
+{
+  "schema_version": "spectral_evidence_card_v1",
+  "sample_id": "synthetic-1",
+  "synthetic": true,
+  "scope": "synthetic_interface_only",
+  "acquisition": {
+    "medium": "serum",
+    "polarity": "positive",
+    "reference_mode": "single_spectrum"
+  },
+  "quality_control": {
+    "raw_fitted_windows": 100,
+    "retained_windows_in_P": 100,
+    "retention_ratio": 1.0,
+    "min_nonzero_peak_intensity": null,
+    "median_neighbors_per_pathway": 0.0,
+    "ood_flags": []
+  },
+  "quantitative_assessment": {
+    "model_id": "gate_v1",
+    "research_margin": 0.0,
+    "source_fold_percentile": null,
+    "confidence_tier": "low",
+    "abstain_recommended": true,
+    "disclaimer": "仅供研究和接口测试。评分不代表患病概率，不能用于诊断。邻窗差异不等于代谢物浓度或通路活性。遮挡差值只反映模型敏感性，不能推断因果。"
+  },
+  "pathway_evidence_top_k": [
+    {
+      "pathway_index": 0,
+      "kegg_id": "hsa00010",
+      "pathway_name": "Glycolysis / Gluconeogenesis - Homo sapiens (human)",
+      "fitted_member_windows": 4,
+      "valid_member_windows": 8,
+      "qualified_neighbor_windows": 6,
+      "support_score": 0.5,
+      "relative_area_vs_local_neighbors": 0.25,
+      "relative_width_vs_local_neighbors": -0.125,
+      "model_occlusion_delta": 0.01,
+      "evidence_level": "candidate_mz_window_only_not_confirmed_metabolite"
+    }
+  ],
+  "occlusion_convention": "unmasked_gate_margin_minus_masked_gate_margin",
+  "comparison_reference": "full_in_spectrum",
+  "pathway_index_origin": 0,
+  "secondary_reference": "same_spectrum_train_supported_neighbors",
+  "notice": "纯合成占位值，无真实标本、预测或统计来源。只验证字段、正负方向和拒答流程。"
+}

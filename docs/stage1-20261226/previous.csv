@@ -1,0 +1,8 @@
+study,in154,full_split,acquisitions,old_mixed_train_same_raw,selected_assay_rows,conversion_rows,catalog_ids,code_files,history
+ST001705,False,,0,,0,0,,0,no_match_in_checked_sources
+MTBLS3838,False,,0,,0,0,,11,duplicate_archive_audit_and_postoperative_pilot
+MTBLS1122,False,,0,,0,0,Sheet1!A341;Class2!A16,0,catalog_only_in_checked_sources
+MTBLS3444,True,train,522,0,551,551,Sheet1!A587;Class1!A82,55,full_pretraining
+MTBLS2521,False,,0,,0,0,,0,no_match_in_checked_sources
+MTBLS6039,False,,0,,160,160,Sheet1!A734;Class1!A99,17,prior_QA_holdout_and_clinical_geometry_audit
+MTBLS8764,True,train,2447,2447,2448,2448,Sheet1!A866;Class1!A118,2,full_pretraining
