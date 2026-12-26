@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="420" viewBox="0 0 1100 420">
+<rect width="1100" height="420" rx="16" fill="#F5F8FB"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#142942">
+<rect x="18" y="18" rx="13" width="523" height="384" fill="white"/>
+<text x="41" y="61" font-size="24" fill="#132D46" font-weight="700" text-anchor="start">隐藏窗重建 · MSE 越低越好</text>
+<text x="41" y="94" font-size="17" fill="#54657A" font-weight="400" text-anchor="start">固定遮挡 · 14,335 张有效验证谱</text>
+<text x="41" y="141" font-size="18" fill="#64758D" font-weight="500" text-anchor="start">恒预测零偏差</text>
+<rect x="181" y="123" width="221.51" height="24" rx="4" fill="#64758D"/>
+<text x="518" y="141" font-size="18" fill="#64758D" font-weight="600" text-anchor="end">0.76973</text>
+<text x="41" y="199" font-size="18" fill="#64758D" font-weight="500" text-anchor="start">只保留支持</text>
+<rect x="181" y="181" width="221.18" height="24" rx="4" fill="#64758D"/>
+<text x="518" y="199" font-size="18" fill="#64758D" font-weight="600" text-anchor="end">0.76858</text>
+<text x="41" y="257" font-size="18" fill="#64758D" font-weight="500" text-anchor="start">同窗换值</text>
+<rect x="181" y="239" width="211.89" height="24" rx="4" fill="#64758D"/>
+<text x="518" y="257" font-size="18" fill="#64758D" font-weight="600" text-anchor="end">0.73629</text>
+<text x="41" y="315" font-size="18" fill="#008170" font-weight="700" text-anchor="start">真实可见值</text>
+<rect x="181" y="297" width="188.90" height="24" rx="4" fill="#008170"/>
+<text x="518" y="315" font-size="18" fill="#008170" font-weight="600" text-anchor="end">0.65641</text>
+<path d="M181 114v218h259" fill="none" stroke="#A3B3C5"/>
+<text x="181" y="358" font-size="15" fill="#556579" font-weight="400" text-anchor="middle">0</text>
+<text x="440" y="358" font-size="15" fill="#556579" font-weight="400" text-anchor="middle">0.9</text>
+<text x="41" y="387" font-size="16" fill="#54657A" font-weight="400" text-anchor="start">前三种对照均不改变本谱的评分位置</text>
+<rect x="559" y="18" rx="13" width="523" height="384" fill="white"/>
+<text x="582" y="61" font-size="24" fill="#132D46" font-weight="700" text-anchor="start">跨极性同源检索 · MRR 越高越好</text>
+<text x="582" y="94" font-size="17" fill="#54657A" font-weight="400" text-anchor="start">26 项研究 · 3,204 个登记来源</text>
+<text x="582" y="141" font-size="18" fill="#64758D" font-weight="500" text-anchor="start">直接逐窗两项</text>
+<rect x="722" y="123" width="221.14" height="24" rx="4" fill="#64758D"/>
+<text x="1059" y="141" font-size="18" fill="#64758D" font-weight="600" text-anchor="end">0.12807</text>
+<text x="582" y="199" font-size="18" fill="#64758D" font-weight="500" text-anchor="start">随机初始</text>
+<rect x="722" y="181" width="152.15" height="24" rx="4" fill="#64758D"/>
+<text x="1059" y="199" font-size="18" fill="#64758D" font-weight="600" text-anchor="end">0.08812</text>
+<text x="582" y="257" font-size="18" fill="#64758D" font-weight="500" text-anchor="start">通路监督首轮</text>
+<rect x="722" y="239" width="134.81" height="24" rx="4" fill="#64758D"/>
+<text x="1059" y="257" font-size="18" fill="#64758D" font-weight="600" text-anchor="end">0.07808</text>
+<text x="582" y="315" font-size="18" fill="#008170" font-weight="700" text-anchor="start">逐窗监督首轮</text>
+<rect x="722" y="297" width="99.75" height="24" rx="4" fill="#008170"/>
+<text x="1059" y="315" font-size="18" fill="#008170" font-weight="600" text-anchor="end">0.05777</text>
+<path d="M722 114v218h259" fill="none" stroke="#A3B3C5"/>
+<text x="722" y="358" font-size="15" fill="#556579" font-weight="400" text-anchor="middle">0</text>
+<text x="981" y="358" font-size="15" fill="#556579" font-weight="400" text-anchor="middle">0.15</text>
+<text x="582" y="387" font-size="16" fill="#54657A" font-weight="400" text-anchor="start">两种训练从相同初值开始，均保留 256 条通路</text>
+</g>
+</svg>
