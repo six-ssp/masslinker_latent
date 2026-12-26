@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="482" viewBox="0 0 1080 482" role="img" aria-label="删窗和恢复两组相对原逐通路首轮的配对差值与95%区间">
+<rect width="1080" height="482" fill="#f7fafc"/>
+<g font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif">
+<text x="28" y="40" font-size="25" fill="#152f44" font-weight="700" text-anchor="start">同谱检索的进步能否带到跨研究分类？</text>
+<text x="28" y="71" font-size="16" fill="#405b70" font-weight="400" text-anchor="start">每项均为候选减原首轮。点是配对差，横线是 5,000 次配对重抽的 95% 区间。</text>
+<circle cx="805" cy="36" r="5.5" fill="#007873" stroke="white" stroke-width="1"/>
+<text x="820" y="42" font-size="16" fill="#007873" font-weight="700" text-anchor="start">删成员窗</text>
+<circle cx="936" cy="36" r="5.5" fill="#86421b" stroke="white" stroke-width="1"/>
+<text x="951" y="42" font-size="16" fill="#86421b" font-weight="700" text-anchor="start">恢复弱化谱</text>
+<rect x="26" y="93" width="501" height="330" rx="10" fill="#ffffff"/>
+<text x="42" y="125" font-size="18" fill="#152f44" font-weight="700" text-anchor="start">首位命中率差（百分点）</text>
+<line x1="128" y1="145" x2="128" y2="385" stroke="#dfebef" stroke-width="1"/>
+<text x="128" y="407" font-size="13" fill="#405b70" font-weight="400" text-anchor="middle">-5</text>
+<line x1="172" y1="145" x2="172" y2="385" stroke="#6f8393" stroke-width="1.8"/>
+<text x="172" y="407" font-size="13" fill="#405b70" font-weight="400" text-anchor="middle">0</text>
+<line x1="216" y1="145" x2="216" y2="385" stroke="#dfebef" stroke-width="1"/>
+<text x="216" y="407" font-size="13" fill="#405b70" font-weight="400" text-anchor="middle">5</text>
+<line x1="260" y1="145" x2="260" y2="385" stroke="#dfebef" stroke-width="1"/>
+<text x="260" y="407" font-size="13" fill="#405b70" font-weight="400" text-anchor="middle">10</text>
+<line x1="304" y1="145" x2="304" y2="385" stroke="#dfebef" stroke-width="1"/>
+<text x="304" y="407" font-size="13" fill="#405b70" font-weight="400" text-anchor="middle">15</text>
+<line x1="348" y1="145" x2="348" y2="385" stroke="#dfebef" stroke-width="1"/>
+<text x="348" y="407" font-size="13" fill="#405b70" font-weight="400" text-anchor="middle">20</text>
+<line x1="392" y1="145" x2="392" y2="385" stroke="#dfebef" stroke-width="1"/>
+<text x="392" y="407" font-size="13" fill="#405b70" font-weight="400" text-anchor="middle">25</text>
+<line x1="436" y1="145" x2="436" y2="385" stroke="#dfebef" stroke-width="1"/>
+<text x="436" y="407" font-size="13" fill="#405b70" font-weight="400" text-anchor="middle">30</text>
+<text x="40" y="207" font-size="15" fill="#152f44" font-weight="500" text-anchor="start">同极性删窗</text>
+<line x1="368.259" y1="190" x2="403.026" y2="190" stroke="#007873" stroke-width="2.5"/>
+<circle cx="389.459" cy="190" r="5.5" fill="#007873" stroke="white" stroke-width="1"/>
+<text x="511" y="195" font-size="15" fill="#007873" font-weight="600" text-anchor="end">+24.71</text>
+<line x1="327.683" y1="214" x2="354.141" y2="214" stroke="#86421b" stroke-width="2.5"/>
+<circle cx="342.974" cy="214" r="5.5" fill="#86421b" stroke="white" stroke-width="1"/>
+<text x="511" y="219" font-size="15" fill="#86421b" font-weight="600" text-anchor="end">+19.43</text>
+<text x="40" y="327" font-size="15" fill="#152f44" font-weight="500" text-anchor="start">跨极性</text>
+<line x1="169.147" y1="310" x2="174.797" y2="310" stroke="#007873" stroke-width="2.5"/>
+<circle cx="172.137" cy="310" r="5.5" fill="#007873" stroke="white" stroke-width="1"/>
+<text x="511" y="315" font-size="15" fill="#007873" font-weight="600" text-anchor="end">+0.02</text>
+<line x1="170.069" y1="334" x2="175.816" y2="334" stroke="#86421b" stroke-width="2.5"/>
+<circle cx="172.687" cy="334" r="5.5" fill="#86421b" stroke="white" stroke-width="1"/>
+<text x="511" y="339" font-size="15" fill="#86421b" font-weight="600" text-anchor="end">+0.08</text>
+<rect x="549" y="93" width="501" height="330" rx="10" fill="#ffffff"/>
+<text x="565" y="125" font-size="18" fill="#152f44" font-weight="700" text-anchor="start">跨研究 AUC 差</text>
+<line x1="651" y1="145" x2="651" y2="385" stroke="#dfebef" stroke-width="1"/>
+<text x="651" y="407" font-size="13" fill="#405b70" font-weight="400" text-anchor="middle">-0.30</text>
+<line x1="728" y1="145" x2="728" y2="385" stroke="#dfebef" stroke-width="1"/>
+<text x="728" y="407" font-size="13" fill="#405b70" font-weight="400" text-anchor="middle">-0.20</text>
+<line x1="805" y1="145" x2="805" y2="385" stroke="#dfebef" stroke-width="1"/>
+<text x="805" y="407" font-size="13" fill="#405b70" font-weight="400" text-anchor="middle">-0.10</text>
+<line x1="882" y1="145" x2="882" y2="385" stroke="#6f8393" stroke-width="1.8"/>
+<text x="882" y="407" font-size="13" fill="#405b70" font-weight="400" text-anchor="middle">0</text>
+<line x1="959" y1="145" x2="959" y2="385" stroke="#dfebef" stroke-width="1"/>
+<text x="959" y="407" font-size="13" fill="#405b70" font-weight="400" text-anchor="middle">0.10</text>
+<text x="563" y="178" font-size="15" fill="#152f44" font-weight="500" text-anchor="start">七研究</text>
+<line x1="832.412" y1="161" x2="902.097" y2="161" stroke="#007873" stroke-width="2.5"/>
+<circle cx="866.865" cy="161" r="5.5" fill="#007873" stroke="white" stroke-width="1"/>
+<text x="1034" y="166" font-size="15" fill="#007873" font-weight="600" text-anchor="end">-0.0197</text>
+<line x1="867.991" y1="185" x2="909.289" y2="185" stroke="#86421b" stroke-width="2.5"/>
+<circle cx="888.262" cy="185" r="5.5" fill="#86421b" stroke="white" stroke-width="1"/>
+<text x="1034" y="190" font-size="15" fill="#86421b" font-weight="600" text-anchor="end">+0.0081</text>
+<text x="563" y="238" font-size="15" fill="#152f44" font-weight="500" text-anchor="start">天津晚批</text>
+<line x1="677.385" y1="221" x2="916.103" y2="221" stroke="#007873" stroke-width="2.5"/>
+<circle cx="795.846" cy="221" r="5.5" fill="#007873" stroke="white" stroke-width="1"/>
+<text x="1034" y="226" font-size="15" fill="#007873" font-weight="600" text-anchor="end">-0.1119</text>
+<line x1="766.231" y1="245" x2="960.077" y2="245" stroke="#86421b" stroke-width="2.5"/>
+<circle cx="863.154" cy="245" r="5.5" fill="#86421b" stroke="white" stroke-width="1"/>
+<text x="1034" y="250" font-size="15" fill="#86421b" font-weight="600" text-anchor="end">-0.0245</text>
+<text x="563" y="298" font-size="15" fill="#152f44" font-weight="500" text-anchor="start">杭州血浆</text>
+<line x1="792.98" y1="281" x2="965.403" y2="281" stroke="#007873" stroke-width="2.5"/>
+<circle cx="880.369" cy="281" r="5.5" fill="#007873" stroke="white" stroke-width="1"/>
+<text x="1034" y="286" font-size="15" fill="#007873" font-weight="600" text-anchor="end">-0.0021</text>
+<line x1="785.61" y1="305" x2="914.974" y2="305" stroke="#86421b" stroke-width="2.5"/>
+<circle cx="850.234" cy="305" r="5.5" fill="#86421b" stroke="white" stroke-width="1"/>
+<text x="1034" y="310" font-size="15" fill="#86421b" font-weight="600" text-anchor="end">-0.0413</text>
+<text x="563" y="358" font-size="15" fill="#152f44" font-weight="500" text-anchor="start">乳腺四队</text>
+<line x1="811.517" y1="341" x2="916.08" y2="341" stroke="#007873" stroke-width="2.5"/>
+<circle cx="864.338" cy="341" r="5.5" fill="#007873" stroke="white" stroke-width="1"/>
+<text x="1034" y="346" font-size="15" fill="#007873" font-weight="600" text-anchor="end">-0.0229</text>
+<line x1="824.302" y1="365" x2="902.115" y2="365" stroke="#86421b" stroke-width="2.5"/>
+<circle cx="863.88" cy="365" r="5.5" fill="#86421b" stroke="white" stroke-width="1"/>
+<text x="1034" y="370" font-size="15" fill="#86421b" font-weight="600" text-anchor="end">-0.0235</text>
+<text x="28" y="458" font-size="15" fill="#405b70" font-weight="400" text-anchor="start">左图按研究整组重抽。右图按冻结的留出预测重抽。两个面板使用不同单位，零线右侧表示高于原首轮。</text>
+</g>
+</svg>
