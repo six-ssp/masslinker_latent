@@ -1,6 +1,6 @@
 # MassLinker-FM 十轮结果与下一步判断
 
-[统一标尺](reply-phase0-baseline-20261226.md) · [结构与训练目标](fm-prototype-20261226.md) · [原首轮及条件流](fm-results-20261226.md) · [原生矩辅助](fm-native-auxiliary-20261227.md) · [跨极性配对](fm-pairing-20261227.md)
+[统一标尺](reply-phase0-baseline-20261226.md) · [结构与训练目标](fm-prototype-20261226.md) · [原首轮及条件流](fm-results-20261226.md) · [原生矩辅助](fm-native-auxiliary-20261227.md) · [跨极性配对](fm-pairing-20261227.md) · [成员信息与运行顺序](fm-members-order-20261227.md)
 
 **重建更准，跨研究癌症分类没有同步改善。** 用验证损失选中的第 10 轮，七研究单谱 AUC 为 0.5239，ACC 为 50.10%。与第 1 轮的 AUC 差异区间跨零，ACC 低 4.04 个百分点。模型在同谱模拟删窗上提升较明显，真实跨极性首位命中率仍不到 1%。
 
