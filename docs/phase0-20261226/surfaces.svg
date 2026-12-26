@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 436" width="1140" height="436" role="img" aria-label="四个评测面的单谱结果">
-<rect width="1140" height="436" fill="white"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 544" width="1140" height="544" role="img" aria-label="四个评测面的单谱结果">
+<rect width="1140" height="544" fill="white"/>
 <g font-family="system-ui, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
 <text x="25" y="39" font-size="24" fill="#152e44" font-weight="680" text-anchor="start">四个评测面 · 同一列内比较单谱表现</text>
 <text x="26" y="71" font-size="16" fill="#526d82" font-weight="400" text-anchor="start">每格是 AUC / ACC。短线连接本行 AUC 与原窗 ML，向右表示 AUC 更高。</text>
@@ -94,6 +94,49 @@
 <line x1="1020.46" y1="330" x2="1001.44" y2="330" stroke="#b04926" stroke-width="3" stroke-linecap="round"/>
 <line x1="1020.46" y1="326" x2="1020.46" y2="334" stroke="#526d82" stroke-width="1.4" stroke-linecap="round"/>
 <circle cx="1001.44" cy="330" r="4.5" fill="#b04926" stroke="white" stroke-width="1.5"/>
-<text x="26" y="367" font-size="15" fill="#526d82" font-weight="400" text-anchor="start">原窗 ML 在每个评测面按相应协议确定。乳腺列用同一正极性输入，历史原生矩另列。</text>
-<text x="26" y="390" font-size="15" fill="#526d82" font-weight="400" text-anchor="start">七研究和乳腺四队分别按人数加权。各列不能相加。颜色仅反映 AUC 方向，不代表显著性。</text>
+<rect x="23" y="346" width="1095" height="51" fill="#f1f5f8"/>
+<text x="35" y="377" font-size="17" fill="#152e44" font-weight="500" text-anchor="start">FM · 质控对比</text>
+<text x="302" y="370" font-size="17" fill="#152e44" font-weight="520" text-anchor="middle">0.5347  /  48.83%</text>
+<line x1="218.00" y1="384" x2="386.00" y2="384" stroke="#d7e3eb" stroke-width="2" stroke-linecap="round"/>
+<line x1="302.44" y1="384" x2="294.65" y2="384" stroke="#b04926" stroke-width="3" stroke-linecap="round"/>
+<line x1="302.44" y1="380" x2="302.44" y2="388" stroke="#526d82" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="294.65" cy="384" r="4.5" fill="#b04926" stroke="white" stroke-width="1.5"/>
+<text x="536" y="370" font-size="17" fill="#152e44" font-weight="520" text-anchor="middle">0.5688  /  59.32%</text>
+<line x1="452.00" y1="384" x2="620.00" y2="384" stroke="#d7e3eb" stroke-width="2" stroke-linecap="round"/>
+<line x1="582.49" y1="384" x2="545.01" y2="384" stroke="#b04926" stroke-width="3" stroke-linecap="round"/>
+<line x1="582.49" y1="380" x2="582.49" y2="388" stroke="#526d82" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="545.01" cy="384" r="4.5" fill="#b04926" stroke="white" stroke-width="1.5"/>
+<text x="770" y="370" font-size="17" fill="#152e44" font-weight="520" text-anchor="middle">0.5170  /  50.50%</text>
+<line x1="686.00" y1="384" x2="854.00" y2="384" stroke="#d7e3eb" stroke-width="2" stroke-linecap="round"/>
+<line x1="818.66" y1="384" x2="754.17" y2="384" stroke="#b04926" stroke-width="3" stroke-linecap="round"/>
+<line x1="818.66" y1="380" x2="818.66" y2="388" stroke="#526d82" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="754.17" cy="384" r="4.5" fill="#b04926" stroke="white" stroke-width="1.5"/>
+<text x="1004" y="370" font-size="17" fill="#152e44" font-weight="520" text-anchor="middle">0.3565  /  46.26%</text>
+<line x1="920.00" y1="384" x2="1088.00" y2="384" stroke="#d7e3eb" stroke-width="2" stroke-linecap="round"/>
+<line x1="1020.46" y1="384" x2="911.11" y2="384" stroke="#b04926" stroke-width="3" stroke-linecap="round"/>
+<line x1="1020.46" y1="380" x2="1020.46" y2="388" stroke="#526d82" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="911.11" cy="384" r="4.5" fill="#b04926" stroke="white" stroke-width="1.5"/>
+<text x="35" y="431" font-size="17" fill="#152e44" font-weight="500" text-anchor="start">FM · 逐通路对比</text>
+<text x="302" y="424" font-size="17" fill="#152e44" font-weight="520" text-anchor="middle">0.5203  /  54.14%</text>
+<line x1="218.00" y1="438" x2="386.00" y2="438" stroke="#d7e3eb" stroke-width="2" stroke-linecap="round"/>
+<line x1="302.44" y1="438" x2="287.74" y2="438" stroke="#b04926" stroke-width="3" stroke-linecap="round"/>
+<line x1="302.44" y1="434" x2="302.44" y2="442" stroke="#526d82" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="287.74" cy="438" r="4.5" fill="#b04926" stroke="white" stroke-width="1.5"/>
+<text x="536" y="424" font-size="17" fill="#152e44" font-weight="520" text-anchor="middle">0.5245  /  52.54%</text>
+<line x1="452.00" y1="438" x2="620.00" y2="438" stroke="#d7e3eb" stroke-width="2" stroke-linecap="round"/>
+<line x1="582.49" y1="438" x2="523.75" y2="438" stroke="#b04926" stroke-width="3" stroke-linecap="round"/>
+<line x1="582.49" y1="434" x2="582.49" y2="442" stroke="#526d82" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="523.75" cy="438" r="4.5" fill="#b04926" stroke="white" stroke-width="1.5"/>
+<text x="770" y="424" font-size="17" fill="#152e44" font-weight="520" text-anchor="middle">0.5797  /  55.05%</text>
+<line x1="686.00" y1="438" x2="854.00" y2="438" stroke="#d7e3eb" stroke-width="2" stroke-linecap="round"/>
+<line x1="818.66" y1="438" x2="784.25" y2="438" stroke="#b04926" stroke-width="3" stroke-linecap="round"/>
+<line x1="818.66" y1="434" x2="818.66" y2="442" stroke="#526d82" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="784.25" cy="438" r="4.5" fill="#b04926" stroke="white" stroke-width="1.5"/>
+<text x="1004" y="424" font-size="17" fill="#152e44" font-weight="520" text-anchor="middle">0.4571  /  50.29%</text>
+<line x1="920.00" y1="438" x2="1088.00" y2="438" stroke="#d7e3eb" stroke-width="2" stroke-linecap="round"/>
+<line x1="1020.46" y1="438" x2="959.41" y2="438" stroke="#b04926" stroke-width="3" stroke-linecap="round"/>
+<line x1="1020.46" y1="434" x2="1020.46" y2="442" stroke="#526d82" stroke-width="1.4" stroke-linecap="round"/>
+<circle cx="959.41" cy="438" r="4.5" fill="#b04926" stroke="white" stroke-width="1.5"/>
+<text x="26" y="475" font-size="15" fill="#526d82" font-weight="400" text-anchor="start">原窗 ML 在每个评测面按相应协议确定。乳腺列用同一正极性输入，历史原生矩另列。</text>
+<text x="26" y="498" font-size="15" fill="#526d82" font-weight="400" text-anchor="start">七研究和乳腺四队分别按人数加权。各列不能相加。颜色仅反映 AUC 方向，不代表显著性。</text>
 </g></svg>
