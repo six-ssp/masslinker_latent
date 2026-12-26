@@ -130,7 +130,8 @@ std::unordered_map<std::string, Compound> DataLoader::build_compound_map(const s
 }
 
 void DataLoader::adjust_mz_for_polarity(std::vector<Compound>& compounds, const std::string& polarity) {
-    const double proton_mass = 1.007825;
+    // Mass shift for a singly charged [M+H]+ or [M-H]- ion, in u.
+    constexpr double proton_mass = 1.0072764665789;
     
     if (polarity == "positive") {
         for (auto& c : compounds) {

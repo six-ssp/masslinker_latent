@@ -12,3 +12,9 @@ else()
   target_compile_options(msi_linker PRIVATE -O2)
 endif()
 
+include(CTest)
+if(BUILD_TESTING)
+  add_executable(test_polarity test_polarity.cpp data_loader.cpp)
+  add_test(NAME encoder_polarity COMMAND test_polarity)
+endif()
+
