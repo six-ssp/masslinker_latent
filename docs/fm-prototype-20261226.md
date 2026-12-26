@@ -48,3 +48,27 @@
 首轮固定 1000 版作为对照，CPU、批量上限 64、种子 20261226、AdamW 峰值学习率 0.0004、权重衰减 0.02、梯度范数上限 1。先测一次完整遍历与初值的差距。每 50 步原子保存断点，验证完整运行后才出轮末编码器。M1 统一读头直接展平 32,768 维，不接人工融合。同窗错配固定拟合位置与覆盖率，第九维近邻支持会随重算改变。七研究轻参照是排自身的同研究无标签敏感性试验，不能称作实物 QC。未达到准出条件，不启动语言模型。
 
 本地复核入口位于 `reports/phase0_baseline_20261226/` 下的 `bank/核验.md`、`m2/train.py`、`m2/verify.py`、`m2eval/运行.md` 与 `m2time/协议.md`。新增的逐通路对比和条件流模块分别位于 `fm/alignment/` 和 `fm/flow/`。加入两组测试后同一批 Python 回归共 89 项通过，既有单类别评估触发 48 条警告。
+
+## 逐通路对比和十轮续训的复现
+
+[逐通路训练入口](../masslinker_latent/fm/alignment/train.py)沿用上述本地张量约定。属性头仍分别读取三个质控向量。对比分支直接使用两侧有支持且未遮挡的具名通路，相关公式和临床读出见[首轮实验](fm-results-20261226.md)。为匹配对照初始化，模型保留旧投影层的参数位置，该层不参与逐通路训练。以下片段以已排除评测原件、已生成来源隔离目标和属性权重的 CPU 数据为前提。数据准备和断点持久化由调用方负责。
+
+```python
+import torch
+from masslinker_latent.fm.alignment.train import TokenPretraining, run_epoch
+
+torch.manual_seed(20261226)
+model = TokenPretraining(hsa, width=128, layers=4)
+optimizer = torch.optim.AdamW(model.parameters(), lr=0.0004, weight_decay=0.02)
+validation = []
+for epoch in range(1, 11):
+    train_log = run_epoch(model, bank, representatives, epoch, optimizer=optimizer)
+    val_log = run_epoch(model, bank, representatives, epoch)
+    validation.append((val_log["total"], epoch))
+    # Save the encoder for this epoch locally before continuing.
+best_loss, selected_epoch = min(validation)
+```
+
+第一轮单独预热与衰减，第 2 至 10 轮保持优化器状态并重启学习率调度，峰值上限 0.0002。训练按轮更换掩码和同源配对，验证重复使用相同的配对和掩码。每轮按锚点张数加权汇总。只根据验证总损失选轮，同值取最早的一轮。测试分数不参与此过程。
+
+[合成测试](../tests/test_fm_token_training.py)覆盖分区、正例、掩码、无可用负例、学习率边界和参数更新。连同既有回归共 96 项通过，单类别评估产生 48 条既有警告。另对照实际运行器核对十轮共 7,420 个训练批次及 224 个固定验证批次的索引。载入第 1 轮完整训练状态，重算 14,336 张验证谱，七个聚合量与日志最大绝对差为 0，总损失 1.28055454。此项验证覆盖首轮验证前向和十轮配对顺序，未重复整段训练。
