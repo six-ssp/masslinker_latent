@@ -2,14 +2,17 @@
 
 从血清或血浆质谱学习代谢表征，用同一标本的跨测法复测、同一人的跨访视检索和跨研究癌症分类检验表征保留的信息。项目用于方法研究，未经临床验证。
 
+**[阶段总结与结果分析 · 2026-12-26](docs/progress.md)**
+
+七项研究共 693 份标本。单谱通路模型的加权 AUC 为 **0.6737**，准确率为 **65.54%**。按每项研究的五份训练名单逐一比较，四项研究的两项指标都稳定超过七套传统机器学习对照。报告列出逐队列结果、额外验证、消融实验和局限。
+
 ## 代码入口
 
 | 路径 | 用途 |
 |---|---|
 | [encoder/src](encoder/src) | C++17 编码器。用径向基函数拟合信号窗口，输出权重、中心和宽度 |
-| [assets](assets) 与 [encoder/data](encoder/data) | 窗口、化合物候选及通路映射。候选关系不能直接确认化合物身份 |
 | [masslinker_latent](masslinker_latent) | 数据准备、通路编码器、自监督训练、读出与语言模块 |
-| [scripts](scripts) 与 [configs](configs) | 训练、评估、诊断脚本和示例配置 |
+| [scripts](scripts) | 基线评估、表征探针与信号诊断 |
 | [tests](tests) | 单元测试与集成测试 |
 
 ## 最小验证
@@ -27,14 +30,22 @@ CUDA_VISIBLE_DEVICES='' python -m pytest -q tests/test_model.py tests/test_data.
 ```bash
 cmake -S encoder/src -B encoder/build -DCMAKE_BUILD_TYPE=Release
 cmake --build encoder/build
+MASSLINKER_ENCODER="$PWD/encoder/build/msi_linker" CUDA_VISIBLE_DEVICES='' python -m pytest -q -rs
 ```
+
+编码器集成测试会在临时目录生成合成输入。缺少项目原始映射表时，测试套件会跳过一项可选的映射规模核验。
 
 ## 使用自己的数据
 
-先参考[标本清单](configs/manifest.example.csv)和[元数据示例](configs/metadata.example.csv)准备本地输入，再按各子命令的 `--help` 设置路径。模型预训练与疾病分类分开进行。分割数据时需把同一人的多份谱放进同一组。跨研究评估应留出整项研究，超参数和阈值只在允许的来源折中确定。
+按各子命令的 `--help` 指定路径。输入文件和训练配置由使用者在本地准备。
+
+1. 用 `schema --pathways … --compounds … --output …` 建立窗口与通路映射。两张表的必需列分别为 `kegg_id, compound_names` 和 `id, mz_min, mz_max`。候选映射不能直接确认化合物身份。
+2. `encode` 需要本地 `--encoder-data` 目录和上一步的 `--schema`。可参考[合成编码测试](tests/test_encode.py)了解输入格式。阈值诊断脚本另支持 `--compounds` 和 `--encoded-root`。
+3. `prepare` 读取的清单应包含 `sample_id, study_id, subject_id, polarity, encoded_path, label, split`。同一人的多份谱放进同一组。跨研究评估时留出整项研究，只用来源研究选择模型和阈值。
+4. `train` 和 `train-language` 均通过 `--config` 指定本地配置。可参考[训练测试](tests/test_training.py)了解最小用法。
 
 - [通路模型](masslinker_latent/model.py)与[训练代码](masslinker_latent/train.py)对应基础流程。
 - [拟合位置与曲线对比](masslinker_latent/observed_contrast.py)提供保留已拟合位置的窗内数值交换及对比损失，可单独在合成数据上验证。
 - [传统分类基线](scripts/baseline_controls.py)和[线性探针](scripts/probe_layers.py)用于检查表征质量。在同一份测试名单上比较排序能力和准确率。
 
-仓库只维护源码、测试、静态映射和示例配置。原始谱、受试者资料、运行记录、模型权重和内网部署设置均在本地维护。各研究的具体样本名单、分析归档和依赖历史标本的集成测试保留在原工作区。
+当前版本维护源码、测试和汇总报告。原始谱、通路映射、样本清单、逐例结果、运行配置和模型权重留在本地。公开测试验证基础流程，复现报告里的研究数值还需要相应的研究数据和本地实验流程。

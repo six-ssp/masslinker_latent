@@ -60,7 +60,7 @@ def parse_ms1(path, polarity):
 
 
 
-REPO = Path(__file__).resolve().parents[2]
+REPO = Path(__file__).resolve().parents[1]
 PROTON = 1.007825  # 与 C++ 一致
 THRESHOLDS = (1000.0, 100.0, 0.0)
 GROUP_THRESHOLDS = {'always_signal': 1000.0, 'gained@100': 100.0, 'gained@0': 0.0}
@@ -89,12 +89,13 @@ def unique_window_count(wins, compounds):
     return len({(lo, hi) for cid, lo, hi in wins if cid in compounds})
 
 
-def load_windows(polarity):
+def load_windows(polarity, compounds):
     wins = []
-    for row in csv.DictReader(open(REPO / 'encoder/data/compounds.csv')):
-        lo, hi = float(row['mz_min']), float(row['mz_max'])
-        d = PROTON if polarity == 'positive' else -PROTON
-        wins.append((row['id'], lo + d, hi + d))
+    d = PROTON if polarity == 'positive' else -PROTON
+    with Path(compounds).open(encoding='utf-8-sig', newline='') as fh:
+        for row in csv.DictReader(fh):
+            lo, hi = float(row['mz_min']), float(row['mz_max'])
+            wins.append((row['id'], lo + d, hi + d))
     return wins
 
 
@@ -158,8 +159,8 @@ def rbf_curve(p, t):
     return y
 
 
-def analyze_sample(mzml, pol, enc_dirs):
-    wins = load_windows(pol)
+def analyze_sample(mzml, pol, enc_dirs, compounds):
+    wins = load_windows(pol, compounds)
     scans = parse_ms1(mzml, pol)
     rt = np.array([s[0] for s in scans])
     t = (rt - rt[0]) / rt[-1] * 1800.0
@@ -211,24 +212,26 @@ def analyze_sample(mzml, pol, enc_dirs):
 
 
 def main():
-    global REPO
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--repo', type=Path, default=REPO)
+    parser.add_argument('--compounds', type=Path, default=Path('encoder/data/compounds.csv'),
+                        help='Local window table with id, mz_min and mz_max. Paths are relative to --repo.')
+    parser.add_argument('--encoded-root', type=Path, default=Path('data'),
+                        help='Local directory containing encoded_thr1000, encoded_thr100 and encoded_thr0')
     parser.add_argument('--manifest', type=Path, default=Path('data/manifest.csv'))
     parser.add_argument('--output', type=Path, default=Path('runs/thresholds.json'))
     args = parser.parse_args()
-    REPO = args.repo.resolve()
-    output = REPO / args.output
+    root = args.repo.resolve()
+    output = root / args.output
     if output.exists():
         raise FileExistsError(f'Choose a new audit output path: {output}')
-    with (REPO / args.manifest).open(encoding='utf-8-sig') as fh:
+    with (root / args.manifest).open(encoding='utf-8-sig') as fh:
         mani = list(csv.DictReader(fh))
-    enc_dirs = {1000.0: REPO / 'data/encoded_thr1000', 100.0: REPO / 'data/encoded_thr100',
-                0.0: REPO / 'data/encoded_thr0'}
+    enc_dirs = {thr: root / args.encoded_root / f'encoded_thr{int(thr)}' for thr in THRESHOLDS}
     report = {}
     agg = defaultdict(list)
     for r in mani:
-        res = analyze_sample(Path(r['raw_path']), r['polarity'], enc_dirs)
+        res = analyze_sample(root / r['raw_path'], r['polarity'], enc_dirs, root / args.compounds)
         report[r['sample_id']] = res
         for g, s in res['groups'].items():
             agg[(r['study_id'], g)].append(s)

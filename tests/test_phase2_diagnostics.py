@@ -16,14 +16,18 @@ def load_script(relative):
     return module
 
 
-def test_audit_compares_matching_threshold_and_counts_aliases(monkeypatch):
+def test_audit_compares_matching_threshold_and_counts_aliases(monkeypatch, tmp_path):
     audit = load_script('scripts/signal_thresholds.py')
     # Two compound IDs describe one physical window. Lowering the threshold
     # changes its trajectory, although it is already nonzero at 1000.
-    wins = [('C1', 1.0, 1.1), ('C2', 1.0, 1.1)]
-    scans = [(float(i), np.array([1.05]), np.array([v]))
+    compounds = tmp_path / 'compounds.csv'
+    compounds.write_text('id,mz_min,mz_max\nC1,1.0,1.1\nC2,1.0,1.1\n', encoding='utf-8')
+    wins = audit.load_windows('positive', compounds)
+    assert len(wins) == 2
+    assert wins[0][1] == pytest.approx(1.0 + audit.PROTON)
+    assert audit.load_windows('negative', compounds)[0][1] == pytest.approx(1.0 - audit.PROTON)
+    scans = [(float(i), np.array([1.05 + audit.PROTON]), np.array([v]))
              for i, v in enumerate([200., 2000., 300.])]
-    monkeypatch.setattr(audit, 'load_windows', lambda pol: wins)
     monkeypatch.setattr(audit, 'parse_ms1', lambda path, pol: scans)
     calls = []
 
@@ -34,7 +38,7 @@ def test_audit_compares_matching_threshold_and_counts_aliases(monkeypatch):
 
     monkeypatch.setattr(audit, 'load_xlsx_params', parameters)
     result = audit.analyze_sample(Path('sample.mzML'), 'positive',
-                                  {1000.: 'high', 100.: 'low', 0.: 'zero'})
+                                  {1000.: 'high', 100.: 'low', 0.: 'zero'}, compounds)
     assert calls == [('high', 1000.), ('low', 100.), ('zero', 0.)]
     assert result['groups']['always_signal']['median_r2'] == pytest.approx(1.)
     assert result['nonzero_compound_counts']['1000'] == 2

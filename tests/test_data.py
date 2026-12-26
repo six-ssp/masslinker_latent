@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import numpy as np
 import pytest
 from openpyxl import Workbook
@@ -7,6 +9,26 @@ from masslinker_latent.schema import build_schema, write_csv
 from conftest import synthetic_data
 
 
+def test_window_aliases_share_one_group_across_pathways(tmp_path):
+    compounds = tmp_path / "compounds.csv"
+    pathways = tmp_path / "pathways.csv"
+    compounds.write_text(
+        "id,mz_min,mz_max\nA,1.0,1.10\nB,1,1.1\nC,2,2.1\n", encoding="utf-8"
+    )
+    pathways.write_text(
+        "kegg_id,compound_names\np1,A\np1,B\np2,C\np2,A\n", encoding="utf-8"
+    )
+    s = build_schema(pathways, compounds)
+    assert [r["group"] for r in s["rows"]] == [0, 0, 1, 0]
+    assert [g["rows"] for g in s["groups"]] == [[0, 1, 3], [2]]
+    assert s["groups"][0]["compounds"] == ["A", "B"]
+    assert s["pathway_groups"] == [[0], [0, 1]]
+
+
+@pytest.mark.skipif(
+    not all(Path("assets", name).is_file() for name in ("pathway_compound_detail.csv", "compounds.csv")),
+    reason="Optional audit requires the local reference mapping",
+)
 def test_production_schema_matches_audited_counts():
     s=build_schema("assets/pathway_compound_detail.csv","assets/compounds.csv")
     assert (len(s["rows"]),len(s["groups"]),len(s["pathways"])) == (5194,1828,256)
