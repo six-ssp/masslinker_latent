@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="522" viewBox="0 0 1160 522" role="img" aria-label="相对直接九项的同源检索首位命中率差值，模拟删窗和真实复测分开展示">
+<rect width="1160" height="522" fill="#ffffff"/>
+<g font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" fill="#132e45">
+<text x="30" y="43" font-size="28" fill="#132e45" text-anchor="start" font-weight="700">删窗后能找回原谱，重复进样时表现如何？</text>
+<text x="31" y="81" font-size="16" fill="#455f74" text-anchor="start" font-weight="400">首位命中率相对直接 256×9 输入的差值，单位为百分点。横线为 95% 配对区间。</text>
+<circle cx="835" cy="37" r="6.8" fill="#087c75"/>
+<text x="855" y="43" font-size="17" fill="#087c75" text-anchor="start" font-weight="700">第 4 层</text>
+<rect x="968.5" y="30.5" width="13" height="13" rx="2" fill="#7950a7"/>
+<text x="993" y="43" font-size="17" fill="#7950a7" text-anchor="start" font-weight="700">末端归一化</text>
+<rect x="16" y="104" rx="8" width="1128" height="98" fill="#f3f7fa"/>
+<rect x="16" y="209" rx="8" width="1128" height="98" fill="#ffffff"/>
+<rect x="16" y="314" rx="8" width="1128" height="98" fill="#f3f7fa"/>
+<line x1="295" y1="105" x2="295" y2="411" stroke="#d5e2eb" stroke-width="1"/>
+<text x="295" y="436" font-size="16" fill="#385469" text-anchor="middle" font-weight="400">-15</text>
+<line x1="405" y1="105" x2="405" y2="411" stroke="#d5e2eb" stroke-width="1"/>
+<text x="405" y="436" font-size="16" fill="#385469" text-anchor="middle" font-weight="400">-10</text>
+<line x1="515" y1="105" x2="515" y2="411" stroke="#d5e2eb" stroke-width="1"/>
+<text x="515" y="436" font-size="16" fill="#385469" text-anchor="middle" font-weight="400">-5</text>
+<line x1="625" y1="105" x2="625" y2="411" stroke="#608096" stroke-width="2"/>
+<text x="625" y="436" font-size="16" fill="#385469" text-anchor="middle" font-weight="700">0</text>
+<line x1="735" y1="105" x2="735" y2="411" stroke="#d5e2eb" stroke-width="1"/>
+<text x="735" y="436" font-size="16" fill="#385469" text-anchor="middle" font-weight="400">+5</text>
+<line x1="845" y1="105" x2="845" y2="411" stroke="#d5e2eb" stroke-width="1"/>
+<text x="845" y="436" font-size="16" fill="#385469" text-anchor="middle" font-weight="400">+10</text>
+<text x="30" y="149" font-size="20" fill="#132e45" text-anchor="start" font-weight="700">模拟删窗</text>
+<text x="30" y="178" font-size="15" fill="#526c82" text-anchor="start" font-weight="400">26 项验证研究 · 3,204 个来源</text>
+<line x1="647.94" y1="136" x2="828.27" y2="136" stroke="#087c75" stroke-width="3"/>
+<line x1="647.94" y1="130" x2="647.94" y2="142" stroke="#087c75" stroke-width="2"/>
+<line x1="828.27" y1="130" x2="828.27" y2="142" stroke="#087c75" stroke-width="2"/>
+<circle cx="746.36" cy="136" r="6.8" fill="#087c75"/>
+<text x="944" y="142" font-size="18" fill="#087c75" text-anchor="end" font-weight="700">+5.52</text>
+<text x="960" y="142" font-size="16" fill="#40546a" text-anchor="start" font-weight="400">[+1.04, +9.24]</text>
+<line x1="381.82" y1="170" x2="516.1" y2="170" stroke="#7950a7" stroke-width="3"/>
+<line x1="381.82" y1="164" x2="381.82" y2="176" stroke="#7950a7" stroke-width="2"/>
+<line x1="516.1" y1="164" x2="516.1" y2="176" stroke="#7950a7" stroke-width="2"/>
+<rect x="455.42" y="163.5" width="13" height="13" rx="2" fill="#7950a7"/>
+<text x="944" y="176" font-size="18" fill="#7950a7" text-anchor="end" font-weight="700">−7.41</text>
+<text x="960" y="176" font-size="16" fill="#40546a" text-anchor="start" font-weight="400">[−11.05, −4.95]</text>
+<text x="30" y="254" font-size="20" fill="#132e45" text-anchor="start" font-weight="700">真实复测 · 正离子</text>
+<text x="30" y="283" font-size="15" fill="#526c82" text-anchor="start" font-weight="400">45 个采集日 · 440 组</text>
+<line x1="547.13" y1="241" x2="631.67" y2="241" stroke="#087c75" stroke-width="3"/>
+<line x1="547.13" y1="235" x2="547.13" y2="247" stroke="#087c75" stroke-width="2"/>
+<line x1="631.67" y1="235" x2="631.67" y2="247" stroke="#087c75" stroke-width="2"/>
+<circle cx="589.17" cy="241" r="6.8" fill="#087c75"/>
+<text x="944" y="247" font-size="18" fill="#087c75" text-anchor="end" font-weight="700">−1.63</text>
+<text x="960" y="247" font-size="16" fill="#40546a" text-anchor="start" font-weight="400">[−3.54, +0.30]</text>
+<line x1="480.98" y1="275" x2="572.04" y2="275" stroke="#7950a7" stroke-width="3"/>
+<line x1="480.98" y1="269" x2="480.98" y2="281" stroke="#7950a7" stroke-width="2"/>
+<line x1="572.04" y1="269" x2="572.04" y2="281" stroke="#7950a7" stroke-width="2"/>
+<rect x="520.17" y="268.5" width="13" height="13" rx="2" fill="#7950a7"/>
+<text x="944" y="281" font-size="18" fill="#7950a7" text-anchor="end" font-weight="700">−4.47</text>
+<text x="960" y="281" font-size="16" fill="#40546a" text-anchor="start" font-weight="400">[−6.55, −2.41]</text>
+<text x="30" y="359" font-size="20" fill="#132e45" text-anchor="start" font-weight="700">真实复测 · 负离子</text>
+<text x="30" y="388" font-size="15" fill="#526c82" text-anchor="start" font-weight="400">45 个采集日 · 441 组</text>
+<line x1="455.25" y1="346" x2="548.48" y2="346" stroke="#087c75" stroke-width="3"/>
+<line x1="455.25" y1="340" x2="455.25" y2="352" stroke="#087c75" stroke-width="2"/>
+<line x1="548.48" y1="340" x2="548.48" y2="352" stroke="#087c75" stroke-width="2"/>
+<circle cx="502.78" cy="346" r="6.8" fill="#087c75"/>
+<text x="944" y="352" font-size="18" fill="#087c75" text-anchor="end" font-weight="700">−5.56</text>
+<text x="960" y="352" font-size="16" fill="#40546a" text-anchor="start" font-weight="400">[−7.72, −3.48]</text>
+<line x1="297.41" y1="380" x2="399.49" y2="380" stroke="#7950a7" stroke-width="3"/>
+<line x1="297.41" y1="374" x2="297.41" y2="386" stroke="#7950a7" stroke-width="2"/>
+<line x1="399.49" y1="374" x2="399.49" y2="386" stroke="#7950a7" stroke-width="2"/>
+<rect x="341.63" y="373.5" width="13" height="13" rx="2" fill="#7950a7"/>
+<text x="944" y="386" font-size="18" fill="#7950a7" text-anchor="end" font-weight="700">−12.59</text>
+<text x="960" y="386" font-size="16" fill="#40546a" text-anchor="start" font-weight="400">[−14.89, −10.25]</text>
+<line x1="30" y1="455" x2="1130" y2="455" stroke="#dce4eb" stroke-width="1"/>
+<text x="30" y="482" font-size="16" fill="#37536c" text-anchor="start" font-weight="400">模拟删窗按研究重抽。真实复测来自同一训练研究，限同日、同极性候选，按日期重抽。</text>
+<text x="30" y="507" font-size="16" fill="#37536c" text-anchor="start" font-weight="400">三组各用自己的直接输入作对照。候选数和任务难度不同，首位命中率不等同于疾病分类准确率。</text>
+</g></svg>
