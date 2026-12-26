@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="770" viewBox="0 0 1160 770" role="img" aria-label="训练十轮，验证总损失第七轮最低。通路对比损失进一步下降，几何约束误差高于首轮。">
+<rect width="1160" height="770" rx="20" fill="#f2f6f8"/>
+<g font-family="Noto Sans CJK SC,Microsoft YaHei,Arial,sans-serif" fill="#172c42">
+<text x="40" y="48" font-size="27" font-weight="700" text-anchor="start" fill="#183650">十轮预训练 · 验证集第 7 轮最低</text>
+<text x="40" y="76" font-size="16" font-weight="400" text-anchor="start" fill="#496576">训练 46,952 张，验证 14,336 张。圆点为完整轮次，竖线标记按验证总损失选中的轮次。</text>
+<line x1="830" y1="41" x2="862" y2="41" stroke="#335da8" stroke-width="4" />
+<text x="871" y="47" font-size="18" font-weight="600" text-anchor="start" fill="#183650">训练</text>
+<line x1="968" y1="41" x2="1000" y2="41" stroke="#15745f" stroke-width="4" />
+<text x="1009" y="47" font-size="18" font-weight="600" text-anchor="start" fill="#183650">验证</text>
+<rect x="27" y="98" width="546" height="298" rx="14" fill="#fff"/>
+<text x="49" y="132" font-size="19" font-weight="650" text-anchor="start" fill="#183650">总损失</text>
+<text x="545" y="132" font-size="16" font-weight="600" text-anchor="end" fill="#b44d27">第 7 轮   1.37790</text>
+<line x1="105" y1="343" x2="548" y2="343" stroke="#e0e8ee" stroke-width="1" />
+<text x="94" y="348" font-size="14" font-weight="430" text-anchor="end" fill="#51687b">1.20</text>
+<line x1="105" y1="306.8" x2="548" y2="306.8" stroke="#e0e8ee" stroke-width="1" />
+<text x="94" y="311.8" font-size="14" font-weight="430" text-anchor="end" fill="#51687b">1.25</text>
+<line x1="105" y1="270.6" x2="548" y2="270.6" stroke="#e0e8ee" stroke-width="1" />
+<text x="94" y="275.6" font-size="14" font-weight="430" text-anchor="end" fill="#51687b">1.30</text>
+<line x1="105" y1="234.4" x2="548" y2="234.4" stroke="#e0e8ee" stroke-width="1" />
+<text x="94" y="239.4" font-size="14" font-weight="430" text-anchor="end" fill="#51687b">1.35</text>
+<line x1="105" y1="198.2" x2="548" y2="198.2" stroke="#e0e8ee" stroke-width="1" />
+<text x="94" y="203.2" font-size="14" font-weight="430" text-anchor="end" fill="#51687b">1.40</text>
+<line x1="105" y1="162" x2="548" y2="162" stroke="#e0e8ee" stroke-width="1" />
+<text x="94" y="167" font-size="14" font-weight="430" text-anchor="end" fill="#51687b">1.45</text>
+<text x="110" y="370" font-size="15" font-weight="400" text-anchor="middle" fill="#425d72">1</text>
+<text x="158" y="370" font-size="15" font-weight="400" text-anchor="middle" fill="#425d72">2</text>
+<text x="206" y="370" font-size="15" font-weight="400" text-anchor="middle" fill="#425d72">3</text>
+<text x="254" y="370" font-size="15" font-weight="400" text-anchor="middle" fill="#425d72">4</text>
+<text x="302" y="370" font-size="15" font-weight="400" text-anchor="middle" fill="#425d72">5</text>
+<text x="350" y="370" font-size="15" font-weight="400" text-anchor="middle" fill="#425d72">6</text>
+<text x="398" y="370" font-size="15" font-weight="700" text-anchor="middle" fill="#b44d27">7</text>
+<text x="446" y="370" font-size="15" font-weight="400" text-anchor="middle" fill="#425d72">8</text>
+<text x="494" y="370" font-size="15" font-weight="400" text-anchor="middle" fill="#425d72">9</text>
+<text x="542" y="370" font-size="15" font-weight="400" text-anchor="middle" fill="#425d72">10</text>
+<line x1="398" y1="152" x2="398" y2="346" stroke="#b44d27" stroke-width="1.6" stroke-dasharray="4 5"/>
+<polyline points="110,216.38 158,240.2 206,272.53 254,285.45 302,296.01 350,301.56 398,307.55 446,311.39 494,313.11 542,314.94" fill="none" stroke="#335da8" stroke-width="3" stroke-linejoin="round" />
+<circle cx="110" cy="216.38" r="4.3" fill="#335da8" stroke="white" stroke-width="1.5"/>
+<circle cx="158" cy="240.2" r="4.3" fill="#335da8" stroke="white" stroke-width="1.5"/>
+<circle cx="206" cy="272.53" r="4.3" fill="#335da8" stroke="white" stroke-width="1.5"/>
+<circle cx="254" cy="285.45" r="4.3" fill="#335da8" stroke="white" stroke-width="1.5"/>
+<circle cx="302" cy="296.01" r="4.3" fill="#335da8" stroke="white" stroke-width="1.5"/>
+<circle cx="350" cy="301.56" r="4.3" fill="#335da8" stroke="white" stroke-width="1.5"/>
+<circle cx="398" cy="307.55" r="5.8" fill="#335da8" stroke="white" stroke-width="1.5"/>
+<circle cx="446" cy="311.39" r="4.3" fill="#335da8" stroke="white" stroke-width="1.5"/>
+<circle cx="494" cy="313.11" r="4.3" fill="#335da8" stroke="white" stroke-width="1.5"/>
+<circle cx="542" cy="314.94" r="4.3" fill="#335da8" stroke="white" stroke-width="1.5"/>
+<polyline points="110,177.54 158,194.54 206,203.32 254,206.59 302,209.18 350,211.26 398,214.2 446,213.3 494,213.35 542,213.66" fill="none" stroke="#15745f" stroke-width="3" stroke-linejoin="round" />
+<circle cx="110" cy="177.54" r="4.3" fill="#15745f" stroke="white" stroke-width="1.5"/>
+<circle cx="158" cy="194.54" r="4.3" fill="#15745f" stroke="white" stroke-width="1.5"/>
+<circle cx="206" cy="203.32" r="4.3" fill="#15745f" stroke="white" stroke-width="1.5"/>
+<circle cx="254" cy="206.59" r="4.3" fill="#15745f" stroke="white" stroke-width="1.5"/>
+<circle cx="302" cy="209.18" r="4.3" fill="#15745f" stroke="white" stroke-width="1.5"/>
+<circle cx="350" cy="211.26" r="4.3" fill="#15745f" stroke="white" stroke-width="1.5"/>
+<circle cx="398" cy="214.2" r="5.8" fill="#b44d27" stroke="white" stroke-width="1.5"/>
+<circle cx="446" cy="213.3" r="4.3" fill="#15745f" stroke="white" stroke-width="1.5"/>
+<circle cx="494" cy="213.35" r="4.3" fill="#15745f" stroke="white" stroke-width="1.5"/>
+<circle cx="542" cy="213.66" r="4.3" fill="#15745f" stroke="white" stroke-width="1.5"/>
+<rect x="587" y="98" width="546" height="298" rx="14" fill="#fff"/>
+<text x="609" y="132" font-size="19" font-weight="650" text-anchor="start" fill="#183650">验证 · 通路偏差重建</text>
+<text x="1105" y="132" font-size="16" font-weight="600" text-anchor="end" fill="#b44d27">第 7 轮   1.09102</text>
+<line x1="665" y1="343" x2="1108" y2="343" stroke="#e0e8ee" stroke-width="1" />
+<text x="654" y="348" font-size="14" font-weight="430" text-anchor="end" fill="#51687b">1.080</text>
+<line x1="665" y1="297.75" x2="1108" y2="297.75" stroke="#e0e8ee" stroke-width="1" />
+<text x="654" y="302.75" font-size="14" font-weight="430" text-anchor="end" fill="#51687b">1.095</text>
+<line x1="665" y1="252.5" x2="1108" y2="252.5" stroke="#e0e8ee" stroke-width="1" />
+<text x="654" y="257.5" font-size="14" font-weight="430" text-anchor="end" fill="#51687b">1.110</text>
+<line x1="665" y1="207.25" x2="1108" y2="207.25" stroke="#e0e8ee" stroke-width="1" />
+<text x="654" y="212.25" font-size="14" font-weight="430" text-anchor="end" fill="#51687b">1.125</text>
+<line x1="665" y1="162" x2="1108" y2="162" stroke="#e0e8ee" stroke-width="1" />
+<text x="654" y="167" font-size="14" font-weight="430" text-anchor="end" fill="#51687b">1.140</text>
+<text x="670" y="370" font-size="15" font-weight="400" text-anchor="middle" fill="#425d72">1</text>
+<text x="718" y="370" font-size="15" font-weight="400" text-anchor="middle" fill="#425d72">2</text>
+<text x="766" y="370" font-size="15" font-weight="400" text-anchor="middle" fill="#425d72">3</text>
+<text x="814" y="370" font-size="15" font-weight="400" text-anchor="middle" fill="#425d72">4</text>
+<text x="862" y="370" font-size="15" font-weight="400" text-anchor="middle" fill="#425d72">5</text>
+<text x="910" y="370" font-size="15" font-weight="400" text-anchor="middle" fill="#425d72">6</text>
+<text x="958" y="370" font-size="15" font-weight="700" text-anchor="middle" fill="#b44d27">7</text>
+<text x="1006" y="370" font-size="15" font-weight="400" text-anchor="middle" fill="#425d72">8</text>
+<text x="1054" y="370" font-size="15" font-weight="400" text-anchor="middle" fill="#425d72">9</text>
+<text x="1102" y="370" font-size="15" font-weight="400" text-anchor="middle" fill="#425d72">10</text>
+<line x1="958" y1="152" x2="958" y2="346" stroke="#b44d27" stroke-width="1.6" stroke-dasharray="4 5"/>
+<polyline points="670,182.86 718,247.52 766,274.83 814,284.87 862,293.26 910,300.48 958,309.76 1006,305.21 1054,305.33 1102,306.23" fill="none" stroke="#15745f" stroke-width="3" stroke-linejoin="round" />
+<circle cx="670" cy="182.86" r="4.3" fill="#15745f" stroke="white" stroke-width="1.5"/>
+<circle cx="718" cy="247.52" r="4.3" fill="#15745f" stroke="white" stroke-width="1.5"/>
+<circle cx="766" cy="274.83" r="4.3" fill="#15745f" stroke="white" stroke-width="1.5"/>
+<circle cx="814" cy="284.87" r="4.3" fill="#15745f" stroke="white" stroke-width="1.5"/>
+<circle cx="862" cy="293.26" r="4.3" fill="#15745f" stroke="white" stroke-width="1.5"/>
+<circle cx="910" cy="300.48" r="4.3" fill="#15745f" stroke="white" stroke-width="1.5"/>
+<circle cx="958" cy="309.76" r="5.8" fill="#b44d27" stroke="white" stroke-width="1.5"/>
+<circle cx="1006" cy="305.21" r="4.3" fill="#15745f" stroke="white" stroke-width="1.5"/>
+<circle cx="1054" cy="305.33" r="4.3" fill="#15745f" stroke="white" stroke-width="1.5"/>
+<circle cx="1102" cy="306.23" r="4.3" fill="#15745f" stroke="white" stroke-width="1.5"/>
+<rect x="27" y="410" width="546" height="298" rx="14" fill="#fff"/>
+<text x="49" y="444" font-size="19" font-weight="650" text-anchor="start" fill="#183650">验证 · 通路对比</text>
+<text x="545" y="444" font-size="16" font-weight="600" text-anchor="end" fill="#b44d27">第 7 轮   1.81201</text>
+<line x1="105" y1="655" x2="548" y2="655" stroke="#e0e8ee" stroke-width="1" />
+<text x="94" y="660" font-size="14" font-weight="430" text-anchor="end" fill="#51687b">1.800</text>
+<line x1="105" y1="609.75" x2="548" y2="609.75" stroke="#e0e8ee" stroke-width="1" />
+<text x="94" y="614.75" font-size="14" font-weight="430" text-anchor="end" fill="#51687b">1.825</text>
+<line x1="105" y1="564.5" x2="548" y2="564.5" stroke="#e0e8ee" stroke-width="1" />
+<text x="94" y="569.5" font-size="14" font-weight="430" text-anchor="end" fill="#51687b">1.850</text>
+<line x1="105" y1="519.25" x2="548" y2="519.25" stroke="#e0e8ee" stroke-width="1" />
+<text x="94" y="524.25" font-size="14" font-weight="430" text-anchor="end" fill="#51687b">1.875</text>
+<line x1="105" y1="474" x2="548" y2="474" stroke="#e0e8ee" stroke-width="1" />
+<text x="94" y="479" font-size="14" font-weight="430" text-anchor="end" fill="#51687b">1.900</text>
+<text x="110" y="682" font-size="15" font-weight="400" text-anchor="middle" fill="#425d72">1</text>
+<text x="158" y="682" font-size="15" font-weight="400" text-anchor="middle" fill="#425d72">2</text>
+<text x="206" y="682" font-size="15" font-weight="400" text-anchor="middle" fill="#425d72">3</text>
+<text x="254" y="682" font-size="15" font-weight="400" text-anchor="middle" fill="#425d72">4</text>
+<text x="302" y="682" font-size="15" font-weight="400" text-anchor="middle" fill="#425d72">5</text>
+<text x="350" y="682" font-size="15" font-weight="400" text-anchor="middle" fill="#425d72">6</text>
+<text x="398" y="682" font-size="15" font-weight="700" text-anchor="middle" fill="#b44d27">7</text>
+<text x="446" y="682" font-size="15" font-weight="400" text-anchor="middle" fill="#425d72">8</text>
+<text x="494" y="682" font-size="15" font-weight="400" text-anchor="middle" fill="#425d72">9</text>
+<text x="542" y="682" font-size="15" font-weight="400" text-anchor="middle" fill="#425d72">10</text>
+<line x1="398" y1="464" x2="398" y2="658" stroke="#b44d27" stroke-width="1.6" stroke-dasharray="4 5"/>
+<polyline points="110,496.79 158,553.04 206,588.23 254,605.8 302,615.92 350,625.74 398,633.27 446,638.08 494,640.38 542,641.08" fill="none" stroke="#15745f" stroke-width="3" stroke-linejoin="round" />
+<circle cx="110" cy="496.79" r="4.3" fill="#15745f" stroke="white" stroke-width="1.5"/>
+<circle cx="158" cy="553.04" r="4.3" fill="#15745f" stroke="white" stroke-width="1.5"/>
+<circle cx="206" cy="588.23" r="4.3" fill="#15745f" stroke="white" stroke-width="1.5"/>
+<circle cx="254" cy="605.8" r="4.3" fill="#15745f" stroke="white" stroke-width="1.5"/>
+<circle cx="302" cy="615.92" r="4.3" fill="#15745f" stroke="white" stroke-width="1.5"/>
+<circle cx="350" cy="625.74" r="4.3" fill="#15745f" stroke="white" stroke-width="1.5"/>
+<circle cx="398" cy="633.27" r="5.8" fill="#b44d27" stroke="white" stroke-width="1.5"/>
+<circle cx="446" cy="638.08" r="4.3" fill="#15745f" stroke="white" stroke-width="1.5"/>
+<circle cx="494" cy="640.38" r="4.3" fill="#15745f" stroke="white" stroke-width="1.5"/>
+<circle cx="542" cy="641.08" r="4.3" fill="#15745f" stroke="white" stroke-width="1.5"/>
+<rect x="587" y="410" width="546" height="298" rx="14" fill="#fff"/>
+<text x="609" y="444" font-size="19" font-weight="650" text-anchor="start" fill="#183650">验证 · 谱间相似度约束 G</text>
+<text x="1105" y="444" font-size="16" font-weight="600" text-anchor="end" fill="#b44d27">第 7 轮   0.07024</text>
+<line x1="665" y1="655" x2="1108" y2="655" stroke="#e0e8ee" stroke-width="1" />
+<text x="654" y="660" font-size="14" font-weight="430" text-anchor="end" fill="#51687b">0.048</text>
+<line x1="665" y1="618.8" x2="1108" y2="618.8" stroke="#e0e8ee" stroke-width="1" />
+<text x="654" y="623.8" font-size="14" font-weight="430" text-anchor="end" fill="#51687b">0.054</text>
+<line x1="665" y1="582.6" x2="1108" y2="582.6" stroke="#e0e8ee" stroke-width="1" />
+<text x="654" y="587.6" font-size="14" font-weight="430" text-anchor="end" fill="#51687b">0.060</text>
+<line x1="665" y1="546.4" x2="1108" y2="546.4" stroke="#e0e8ee" stroke-width="1" />
+<text x="654" y="551.4" font-size="14" font-weight="430" text-anchor="end" fill="#51687b">0.066</text>
+<line x1="665" y1="510.2" x2="1108" y2="510.2" stroke="#e0e8ee" stroke-width="1" />
+<text x="654" y="515.2" font-size="14" font-weight="430" text-anchor="end" fill="#51687b">0.072</text>
+<line x1="665" y1="474" x2="1108" y2="474" stroke="#e0e8ee" stroke-width="1" />
+<text x="654" y="479" font-size="14" font-weight="430" text-anchor="end" fill="#51687b">0.078</text>
+<text x="670" y="682" font-size="15" font-weight="400" text-anchor="middle" fill="#425d72">1</text>
+<text x="718" y="682" font-size="15" font-weight="400" text-anchor="middle" fill="#425d72">2</text>
+<text x="766" y="682" font-size="15" font-weight="400" text-anchor="middle" fill="#425d72">3</text>
+<text x="814" y="682" font-size="15" font-weight="400" text-anchor="middle" fill="#425d72">4</text>
+<text x="862" y="682" font-size="15" font-weight="400" text-anchor="middle" fill="#425d72">5</text>
+<text x="910" y="682" font-size="15" font-weight="400" text-anchor="middle" fill="#425d72">6</text>
+<text x="958" y="682" font-size="15" font-weight="700" text-anchor="middle" fill="#b44d27">7</text>
+<text x="1006" y="682" font-size="15" font-weight="400" text-anchor="middle" fill="#425d72">8</text>
+<text x="1054" y="682" font-size="15" font-weight="400" text-anchor="middle" fill="#425d72">9</text>
+<text x="1102" y="682" font-size="15" font-weight="400" text-anchor="middle" fill="#425d72">10</text>
+<line x1="958" y1="464" x2="958" y2="658" stroke="#b44d27" stroke-width="1.6" stroke-dasharray="4 5"/>
+<polyline points="670,631.29 718,525.79 766,532.09 814,521.49 862,519.48 910,506.04 958,520.84 1006,515.23 1054,508.84 1102,511.98" fill="none" stroke="#15745f" stroke-width="3" stroke-linejoin="round" />
+<circle cx="670" cy="631.29" r="4.3" fill="#15745f" stroke="white" stroke-width="1.5"/>
+<circle cx="718" cy="525.79" r="4.3" fill="#15745f" stroke="white" stroke-width="1.5"/>
+<circle cx="766" cy="532.09" r="4.3" fill="#15745f" stroke="white" stroke-width="1.5"/>
+<circle cx="814" cy="521.49" r="4.3" fill="#15745f" stroke="white" stroke-width="1.5"/>
+<circle cx="862" cy="519.48" r="4.3" fill="#15745f" stroke="white" stroke-width="1.5"/>
+<circle cx="910" cy="506.04" r="4.3" fill="#15745f" stroke="white" stroke-width="1.5"/>
+<circle cx="958" cy="520.84" r="5.8" fill="#b44d27" stroke="white" stroke-width="1.5"/>
+<circle cx="1006" cy="515.23" r="4.3" fill="#15745f" stroke="white" stroke-width="1.5"/>
+<circle cx="1054" cy="508.84" r="4.3" fill="#15745f" stroke="white" stroke-width="1.5"/>
+<circle cx="1102" cy="511.98" r="4.3" fill="#15745f" stroke="white" stroke-width="1.5"/>
+<text x="36" y="749" font-size="16" font-weight="400" text-anchor="start" fill="#466379">横轴为轮次，各图纵轴独立。分项为加权前数值，生理损失见表。分类只复评预先选出的轮次。</text>
+</g>
+</svg>
