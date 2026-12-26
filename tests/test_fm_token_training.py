@@ -1,11 +1,13 @@
 import unittest
+from dataclasses import replace
 
 import torch
 
 from masslinker_latent.fm.alignment.train import (
-    TokenPretraining, learning_rate, run_epoch, token_step,
+    RecomputedAnchors, TokenPretraining, learning_rate, run_epoch, token_step,
 )
 from masslinker_latent.fm.batches import Objective
+from masslinker_latent.fm.objectives import shared_mask
 
 
 class TokenTrainingTest(unittest.TestCase):
@@ -57,6 +59,48 @@ class TokenTrainingTest(unittest.TestCase):
         self.assertEqual(metrics["invariance"].item(), 0.)
         self.assertEqual(metrics["masked_targets"].item(), 1.)
         self.assertGreater(loss.item(), 0.)
+
+    def test_recomputed_anchor_uses_original_targets(self):
+        u = self.u
+        left, cov = self.bank["x"][u], self.bank["c"][u]
+        hide = shared_mask(left[..., 8], self.rep, generator=torch.Generator().manual_seed(96))
+        left[hide] = 0
+        cov[hide] = 0
+        view = RecomputedAnchors(u, hide, left, cov)
+
+        def step(data):
+            return token_step(self.model, self.bank, u, u + 1, self.rep, 96, anchors=data)
+
+        # With no changes to other paths, the encoder already hides these entries.
+        ref, _ = step(None)
+        value, terms = step(view)
+        torch.testing.assert_close(value, ref, atol=0, rtol=0)
+        self.assertGreater(terms["masked_targets"].item(), 0.)
+        empty = replace(view, x=left * 0, coverage=cov * 0)
+        value, other = step(empty)
+        self.assertEqual(other["invariance"].item(), 0.)
+        self.assertEqual(other["masked_targets"], terms["masked_targets"])
+        self.assertTrue(value.isfinite())
+        self.assertFalse(torch.equal(terms["deviation"], other["deviation"]))
+
+    def test_recomputed_guard(self):
+        u = self.u
+        orig = self.bank["c"][u]
+        hide = torch.zeros_like(orig, dtype=torch.bool)
+        hide[:, 0] = True
+        view = RecomputedAnchors(u, hide, torch.zeros_like(self.bank["x"][u]), orig * 0)
+        wrong = orig * 0
+        wrong[:, 6] = orig[:, 6]
+        for invalid in (
+            replace(view, rows=u.flip(0)), replace(view, mask=~hide),
+            replace(view, coverage=orig), replace(view, coverage=wrong),
+            replace(view, coverage=(orig + 1).masked_fill(hide, 0)),
+            replace(view, x=view.x + torch.nan), replace(view, x=view.x[..., :-1]),
+            replace(view, x=view.x.double()), replace(view, x=view.x + hide[..., None]),
+            replace(view, x=view.x + (~hide)[..., None]),
+        ):
+            with self.assertRaises(ValueError):
+                invalid.checked(u, hide, self.rep, orig)
 
     def test_split_and_pair_guards(self):
         def step(v):

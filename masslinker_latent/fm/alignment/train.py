@@ -4,6 +4,7 @@ Use check_split before the first batch. Keep the optimizer state between the
 initial epoch and its nine-epoch continuation. No clinical inputs are used.
 """
 import math
+from dataclasses import dataclass
 
 import torch
 
@@ -35,7 +36,46 @@ def learning_rate(epoch, step, steps):
     return peak * warmup * (.10 + .90 * (1 + math.cos(math.pi * p)) / 2)
 
 
-def token_step(model, bank, u, v, representatives, seed, objective=Objective()):
+@dataclass(frozen=True)
+class RecomputedAnchors:
+    """One CPU batch, recomputed upstream after removing windows.
+
+    Exclude all members of masked paths both as signals and local references.
+    The upstream builder verifies this against the original window indices.
+    Here we can check alignment and support, but cannot recover the original
+    window or reference identities from pathway summaries.
+    """
+
+    rows: torch.Tensor
+    mask: torch.Tensor
+    x: torch.Tensor
+    coverage: torch.Tensor
+
+    def checked(self, rows, mask, representatives, original_coverage):
+        if self.rows.dtype != torch.long or not torch.equal(self.rows, rows):
+            raise ValueError("recomputed row order mismatch")
+        if self.mask.dtype != torch.bool or not torch.equal(self.mask, mask):
+            raise ValueError("recomputed mask does not match this step")
+        x, c = self.x, self.coverage
+        if x.shape != (*mask.shape, 9) or c.shape != mask.shape:
+            raise ValueError("recomputed anchor shape mismatch")
+        if x.dtype != torch.float32 or c.dtype != torch.float32:
+            raise ValueError("expected float32 anchors")
+        if not torch.isfinite(x).all() or not torch.isfinite(c).all():
+            raise ValueError("nonfinite recomputed anchor")
+        if x[mask].any() or c[mask].any():
+            raise ValueError("a removed pathway still has evidence")
+        if (c < 0).any() or (c > original_coverage).any():
+            raise ValueError("recomputed coverage must not increase")
+        if not torch.equal(x, x[:, representatives]) or not torch.equal(c, c[:, representatives]):
+            raise ValueError("inconsistent recomputed aliases")
+        support = x[..., 8]
+        if (support < 0).any() or x[support == 0].any() or (c[support > 0] <= 0).any():
+            raise ValueError("inconsistent recomputed support")
+        return x, c
+
+
+def token_step(model, bank, u, v, representatives, seed, objective=Objective(), *, anchors=None):
     """Compute all three losses, masking supported aliases together on side A."""
     n = len(u)
     if n == 0 or u.shape != (n,) or v.shape != (n,):
@@ -57,8 +97,13 @@ def token_step(model, bank, u, v, representatives, seed, objective=Objective()):
         generator=torch.Generator().manual_seed(seed), probability=objective.mask,
     )
     hide = torch.cat((mask, torch.zeros_like(mask))).to(device)
-    x = torch.cat((bank["x"][u], bank["aug"][v])).to(device)
-    coverage = torch.cat((bank["c"][u], bank["c2"][v])).to(device)
+    # The original support defines the target mask, even when every member
+    # of the target was physically removed from the input view.
+    left, cov = bank["x"][u], bank["c"][u]
+    if anchors is not None:
+        left, cov = anchors.checked(u, mask, representatives, cov)
+    x = torch.cat((left, bank["aug"][v])).to(device)
+    coverage = torch.cat((cov, bank["c2"][v])).to(device)
     a, b = bank["assay"][u].to(device), bank["assay"][v].to(device)
     z, y = bank["z"][u].to(device), bank["y"][u].to(device)
 
