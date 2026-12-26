@@ -2,7 +2,7 @@
 
 从血清或血浆质谱学习代谢表征，用同一标本的跨测法复测、同一人的跨访视检索和跨研究癌症分类检验表征保留的信息。项目用于方法研究，未经临床验证。
 
-**[MassLinker 2.0 的统一标尺](docs/reply-phase0-baseline-20261226.md)** · [基模结构](docs/fm-prototype-20261226.md) · [冻结读出结果](docs/fm-results-20261226.md) · [证据索引](docs/evidence-index-20261227.md)
+**[MassLinker 2.0 的统一标尺](docs/reply-phase0-baseline-20261226.md)** · [基模结构](docs/fm-prototype-20261226.md) · [冻结读出结果](docs/fm-results-20261226.md) · [证据索引](docs/evidence-index-20261227.md) · [通路缺项与原句定位](docs/evidence-strict-20261227.md)
 
 MassLinker-FM 为每张谱输出 256 条具名通路，每条 128 维。[十轮训练及四面验收](docs/fm-ten-epochs-20261227.md)按预训练验证损失选中第 10 轮，七研究单谱加权 AUC 为 **0.5239**，ACC 为 **50.10%**，低于同条件原窗 ML 的 0.5509 / 55.12%。乳腺四队 AUC 为 0.4807。两端换曲线未同时显著掉点，基模未过线。新队列保持封存。
 
