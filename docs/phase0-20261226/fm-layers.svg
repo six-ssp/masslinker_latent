@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 477" width="1140" height="477" role="img" aria-label="同源检索与两种跨研究分类随深度的变化">
+<rect width="1140" height="477" fill="white"/>
+<g font-family="system-ui, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="26" y="42" font-size="24" fill="#152e44" font-weight="680" text-anchor="start">能找回删窗前的样本，能否在新队列里区分病健？</text>
+<line x1="28.00" y1="80" x2="63.00" y2="80" stroke="#087e78" stroke-width="3" stroke-linecap="round"/>
+<circle cx="46.00" cy="80" r="5" fill="#087e78" stroke="white" stroke-width="1.5"/>
+<text x="74" y="86" font-size="16" fill="#087e78" font-weight="580" text-anchor="start">逐通路对比</text>
+<line x1="220.00" y1="80" x2="255.00" y2="80" stroke="#b04926" stroke-width="3" stroke-linecap="round"/>
+<circle cx="238.00" cy="80" r="5" fill="#b04926" stroke="white" stroke-width="1.5"/>
+<text x="266" y="86" font-size="16" fill="#b04926" font-weight="580" text-anchor="start">质控向量对比</text>
+<line x1="426.00" y1="80" x2="461.00" y2="80" stroke="#526d82" stroke-width="3" stroke-linecap="round"/>
+<text x="472" y="86" font-size="16" fill="#526d82" font-weight="580" text-anchor="start">直接 256 × 9</text>
+<text x="1108" y="86" font-size="15" fill="#526d82" font-weight="400" text-anchor="end">同初始化、同训练预算、不同对比目标</text>
+<text x="33" y="132" font-size="19" fill="#152e44" font-weight="630" text-anchor="start">删窗后找回原样本</text>
+<text x="33" y="159" font-size="15" fill="#526d82" font-weight="400" text-anchor="start">首位命中率 · 26 研究</text>
+<line x1="68.00" y1="367.0" x2="348.00" y2="367.0" stroke="#d7e3eb" stroke-width="1" stroke-linecap="round"/>
+<text x="61" y="372.0" font-size="14" fill="#526d82" font-weight="400" text-anchor="end">20%</text>
+<line x1="68.00" y1="308.0" x2="348.00" y2="308.0" stroke="#d7e3eb" stroke-width="1" stroke-linecap="round"/>
+<text x="61" y="313.0" font-size="14" fill="#526d82" font-weight="400" text-anchor="end">40%</text>
+<line x1="68.00" y1="249.0" x2="348.00" y2="249.0" stroke="#d7e3eb" stroke-width="1" stroke-linecap="round"/>
+<text x="61" y="254.0" font-size="14" fill="#526d82" font-weight="400" text-anchor="end">60%</text>
+<line x1="68.00" y1="190.0" x2="348.00" y2="190.0" stroke="#d7e3eb" stroke-width="1" stroke-linecap="round"/>
+<text x="61" y="195.0" font-size="14" fill="#526d82" font-weight="400" text-anchor="end">80%</text>
+<line x1="68.00" y1="223.60182584269666" x2="348.00" y2="223.60182584269666" stroke="#526d82" stroke-width="1.8" stroke-linecap="round"/>
+<text x="72" y="391" font-size="14" fill="#526d82" font-weight="450" text-anchor="middle">投影</text>
+<text x="126" y="391" font-size="14" fill="#526d82" font-weight="450" text-anchor="middle">1</text>
+<text x="180" y="391" font-size="14" fill="#526d82" font-weight="450" text-anchor="middle">2</text>
+<text x="234" y="391" font-size="14" fill="#526d82" font-weight="450" text-anchor="middle">3</text>
+<text x="288" y="391" font-size="14" fill="#526d82" font-weight="450" text-anchor="middle">4</text>
+<text x="342" y="391" font-size="14" fill="#526d82" font-weight="450" text-anchor="middle">归一化</text>
+<line x1="72.00" y1="237.41268726591764" x2="126.00" y2="264.91931960049936" stroke="#b04926" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="126.00" y1="264.91931960049936" x2="180.00" y2="302.9222066167291" stroke="#b04926" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="180.00" y1="302.9222066167291" x2="234.00" y2="324.81242197253437" stroke="#b04926" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="234.00" y1="324.81242197253437" x2="288.00" y2="336.48259987515604" stroke="#b04926" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="288.00" y1="336.48259987515604" x2="342.00" y2="332.1782147315855" stroke="#b04926" stroke-width="2.8" stroke-linecap="round"/>
+<circle cx="72.00" cy="237.41268726591764" r="5" fill="#b04926" stroke="white" stroke-width="1.5"/>
+<circle cx="126.00" cy="264.91931960049936" r="5" fill="#b04926" stroke="white" stroke-width="1.5"/>
+<circle cx="180.00" cy="302.9222066167291" r="5" fill="#b04926" stroke="white" stroke-width="1.5"/>
+<circle cx="234.00" cy="324.81242197253437" r="5" fill="#b04926" stroke="white" stroke-width="1.5"/>
+<circle cx="288.00" cy="336.48259987515604" r="5" fill="#b04926" stroke="white" stroke-width="1.5"/>
+<circle cx="342.00" cy="332.1782147315855" r="5" fill="#b04926" stroke="white" stroke-width="1.5"/>
+<line x1="72.00" y1="235.57123907615482" x2="126.00" y2="247.2414169787765" stroke="#087e78" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="126.00" y1="247.2414169787765" x2="180.00" y2="227.9062109862672" stroke="#087e78" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="180.00" y1="227.9062109862672" x2="234.00" y2="212.96746254681653" stroke="#087e78" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="234.00" y1="212.96746254681653" x2="288.00" y2="207.32802746566793" stroke="#087e78" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="288.00" y1="207.32802746566793" x2="342.00" y2="245.46902309612983" stroke="#087e78" stroke-width="2.8" stroke-linecap="round"/>
+<circle cx="72.00" cy="235.57123907615482" r="5" fill="#087e78" stroke="white" stroke-width="1.5"/>
+<circle cx="126.00" cy="247.2414169787765" r="5" fill="#087e78" stroke="white" stroke-width="1.5"/>
+<circle cx="180.00" cy="227.9062109862672" r="5" fill="#087e78" stroke="white" stroke-width="1.5"/>
+<circle cx="234.00" cy="212.96746254681653" r="5" fill="#087e78" stroke="white" stroke-width="1.5"/>
+<circle cx="288.00" cy="207.32802746566793" r="5" fill="#087e78" stroke="white" stroke-width="1.5"/>
+<circle cx="342.00" cy="245.46902309612983" r="5" fill="#087e78" stroke="white" stroke-width="1.5"/>
+<text x="407" y="132" font-size="19" fill="#152e44" font-weight="630" text-anchor="start">七项主研究留一</text>
+<text x="407" y="159" font-size="15" fill="#526d82" font-weight="400" text-anchor="start">加权 AUC · 693 份</text>
+<line x1="442.00" y1="367.0" x2="722.00" y2="367.0" stroke="#d7e3eb" stroke-width="1" stroke-linecap="round"/>
+<text x="435" y="372.0" font-size="14" fill="#526d82" font-weight="400" text-anchor="end">0.3</text>
+<line x1="442.00" y1="308.0" x2="722.00" y2="308.0" stroke="#d7e3eb" stroke-width="1" stroke-linecap="round"/>
+<text x="435" y="313.0" font-size="14" fill="#526d82" font-weight="400" text-anchor="end">0.4</text>
+<line x1="442.00" y1="249.0" x2="722.00" y2="249.0" stroke="#d7e3eb" stroke-width="1" stroke-linecap="round"/>
+<text x="435" y="254.0" font-size="14" fill="#526d82" font-weight="400" text-anchor="end">0.5</text>
+<line x1="442.00" y1="190.0" x2="722.00" y2="190.0" stroke="#d7e3eb" stroke-width="1" stroke-linecap="round"/>
+<text x="435" y="195.0" font-size="14" fill="#526d82" font-weight="400" text-anchor="end">0.6</text>
+<line x1="442.00" y1="233.85211782959996" x2="722.00" y2="233.85211782959996" stroke="#526d82" stroke-width="1.8" stroke-linecap="round"/>
+<text x="446" y="391" font-size="14" fill="#526d82" font-weight="450" text-anchor="middle">投影</text>
+<text x="500" y="391" font-size="14" fill="#526d82" font-weight="450" text-anchor="middle">1</text>
+<text x="554" y="391" font-size="14" fill="#526d82" font-weight="450" text-anchor="middle">2</text>
+<text x="608" y="391" font-size="14" fill="#526d82" font-weight="450" text-anchor="middle">3</text>
+<text x="662" y="391" font-size="14" fill="#526d82" font-weight="450" text-anchor="middle">4</text>
+<text x="716" y="391" font-size="14" fill="#526d82" font-weight="450" text-anchor="middle">归一化</text>
+<line x1="446.00" y1="234.51679447455612" x2="500.00" y2="226.5671002504191" stroke="#b04926" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="500.00" y1="226.5671002504191" x2="554.00" y2="228.11560503156053" stroke="#b04926" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="554.00" y1="228.11560503156053" x2="608.00" y2="229.69611163153" stroke="#b04926" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="608.00" y1="229.69611163153" x2="662.00" y2="228.90988606999008" stroke="#b04926" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="662.00" y1="228.90988606999008" x2="716.00" y2="228.53299438039315" stroke="#b04926" stroke-width="2.8" stroke-linecap="round"/>
+<circle cx="446.00" cy="234.51679447455612" r="5" fill="#b04926" stroke="white" stroke-width="1.5"/>
+<circle cx="500.00" cy="226.5671002504191" r="5" fill="#b04926" stroke="white" stroke-width="1.5"/>
+<circle cx="554.00" cy="228.11560503156053" r="5" fill="#b04926" stroke="white" stroke-width="1.5"/>
+<circle cx="608.00" cy="229.69611163153" r="5" fill="#b04926" stroke="white" stroke-width="1.5"/>
+<circle cx="662.00" cy="228.90988606999008" r="5" fill="#b04926" stroke="white" stroke-width="1.5"/>
+<circle cx="716.00" cy="228.53299438039315" r="5" fill="#b04926" stroke="white" stroke-width="1.5"/>
+<line x1="446.00" y1="237.23829954292114" x2="500.00" y2="244.56971526428293" stroke="#087e78" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="500.00" y1="244.56971526428293" x2="554.00" y2="244.9527680308192" stroke="#087e78" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="554.00" y1="244.9527680308192" x2="608.00" y2="242.19162073829523" stroke="#087e78" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="608.00" y1="242.19162073829523" x2="662.00" y2="243.1855091322618" stroke="#087e78" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="662.00" y1="243.1855091322618" x2="716.00" y2="237.03002194344663" stroke="#087e78" stroke-width="2.8" stroke-linecap="round"/>
+<circle cx="446.00" cy="237.23829954292114" r="5" fill="#087e78" stroke="white" stroke-width="1.5"/>
+<circle cx="500.00" cy="244.56971526428293" r="5" fill="#087e78" stroke="white" stroke-width="1.5"/>
+<circle cx="554.00" cy="244.9527680308192" r="5" fill="#087e78" stroke="white" stroke-width="1.5"/>
+<circle cx="608.00" cy="242.19162073829523" r="5" fill="#087e78" stroke="white" stroke-width="1.5"/>
+<circle cx="662.00" cy="243.1855091322618" r="5" fill="#087e78" stroke="white" stroke-width="1.5"/>
+<circle cx="716.00" cy="237.03002194344663" r="5" fill="#087e78" stroke="white" stroke-width="1.5"/>
+<text x="781" y="132" font-size="19" fill="#152e44" font-weight="630" text-anchor="start">乳腺四队留一</text>
+<text x="781" y="159" font-size="15" fill="#526d82" font-weight="400" text-anchor="start">加权 AUC · 348 份</text>
+<line x1="816.00" y1="367.0" x2="1096.00" y2="367.0" stroke="#d7e3eb" stroke-width="1" stroke-linecap="round"/>
+<text x="809" y="372.0" font-size="14" fill="#526d82" font-weight="400" text-anchor="end">0.3</text>
+<line x1="816.00" y1="308.0" x2="1096.00" y2="308.0" stroke="#d7e3eb" stroke-width="1" stroke-linecap="round"/>
+<text x="809" y="313.0" font-size="14" fill="#526d82" font-weight="400" text-anchor="end">0.4</text>
+<line x1="816.00" y1="249.0" x2="1096.00" y2="249.0" stroke="#d7e3eb" stroke-width="1" stroke-linecap="round"/>
+<text x="809" y="254.0" font-size="14" fill="#526d82" font-weight="400" text-anchor="end">0.5</text>
+<line x1="816.00" y1="190.0" x2="1096.00" y2="190.0" stroke="#d7e3eb" stroke-width="1" stroke-linecap="round"/>
+<text x="809" y="195.0" font-size="14" fill="#526d82" font-weight="400" text-anchor="end">0.6</text>
+<line x1="816.00" y1="320.4615552" x2="1096.00" y2="320.4615552" stroke="#526d82" stroke-width="1.8" stroke-linecap="round"/>
+<text x="820" y="391" font-size="14" fill="#526d82" font-weight="450" text-anchor="middle">投影</text>
+<text x="874" y="391" font-size="14" fill="#526d82" font-weight="450" text-anchor="middle">1</text>
+<text x="928" y="391" font-size="14" fill="#526d82" font-weight="450" text-anchor="middle">2</text>
+<text x="982" y="391" font-size="14" fill="#526d82" font-weight="450" text-anchor="middle">3</text>
+<text x="1036" y="391" font-size="14" fill="#526d82" font-weight="450" text-anchor="middle">4</text>
+<text x="1090" y="391" font-size="14" fill="#526d82" font-weight="450" text-anchor="middle">归一化</text>
+<line x1="820.00" y1="329.9805689493769" x2="874.00" y2="330.85938364701803" stroke="#b04926" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="874.00" y1="330.85938364701803" x2="928.00" y2="328.46809800424927" stroke="#b04926" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="928.00" y1="328.46809800424927" x2="982.00" y2="328.26688587902436" stroke="#b04926" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="982.00" y1="328.26688587902436" x2="1036.00" y2="331.701224453426" stroke="#b04926" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="1036.00" y1="331.701224453426" x2="1090.00" y2="333.6765283357793" stroke="#b04926" stroke-width="2.8" stroke-linecap="round"/>
+<circle cx="820.00" cy="329.9805689493769" r="5" fill="#b04926" stroke="white" stroke-width="1.5"/>
+<circle cx="874.00" cy="330.85938364701803" r="5" fill="#b04926" stroke="white" stroke-width="1.5"/>
+<circle cx="928.00" cy="328.46809800424927" r="5" fill="#b04926" stroke="white" stroke-width="1.5"/>
+<circle cx="982.00" cy="328.26688587902436" r="5" fill="#b04926" stroke="white" stroke-width="1.5"/>
+<circle cx="1036.00" cy="331.701224453426" r="5" fill="#b04926" stroke="white" stroke-width="1.5"/>
+<circle cx="1090.00" cy="333.6765283357793" r="5" fill="#b04926" stroke="white" stroke-width="1.5"/>
+<line x1="820.00" y1="329.6055661850063" x2="874.00" y2="324.492382375586" stroke="#087e78" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="874.00" y1="324.492382375586" x2="928.00" y2="306.8922754769297" stroke="#087e78" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="928.00" y1="306.8922754769297" x2="982.00" y2="278.20339535377076" stroke="#087e78" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="982.00" y1="278.20339535377076" x2="1036.00" y2="268.28267576314016" stroke="#087e78" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="1036.00" y1="268.28267576314016" x2="1090.00" y2="274.3108182037548" stroke="#087e78" stroke-width="2.8" stroke-linecap="round"/>
+<circle cx="820.00" cy="329.6055661850063" r="5" fill="#087e78" stroke="white" stroke-width="1.5"/>
+<circle cx="874.00" cy="324.492382375586" r="5" fill="#087e78" stroke="white" stroke-width="1.5"/>
+<circle cx="928.00" cy="306.8922754769297" r="5" fill="#087e78" stroke="white" stroke-width="1.5"/>
+<circle cx="982.00" cy="278.20339535377076" r="5" fill="#087e78" stroke="white" stroke-width="1.5"/>
+<circle cx="1036.00" cy="268.28267576314016" r="5" fill="#087e78" stroke="white" stroke-width="1.5"/>
+<circle cx="1090.00" cy="274.3108182037548" r="5" fill="#087e78" stroke="white" stroke-width="1.5"/>
+<text x="26" y="436" font-size="15" fill="#526d82" font-weight="400" text-anchor="start">横轴依次为投影、4 个通路交互层和最终归一化。中、右两图共享纵轴，临床读头在每层分别重拟合。</text>
+<text x="26" y="461" font-size="15" fill="#526d82" font-weight="400" text-anchor="start">删窗检索使用同源增强视图，不能代替独立重复测量。仅用于机制分析，未用这些外测结果挑选层或阈值。</text>
+</g></svg>
