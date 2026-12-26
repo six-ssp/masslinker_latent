@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1070 395" width="1070" height="395" role="img" aria-label="降低强度阈值后稳定窗数变化">
+<rect width="1070" height="395" fill="white"/>
+<g font-family="system-ui, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="27" y="41" font-size="24" fill="#152e44" font-weight="680" text-anchor="start">降低阈值后，仅肾血清的稳定窗增幅超过三倍</text>
+<text x="27" y="72" font-size="15" fill="#526d82" font-weight="400" text-anchor="start">每项随机抽 5 份原谱，稳定窗须在至少 3 次连续 MS1 扫描中命中。每格为每针均值。</text>
+<text x="26" y="115" font-size="16" fill="#526d82" font-weight="400" text-anchor="start">队列</text>
+<text x="280" y="115" font-size="15" fill="#526d82" font-weight="500" text-anchor="middle">强度 &gt; 1000</text>
+<text x="442" y="115" font-size="15" fill="#526d82" font-weight="500" text-anchor="middle">强度 &gt; 100</text>
+<text x="604" y="115" font-size="15" fill="#526d82" font-weight="500" text-anchor="middle">强度 &gt; 10</text>
+<text x="766" y="115" font-size="15" fill="#526d82" font-weight="500" text-anchor="middle">强度 &gt; 0</text>
+<text x="951" y="115" font-size="15" fill="#526d82" font-weight="500" text-anchor="middle">100 相对 1000</text>
+<text x="26" y="153" font-size="17" fill="#152e44" font-weight="600" text-anchor="start">肾血清</text>
+<rect x="203" y="129" width="154" height="38" rx="4" fill="#087e78" fill-opacity="0.193"/>
+<text x="280" y="154" font-size="17" fill="#152e44" font-weight="600" text-anchor="middle">15.4</text>
+<rect x="365" y="129" width="154" height="38" rx="4" fill="#087e78" fill-opacity="0.366"/>
+<text x="442" y="154" font-size="17" fill="#152e44" font-weight="600" text-anchor="middle">68.8</text>
+<rect x="527" y="129" width="154" height="38" rx="4" fill="#087e78" fill-opacity="0.681"/>
+<text x="604" y="154" font-size="17" fill="white" font-weight="600" text-anchor="middle">423.0</text>
+<rect x="689" y="129" width="154" height="38" rx="4" fill="#087e78" fill-opacity="0.713"/>
+<text x="766" y="154" font-size="17" fill="white" font-weight="600" text-anchor="middle">493.2</text>
+<text x="951" y="154" font-size="19" fill="#b04926" font-weight="680" text-anchor="middle">4.47×</text>
+<text x="26" y="197" font-size="17" fill="#152e44" font-weight="600" text-anchor="start">捷克胰</text>
+<rect x="203" y="173" width="154" height="38" rx="4" fill="#087e78" fill-opacity="0.078"/>
+<text x="280" y="198" font-size="17" fill="#152e44" font-weight="600" text-anchor="middle">1.8</text>
+<rect x="365" y="173" width="154" height="38" rx="4" fill="#087e78" fill-opacity="0.080"/>
+<text x="442" y="198" font-size="17" fill="#152e44" font-weight="600" text-anchor="middle">2.0</text>
+<rect x="527" y="173" width="154" height="38" rx="4" fill="#087e78" fill-opacity="0.080"/>
+<text x="604" y="198" font-size="17" fill="#152e44" font-weight="600" text-anchor="middle">2.0</text>
+<rect x="689" y="173" width="154" height="38" rx="4" fill="#087e78" fill-opacity="0.080"/>
+<text x="766" y="198" font-size="17" fill="#152e44" font-weight="600" text-anchor="middle">2.0</text>
+<text x="951" y="198" font-size="19" fill="#152e44" font-weight="680" text-anchor="middle">1.11×</text>
+<text x="26" y="241" font-size="17" fill="#152e44" font-weight="600" text-anchor="start">天津肺</text>
+<rect x="203" y="217" width="154" height="38" rx="4" fill="#087e78" fill-opacity="0.234"/>
+<text x="280" y="242" font-size="17" fill="#152e44" font-weight="600" text-anchor="middle">23.6</text>
+<rect x="365" y="217" width="154" height="38" rx="4" fill="#087e78" fill-opacity="0.271"/>
+<text x="442" y="242" font-size="17" fill="#152e44" font-weight="600" text-anchor="middle">33.0</text>
+<rect x="527" y="217" width="154" height="38" rx="4" fill="#087e78" fill-opacity="0.348"/>
+<text x="604" y="242" font-size="17" fill="#152e44" font-weight="600" text-anchor="middle">60.4</text>
+<rect x="689" y="217" width="154" height="38" rx="4" fill="#087e78" fill-opacity="0.348"/>
+<text x="766" y="242" font-size="17" fill="#152e44" font-weight="600" text-anchor="middle">60.4</text>
+<text x="951" y="242" font-size="19" fill="#152e44" font-weight="680" text-anchor="middle">1.40×</text>
+<text x="26" y="285" font-size="17" fill="#152e44" font-weight="600" text-anchor="start">北京肺</text>
+<rect x="203" y="261" width="154" height="38" rx="4" fill="#087e78" fill-opacity="0.855"/>
+<text x="280" y="286" font-size="17" fill="white" font-weight="600" text-anchor="middle">938.0</text>
+<rect x="365" y="261" width="154" height="38" rx="4" fill="#087e78" fill-opacity="0.855"/>
+<text x="442" y="286" font-size="17" fill="white" font-weight="600" text-anchor="middle">938.0</text>
+<rect x="527" y="261" width="154" height="38" rx="4" fill="#087e78" fill-opacity="0.855"/>
+<text x="604" y="286" font-size="17" fill="white" font-weight="600" text-anchor="middle">938.0</text>
+<rect x="689" y="261" width="154" height="38" rx="4" fill="#087e78" fill-opacity="0.855"/>
+<text x="766" y="286" font-size="17" fill="white" font-weight="600" text-anchor="middle">938.0</text>
+<text x="951" y="286" font-size="19" fill="#152e44" font-weight="680" text-anchor="middle">1.00×</text>
+<text x="26" y="329" font-size="17" fill="#152e44" font-weight="600" text-anchor="start">杭州胰</text>
+<rect x="203" y="305" width="154" height="38" rx="4" fill="#087e78" fill-opacity="0.410"/>
+<text x="280" y="330" font-size="17" fill="#152e44" font-weight="600" text-anchor="middle">92.6</text>
+<rect x="365" y="305" width="154" height="38" rx="4" fill="#087e78" fill-opacity="0.410"/>
+<text x="442" y="330" font-size="17" fill="#152e44" font-weight="600" text-anchor="middle">92.6</text>
+<rect x="527" y="305" width="154" height="38" rx="4" fill="#087e78" fill-opacity="0.410"/>
+<text x="604" y="330" font-size="17" fill="#152e44" font-weight="600" text-anchor="middle">92.6</text>
+<rect x="689" y="305" width="154" height="38" rx="4" fill="#087e78" fill-opacity="0.410"/>
+<text x="766" y="330" font-size="17" fill="#152e44" font-weight="600" text-anchor="middle">92.6</text>
+<text x="951" y="330" font-size="19" fill="#152e44" font-weight="680" text-anchor="middle">1.00×</text>
+<text x="27" y="373" font-size="14" fill="#526d82" font-weight="400" text-anchor="start">颜色按 log(1 + 稳定窗数) 渐深。连续命中包含可能的背景，不能等同于确认的代谢物数。</text>
+</g></svg>
