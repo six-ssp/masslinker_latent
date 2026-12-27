@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="560" viewBox="0 0 1140 560" role="img" aria-label="天津和三项胰腺开发研究上，原通路分箱、全谱及十九套质量移位对照 AUC">
+<rect width="1140" height="560" fill="#f7fafc" rx="18"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#13253b">
+<text x="32" y="46" font-size="28" fill="#13253b" font-weight="700" text-anchor="start">质量位置与排序能力</text>
+<text x="32" y="78" font-size="18" fill="#213d57" font-weight="400" text-anchor="start">固定岭回归，按研究留出或早批外推。横线表示 19 套移位对照的最小值至最大值。</text>
+<circle cx="40" cy="111" r="7" fill="#007f70"/>
+<text x="57" y="117" font-size="17" fill="#213d57" font-weight="400" text-anchor="start">原通路映射</text>
+<rect x="220" y="105" width="12" height="12" fill="#bf5214" rx="1.5"/>
+<text x="242" y="117" font-size="17" fill="#213d57" font-weight="400" text-anchor="start">全谱分箱</text>
+<line x1="397" y1="111" x2="455" y2="111" stroke="#b4c5df" stroke-width="6" stroke-linecap="round" />
+<circle cx="426" cy="111" r="5" fill="#426197"/>
+<text x="468" y="117" font-size="17" fill="#213d57" font-weight="400" text-anchor="start">移位均值及范围</text>
+<text x="32" y="161" font-size="16" fill="#13253b" font-weight="600" text-anchor="start">预测队列</text>
+<text x="924" y="161" font-size="16" fill="#13253b" font-weight="600" text-anchor="middle">原映射 AUC</text>
+<text x="1052" y="161" font-size="16" fill="#13253b" font-weight="600" text-anchor="middle">原映射 ACC</text>
+<line x1="184" y1="177" x2="184" y2="469" stroke="#d9e3ed" stroke-width="1" stroke-linecap="round" />
+<text x="184" y="161" font-size="16" fill="#13253b" font-weight="400" text-anchor="middle">0.2</text>
+<line x1="265" y1="177" x2="265" y2="469" stroke="#d9e3ed" stroke-width="1" stroke-linecap="round" />
+<text x="265" y="161" font-size="16" fill="#13253b" font-weight="400" text-anchor="middle">0.3</text>
+<line x1="346" y1="177" x2="346" y2="469" stroke="#d9e3ed" stroke-width="1" stroke-linecap="round" />
+<text x="346" y="161" font-size="16" fill="#13253b" font-weight="400" text-anchor="middle">0.4</text>
+<line x1="427" y1="177" x2="427" y2="469" stroke="#69829e" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 6"/>
+<text x="427" y="161" font-size="16" fill="#13253b" font-weight="400" text-anchor="middle">0.5</text>
+<line x1="508" y1="177" x2="508" y2="469" stroke="#d9e3ed" stroke-width="1" stroke-linecap="round" />
+<text x="508" y="161" font-size="16" fill="#13253b" font-weight="400" text-anchor="middle">0.6</text>
+<line x1="589" y1="177" x2="589" y2="469" stroke="#d9e3ed" stroke-width="1" stroke-linecap="round" />
+<text x="589" y="161" font-size="16" fill="#13253b" font-weight="400" text-anchor="middle">0.7</text>
+<line x1="670" y1="177" x2="670" y2="469" stroke="#d9e3ed" stroke-width="1" stroke-linecap="round" />
+<text x="670" y="161" font-size="16" fill="#13253b" font-weight="400" text-anchor="middle">0.8</text>
+<line x1="751" y1="177" x2="751" y2="469" stroke="#d9e3ed" stroke-width="1" stroke-linecap="round" />
+<text x="751" y="161" font-size="16" fill="#13253b" font-weight="400" text-anchor="middle">0.9</text>
+<line x1="832" y1="177" x2="832" y2="469" stroke="#d9e3ed" stroke-width="1" stroke-linecap="round" />
+<text x="832" y="161" font-size="16" fill="#13253b" font-weight="400" text-anchor="middle">1.0</text>
+<text x="32" y="212" font-size="19" fill="#13253b" font-weight="600" text-anchor="start">天津晚批</text>
+<text x="32" y="234" font-size="15" fill="#213d57" font-weight="400" text-anchor="start">n = 59</text>
+<line x1="577.1" y1="214" x2="828.22" y2="214" stroke="#b4c5df" stroke-width="6" stroke-linecap="round" />
+<circle cx="684.53" cy="214" r="5" fill="#426197"/>
+<circle cx="611.09" cy="199" r="7" fill="#007f70"/>
+<rect x="821.28" y="223" width="12" height="12" fill="#bf5214" rx="1.5"/>
+<text x="924" y="221" font-size="21" fill="#007f70" font-weight="600" text-anchor="middle">0.7273</text>
+<text x="1052" y="221" font-size="21" fill="#13253b" font-weight="600" text-anchor="middle">69.49%</text>
+<line x1="26" y1="250" x2="1112" y2="250" stroke="#d9e3ed" stroke-width="1" stroke-linecap="round" />
+<text x="32" y="285" font-size="19" fill="#13253b" font-weight="600" text-anchor="start">北京胰</text>
+<text x="32" y="307" font-size="15" fill="#213d57" font-weight="400" text-anchor="start">n = 17</text>
+<line x1="233.5" y1="287" x2="760" y2="287" stroke="#b4c5df" stroke-width="6" stroke-linecap="round" />
+<circle cx="494.26" cy="287" r="5" fill="#426197"/>
+<circle cx="622.75" cy="272" r="7" fill="#007f70"/>
+<rect x="513.25" y="296" width="12" height="12" fill="#bf5214" rx="1.5"/>
+<text x="924" y="294" font-size="21" fill="#007f70" font-weight="600" text-anchor="middle">0.7417</text>
+<text x="1052" y="294" font-size="21" fill="#13253b" font-weight="600" text-anchor="middle">52.94%</text>
+<line x1="26" y1="323" x2="1112" y2="323" stroke="#d9e3ed" stroke-width="1" stroke-linecap="round" />
+<text x="32" y="358" font-size="19" fill="#13253b" font-weight="600" text-anchor="start">捷克胰</text>
+<text x="32" y="380" font-size="15" fill="#213d57" font-weight="400" text-anchor="start">n = 255</text>
+<line x1="304.49" y1="360" x2="528.33" y2="360" stroke="#b4c5df" stroke-width="6" stroke-linecap="round" />
+<circle cx="448.5" cy="360" r="5" fill="#426197"/>
+<circle cx="437.87" cy="345" r="7" fill="#007f70"/>
+<rect x="491.1" y="369" width="12" height="12" fill="#bf5214" rx="1.5"/>
+<text x="924" y="367" font-size="21" fill="#007f70" font-weight="600" text-anchor="middle">0.5134</text>
+<text x="1052" y="367" font-size="21" fill="#13253b" font-weight="600" text-anchor="middle">50.67%</text>
+<line x1="26" y1="396" x2="1112" y2="396" stroke="#d9e3ed" stroke-width="1" stroke-linecap="round" />
+<text x="32" y="431" font-size="19" fill="#13253b" font-weight="600" text-anchor="start">杭州血浆</text>
+<text x="32" y="453" font-size="15" fill="#213d57" font-weight="400" text-anchor="start">n = 101</text>
+<line x1="373.13" y1="433" x2="725.14" y2="433" stroke="#b4c5df" stroke-width="6" stroke-linecap="round" />
+<circle cx="501.27" cy="433" r="5" fill="#426197"/>
+<circle cx="671.02" cy="418" r="7" fill="#007f70"/>
+<rect x="545.64" y="442" width="12" height="12" fill="#bf5214" rx="1.5"/>
+<text x="924" y="440" font-size="21" fill="#007f70" font-weight="600" text-anchor="middle">0.8013</text>
+<text x="1052" y="440" font-size="21" fill="#13253b" font-weight="600" text-anchor="middle">52.67%</text>
+<line x1="26" y1="469" x2="1112" y2="469" stroke="#d9e3ed" stroke-width="1" stroke-linecap="round" />
+<text x="32" y="506" font-size="19" fill="#13253b" font-weight="600" text-anchor="start">杭州的排序较好，固定切点仍把 96.44% 的样本判为阳性。</text>
+<text x="32" y="536" font-size="16" fill="#213d57" font-weight="400" text-anchor="start">开发集诊断  /  移位范围不表示置信区间，四个方向的训练来源不同，不能合并为七研究结果。</text>
+</g>
+</svg>
