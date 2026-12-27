@@ -21,6 +21,11 @@ static std::string get_filename_no_ext(const std::string& path) {
 }
 
 int main(int argc, char* argv[]) {
+#ifdef MASSLINKER_REPLAY_FIXED_CACHE
+    // Match the archived CPU encoder's GEMM blocking before the first fit.
+    // These are software hints in bytes. No CPU or system settings change.
+    Eigen::setCpuCacheSizes(49152, 3145728, 37748736);
+#endif
     if (argc < 4) {
         std::cerr << "Usage: " << argv[0] << " <work_dir> <output_dir> <polarity> [data_dir] [--method pinv|ridge|nnls|compare]" << std::endl;
         std::cerr << "  work_dir: Directory containing mzXML/mzML files" << std::endl;
