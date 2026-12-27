@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="454" viewBox="0 0 1120 454">
+<rect width="1120" height="454" rx="14" fill="#f7f9fc"/>
+<g font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" fill="#1a2e42">
+<text x="35" y="41" text-anchor="start" font-size="25" font-weight="700" fill="#1a2e42">同一批谱、同一处遮挡，能恢复什么？</text>
+<text x="35" y="74" text-anchor="start" font-size="17" font-weight="400" fill="#496078">17 项研究  ·  721 对来源  ·  1,441 组同极性比较  ·  95% 研究配对重抽区间</text>
+<text x="38" y="174" text-anchor="start" font-size="17" font-weight="400" fill="#1a2e42">上轮回归</text>
+<text x="38" y="229" text-anchor="start" font-size="17" font-weight="400" fill="#1a2e42">单张恢复</text>
+<text x="38" y="284" text-anchor="start" font-size="17" font-weight="700" fill="#1a2e42">隐藏差量</text>
+<text x="38" y="339" text-anchor="start" font-size="17" font-weight="400" fill="#1a2e42">可见差量</text>
+<text x="164" y="119" text-anchor="start" font-size="19" font-weight="700" fill="#007974">单张数值改善率（%）</text>
+<line x1="164" y1="139" x2="164" y2="362" stroke="#dde4ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="164" y="386" text-anchor="middle" font-size="14" font-weight="400" fill="#1a2e42">-5</text>
+<line x1="201.77777777777777" y1="139" x2="201.77777777777777" y2="362" stroke="#607289" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="201.77777777777777" y="386" text-anchor="middle" font-size="14" font-weight="400" fill="#1a2e42">0</text>
+<line x1="239.55555555555554" y1="139" x2="239.55555555555554" y2="362" stroke="#dde4ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="239.55555555555554" y="386" text-anchor="middle" font-size="14" font-weight="400" fill="#1a2e42">5</text>
+<line x1="277.3333333333333" y1="139" x2="277.3333333333333" y2="362" stroke="#dde4ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="277.3333333333333" y="386" text-anchor="middle" font-size="14" font-weight="400" fill="#1a2e42">10</text>
+<line x1="315.1111111111111" y1="139" x2="315.1111111111111" y2="362" stroke="#dde4ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="315.1111111111111" y="386" text-anchor="middle" font-size="14" font-weight="400" fill="#1a2e42">15</text>
+<line x1="352.8888888888889" y1="139" x2="352.8888888888889" y2="362" stroke="#dde4ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="352.8888888888889" y="386" text-anchor="middle" font-size="14" font-weight="400" fill="#1a2e42">20</text>
+<line x1="390.66666666666663" y1="139" x2="390.66666666666663" y2="362" stroke="#dde4ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="390.66666666666663" y="386" text-anchor="middle" font-size="14" font-weight="400" fill="#1a2e42">25</text>
+<line x1="428.44444444444446" y1="139" x2="428.44444444444446" y2="362" stroke="#dde4ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="428.44444444444446" y="386" text-anchor="middle" font-size="14" font-weight="400" fill="#1a2e42">30</text>
+<line x1="466.22222222222223" y1="139" x2="466.22222222222223" y2="362" stroke="#dde4ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="466.22222222222223" y="386" text-anchor="middle" font-size="14" font-weight="400" fill="#1a2e42">35</text>
+<line x1="504" y1="139" x2="504" y2="362" stroke="#dde4ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="504" y="386" text-anchor="middle" font-size="14" font-weight="400" fill="#1a2e42">40</text>
+<line x1="219.13161310446088" y1="168" x2="348.2366295519913" y2="168" stroke="#007974" stroke-width="2.5" stroke-dasharray="none"/>
+<line x1="219.13161310446088" y1="162" x2="219.13161310446088" y2="174" stroke="#007974" stroke-width="2" stroke-dasharray="none"/>
+<line x1="348.2366295519913" y1="162" x2="348.2366295519913" y2="174" stroke="#007974" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="292.21132655314705" cy="168" r="6.5" fill="#007974"/>
+<text x="519" y="174" text-anchor="start" font-size="17" font-weight="650" fill="#007974">+11.97</text>
+<line x1="350.7369964867271" y1="223" x2="486.01988802270046" y2="223" stroke="#007974" stroke-width="2.5" stroke-dasharray="none"/>
+<line x1="350.7369964867271" y1="217" x2="350.7369964867271" y2="229" stroke="#007974" stroke-width="2" stroke-dasharray="none"/>
+<line x1="486.01988802270046" y1="217" x2="486.01988802270046" y2="229" stroke="#007974" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="438.02874394888886" cy="223" r="6.5" fill="#007974"/>
+<text x="519" y="229" text-anchor="start" font-size="17" font-weight="650" fill="#007974">+31.27</text>
+<line x1="345.8755752255862" y1="278" x2="480.5892730784083" y2="278" stroke="#007974" stroke-width="2.5" stroke-dasharray="none"/>
+<line x1="345.8755752255862" y1="272" x2="345.8755752255862" y2="284" stroke="#007974" stroke-width="2" stroke-dasharray="none"/>
+<line x1="480.5892730784083" y1="272" x2="480.5892730784083" y2="284" stroke="#007974" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="432.90008421187326" cy="278" r="6.5" fill="#007974"/>
+<text x="519" y="284" text-anchor="start" font-size="17" font-weight="650" fill="#007974">+30.59</text>
+<line x1="348.3842634818816" y1="333" x2="481.86938397891043" y2="333" stroke="#007974" stroke-width="2.5" stroke-dasharray="none"/>
+<line x1="348.3842634818816" y1="327" x2="348.3842634818816" y2="339" stroke="#007974" stroke-width="2" stroke-dasharray="none"/>
+<line x1="481.86938397891043" y1="327" x2="481.86938397891043" y2="339" stroke="#007974" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="434.47986789826643" cy="333" r="6.5" fill="#007974"/>
+<text x="519" y="339" text-anchor="start" font-size="17" font-weight="650" fill="#007974">+30.80</text>
+<text x="670" y="119" text-anchor="start" font-size="19" font-weight="700" fill="#ad4e1a">两张谱的差量改善率（%）</text>
+<line x1="670" y1="139" x2="670" y2="362" stroke="#dde4ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="670" y="386" text-anchor="middle" font-size="14" font-weight="400" fill="#1a2e42">-18</text>
+<line x1="704" y1="139" x2="704" y2="362" stroke="#dde4ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="704" y="386" text-anchor="middle" font-size="14" font-weight="400" fill="#1a2e42">-16</text>
+<line x1="738" y1="139" x2="738" y2="362" stroke="#dde4ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="738" y="386" text-anchor="middle" font-size="14" font-weight="400" fill="#1a2e42">-14</text>
+<line x1="772" y1="139" x2="772" y2="362" stroke="#dde4ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="772" y="386" text-anchor="middle" font-size="14" font-weight="400" fill="#1a2e42">-12</text>
+<line x1="806" y1="139" x2="806" y2="362" stroke="#dde4ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="806" y="386" text-anchor="middle" font-size="14" font-weight="400" fill="#1a2e42">-10</text>
+<line x1="840" y1="139" x2="840" y2="362" stroke="#dde4ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="840" y="386" text-anchor="middle" font-size="14" font-weight="400" fill="#1a2e42">-8</text>
+<line x1="874" y1="139" x2="874" y2="362" stroke="#dde4ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="874" y="386" text-anchor="middle" font-size="14" font-weight="400" fill="#1a2e42">-6</text>
+<line x1="908" y1="139" x2="908" y2="362" stroke="#dde4ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="908" y="386" text-anchor="middle" font-size="14" font-weight="400" fill="#1a2e42">-4</text>
+<line x1="942" y1="139" x2="942" y2="362" stroke="#dde4ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="942" y="386" text-anchor="middle" font-size="14" font-weight="400" fill="#1a2e42">-2</text>
+<line x1="976" y1="139" x2="976" y2="362" stroke="#607289" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="976" y="386" text-anchor="middle" font-size="14" font-weight="400" fill="#1a2e42">0</text>
+<line x1="1010" y1="139" x2="1010" y2="362" stroke="#dde4ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="1010" y="386" text-anchor="middle" font-size="14" font-weight="400" fill="#1a2e42">2</text>
+<line x1="707.770848532628" y1="168" x2="798.7246391075566" y2="168" stroke="#ad4e1a" stroke-width="2.5" stroke-dasharray="none"/>
+<line x1="707.770848532628" y1="162" x2="707.770848532628" y2="174" stroke="#ad4e1a" stroke-width="2" stroke-dasharray="none"/>
+<line x1="798.7246391075566" y1="162" x2="798.7246391075566" y2="174" stroke="#ad4e1a" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="751.842002726694" cy="168" r="6.5" fill="#ad4e1a"/>
+<text x="1025" y="174" text-anchor="start" font-size="17" font-weight="650" fill="#ad4e1a">−13.19</text>
+<line x1="891.959509221557" y1="223" x2="947.388495466988" y2="223" stroke="#ad4e1a" stroke-width="2.5" stroke-dasharray="none"/>
+<line x1="891.959509221557" y1="217" x2="891.959509221557" y2="229" stroke="#ad4e1a" stroke-width="2" stroke-dasharray="none"/>
+<line x1="947.388495466988" y1="217" x2="947.388495466988" y2="229" stroke="#ad4e1a" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="916.4785628280388" cy="223" r="6.5" fill="#ad4e1a"/>
+<text x="1025" y="229" text-anchor="start" font-size="17" font-weight="650" fill="#ad4e1a">−3.50</text>
+<line x1="904.8541778100656" y1="278" x2="956.1279299104244" y2="278" stroke="#ad4e1a" stroke-width="2.5" stroke-dasharray="none"/>
+<line x1="904.8541778100656" y1="272" x2="904.8541778100656" y2="284" stroke="#ad4e1a" stroke-width="2" stroke-dasharray="none"/>
+<line x1="956.1279299104244" y1="272" x2="956.1279299104244" y2="284" stroke="#ad4e1a" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="927.4345826964178" cy="278" r="6.5" fill="#ad4e1a"/>
+<text x="1025" y="284" text-anchor="start" font-size="17" font-weight="650" fill="#ad4e1a">−2.86</text>
+<line x1="887.3590100263905" y1="333" x2="941.4235321521858" y2="333" stroke="#ad4e1a" stroke-width="2.5" stroke-dasharray="none"/>
+<line x1="887.3590100263905" y1="327" x2="887.3590100263905" y2="339" stroke="#ad4e1a" stroke-width="2" stroke-dasharray="none"/>
+<line x1="941.4235321521858" y1="327" x2="941.4235321521858" y2="339" stroke="#ad4e1a" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="911.9035434914153" cy="333" r="6.5" fill="#ad4e1a"/>
+<text x="1025" y="339" text-anchor="start" font-size="17" font-weight="650" fill="#ad4e1a">−3.77</text>
+<text x="560" y="430" text-anchor="middle" font-size="17" font-weight="400" fill="#445770">虚线为零预测。左图的零预测取谱内中心，右图的零预测假定两张谱在各隐藏位置相同。</text>
+</g>
+</svg>
