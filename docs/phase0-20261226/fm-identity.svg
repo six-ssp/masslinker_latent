@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="502" viewBox="0 0 1180 502" role="img" aria-label="训练损失与技术复测、疾病分类对比">
+<rect width="1180" height="502" rx="20" fill="#f3f7fa"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#193957"><text x="35" y="44" font-size="27" text-anchor="start" fill="#142e4a" font-weight="700">训练损失降低，跨研究分类退步</text>
+<text x="35" y="81" font-size="17" text-anchor="start" fill="#193957" font-weight="400">同一物理输入、相同 M1 读出。右侧按各自指标比较原通路和第 10 轮残差。</text>
+<rect x="28" y="102" width="535" height="344" rx="13" fill="#fff"/>
+<rect x="581" y="102" width="573" height="344" rx="13" fill="#fff"/>
+<text x="54" y="144" font-size="20" text-anchor="start" fill="#17334a" font-weight="700">每轮训练损失</text>
+<text x="91" y="376.59999999999997" font-size="15" text-anchor="end" fill="#193957" font-weight="400">0.75</text>
+<line x1="100" y1="370.59999999999997" x2="530" y2="370.59999999999997" stroke="#dfe9ef" stroke-width="1"/>
+<text x="91" y="337.59999999999997" font-size="15" text-anchor="end" fill="#193957" font-weight="400">0.80</text>
+<line x1="100" y1="331.59999999999997" x2="530" y2="331.59999999999997" stroke="#dfe9ef" stroke-width="1"/>
+<text x="91" y="298.6" font-size="15" text-anchor="end" fill="#193957" font-weight="400">0.85</text>
+<line x1="100" y1="292.6" x2="530" y2="292.6" stroke="#dfe9ef" stroke-width="1"/>
+<text x="91" y="259.59999999999997" font-size="15" text-anchor="end" fill="#193957" font-weight="400">0.90</text>
+<line x1="100" y1="253.59999999999997" x2="530" y2="253.59999999999997" stroke="#dfe9ef" stroke-width="1"/>
+<text x="91" y="220.60000000000002" font-size="15" text-anchor="end" fill="#193957" font-weight="400">0.95</text>
+<line x1="100" y1="214.60000000000002" x2="530" y2="214.60000000000002" stroke="#dfe9ef" stroke-width="1"/>
+<text x="91" y="181.59999999999997" font-size="15" text-anchor="end" fill="#193957" font-weight="400">1.00</text>
+<line x1="100" y1="175.59999999999997" x2="530" y2="175.59999999999997" stroke="#dfe9ef" stroke-width="1"/>
+<polyline points="106,207.47586255371567 152,215.2424668654799 198,224.18573637902733 244,234.89813273251053 290,256.5392277151346 336,282.9375983536243 382,297.98686259835955 428,341.91889358162877 474,337.52885816097256 520,355.563554367423" fill="none" stroke="#127c78" stroke-width="4"/>
+<circle cx="106" cy="207.47586255371567" r="5" fill="#127c78"/>
+<text x="106" y="419" font-size="15" text-anchor="middle" fill="#193957" font-weight="400">1</text>
+<text x="106" y="194.47586255371567" font-size="16" text-anchor="middle" fill="#0d6460" font-weight="700">0.9591</text>
+<circle cx="152" cy="215.2424668654799" r="5" fill="#127c78"/>
+<text x="152" y="419" font-size="15" text-anchor="middle" fill="#193957" font-weight="400">2</text>
+<circle cx="198" cy="224.18573637902733" r="5" fill="#127c78"/>
+<text x="198" y="419" font-size="15" text-anchor="middle" fill="#193957" font-weight="400">3</text>
+<circle cx="244" cy="234.89813273251053" r="5" fill="#127c78"/>
+<text x="244" y="419" font-size="15" text-anchor="middle" fill="#193957" font-weight="400">4</text>
+<circle cx="290" cy="256.5392277151346" r="5" fill="#127c78"/>
+<text x="290" y="419" font-size="15" text-anchor="middle" fill="#193957" font-weight="400">5</text>
+<circle cx="336" cy="282.9375983536243" r="5" fill="#127c78"/>
+<text x="336" y="419" font-size="15" text-anchor="middle" fill="#193957" font-weight="400">6</text>
+<circle cx="382" cy="297.98686259835955" r="5" fill="#127c78"/>
+<text x="382" y="419" font-size="15" text-anchor="middle" fill="#193957" font-weight="400">7</text>
+<circle cx="428" cy="341.91889358162877" r="5" fill="#127c78"/>
+<text x="428" y="419" font-size="15" text-anchor="middle" fill="#193957" font-weight="400">8</text>
+<circle cx="474" cy="337.52885816097256" r="5" fill="#127c78"/>
+<text x="474" y="419" font-size="15" text-anchor="middle" fill="#193957" font-weight="400">9</text>
+<circle cx="520" cy="355.563554367423" r="5" fill="#127c78"/>
+<text x="520" y="419" font-size="15" text-anchor="middle" fill="#193957" font-weight="400">10</text>
+<text x="515" y="380.563554367423" font-size="16" text-anchor="middle" fill="#0d6460" font-weight="700">0.7693</text>
+<text x="609" y="144" font-size="20" text-anchor="start" fill="#17334a" font-weight="700">训练改善能否迁移</text>
+<text x="993" y="144" font-size="16" text-anchor="middle" fill="#146d67" font-weight="700">原通路</text>
+<text x="1096" y="144" font-size="16" text-anchor="middle" fill="#ac472e" font-weight="700">残差</text>
+<text x="608" y="202" font-size="16" text-anchor="start" fill="#193957" font-weight="400">技术配对率</text>
+<line x1="742" y1="197" x2="938" y2="197" stroke="#dce6ee" stroke-width="2"/>
+<line x1="906.563288" y1="197" x2="910.5674379999999" y2="197" stroke="#8091a1" stroke-width="4"/>
+<circle cx="906.563288" cy="197" r="6" fill="#146d67"/>
+<text x="993" y="202" font-size="17" text-anchor="middle" fill="#146d67" font-weight="700">59.15%</text>
+<circle cx="910.5674379999999" cy="197" r="6" fill="#ac472e"/>
+<text x="1096" y="202" font-size="17" text-anchor="middle" fill="#ac472e" font-weight="700">59.53%</text>
+<text x="608" y="259" font-size="16" text-anchor="start" fill="#193957" font-weight="400">七研究 AUC</text>
+<line x1="742" y1="254" x2="938" y2="254" stroke="#dce6ee" stroke-width="2"/>
+<line x1="884.04804" y1="254" x2="789.2904" y2="254" stroke="#8091a1" stroke-width="4"/>
+<circle cx="884.04804" cy="254" r="6" fill="#146d67"/>
+<text x="993" y="259" font-size="17" text-anchor="middle" fill="#146d67" font-weight="700">0.5702</text>
+<circle cx="789.2904" cy="254" r="6" fill="#ac472e"/>
+<text x="1096" y="259" font-size="17" text-anchor="middle" fill="#ac472e" font-weight="700">0.4808</text>
+<text x="608" y="316" font-size="16" text-anchor="start" fill="#193957" font-weight="400">乳腺 AUC</text>
+<line x1="742" y1="311" x2="938" y2="311" stroke="#dce6ee" stroke-width="2"/>
+<line x1="808.752" y1="311" x2="776.74" y2="311" stroke="#8091a1" stroke-width="4"/>
+<circle cx="808.752" cy="311" r="6" fill="#146d67"/>
+<text x="993" y="316" font-size="17" text-anchor="middle" fill="#146d67" font-weight="700">0.4992</text>
+<circle cx="776.74" cy="311" r="6" fill="#ac472e"/>
+<text x="1096" y="316" font-size="17" text-anchor="middle" fill="#ac472e" font-weight="700">0.4690</text>
+<text x="608" y="373" font-size="16" text-anchor="start" fill="#193957" font-weight="400">七研究 ACC</text>
+<line x1="742" y1="368" x2="938" y2="368" stroke="#dce6ee" stroke-width="2"/>
+<line x1="836.67346" y1="368" x2="775.7966" y2="368" stroke="#8091a1" stroke-width="4"/>
+<circle cx="836.67346" cy="368" r="6" fill="#146d67"/>
+<text x="993" y="373" font-size="17" text-anchor="middle" fill="#146d67" font-weight="700">52.55%</text>
+<circle cx="775.7966" cy="368" r="6" fill="#ac472e"/>
+<text x="1096" y="373" font-size="17" text-anchor="middle" fill="#ac472e" font-weight="700">46.81%</text>
+<text x="608" y="421" font-size="15" text-anchor="start" fill="#193957" font-weight="400">技术配对按两项研究内的比较对数加权。</text>
+<text x="35" y="479" font-size="16" text-anchor="start" fill="#193957" font-weight="400">技术留出涵盖 295 个标本。七研究按 693 份开发谱加权，乳腺按 348 份加权。所有评测均使用冻结模型。</text>
+</g></svg>
