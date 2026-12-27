@@ -158,9 +158,106 @@ def accession_papers(accession):
     return {r["pmid"]: r.get("doi", "") for r in rows if r.get("pmid")}
 
 
-def lights_screen(exclusions):
+# Study-level recall checks. These terms identify leads, never eligibility.
+EXTRA_QUERIES = (
+    "pancancer OR \"pan-cancer\" OR \"pan cancer\" OR \"multi cancer\" OR \"multiple cancers\" OR \"solid tumours\" OR \"solid tumors\" OR \"tumor types\" OR \"cancer types\" OR \"tumour types\" OR MCED OR \"early cancer\" OR \"neoplastic disease\" OR \"oncology\" OR \"tumor markers\" OR \"cancer detection\" OR carcinoma*",
+    "(blood OR plasma OR serum OR circulating OR sera) AND (neopla* OR malignan* OR prognos* OR biomarker* OR screen* OR detect* OR diagnos* OR tumor* OR tumour* OR cancer* OR carcino* OR onco*)",
+    "(blood OR plasma OR sera OR serum) AND (human OR patient*) AND (untargeted OR metabolomics OR LCMS OR lipidom* OR metabolit*)",
+)
+_MSV_BLOOD = r'\b(?:serum|s[eé]ra|s[eé]rum|plasma(?:tic)?|blood|whole[- ]blood|serum[- ]derived|blood[- ]based|circulating|hematic|ha?ematolog\w+|bloodstream|bloodborne|serologic\w+|serolog\w+|venous|plasmatic|systemic|liquid biops\w+|peripheral|bm plasma|[hs]p\smatrix)\b'
+_MSV_ONCOLOGY = r'neoplas|malignan|carcin|cancer|canc[eé]r|tumou?r|oncolog|metasta|nodul|adenoma|pan[- ]?cancer|antineoplas|oncogen|tumour|adenoca|multicancer|multi[- ]?cancer|solid lesion|\b(?:nsclc|lusc|luad|sclc|lca|lcad|adc|luac|ccrcc|rcc|prcc|chrcc|kirc|kirp|kich|pdac|pcc|paca|paad|brca|lcc|ncc|cancerous|carcinoid|cancro|ipmn|crcc|pnet|pda)\b'
+_MSV_SMALL_MOLECULES = r'metabolom|metabonom|metabolite[ -]profil|lipidom|metabolic profil|untargeted|non[ -]?targeted|gnps|lipid profil|small[ -]molecul'
+_MSV_ORGAN = r'bronch|lung|pulmonar|respirator|thorac|\b(?:lca|lcad|luac|lcc|ncc|ggo|ggn|luad|nsclc|sclc|lusc|cclc|ccrcc|rcc|prcc|chrcc|kirc|kirp|kich|pdac|pcc|paca|paad|ipmn|crcc|pnet|pda)\b|ren[ao]l|kidney|nephro|grawitz|clear[ -]?cell|pancr|pan[ck][-\s]?1|ductal|periampullary|ampullary|pan[- ]?tumor|pan[- ]?cancer|multi[- ]?cancer|various cancer|multiple cancer|pan[- ]?oncolog|mixed cancer|solid tumor|multi[- ]?organ|multiple organ|urothel|renocell'
+_MW_SOURCE = r'(?<![a-z])(blood|serum|plasma|sera|other|unknown|venous|whole blood|serums|unspecified|systemic circulation|dried blood spots?|biofluid|platelets?|liquid biopsy|peripheral blood|erythrocytes?)(?![a-z])'
+_MW_ORGAN = r"\b(?:lung|pulmonary|bronchi|renal|kidney|pancrea|RCC|ccRCC|KIRC|LUAD|NSCLC|SCLC|PDAC|NSCLS|PanCA|PDX|PanC|renal cell|thoracic)"
+_MW_CANCER = r'cancer|carcinoma|tumou?r|malignan\w*|neoplasm|nodule|metasta\w+|oncolo\w+|leuk\w+|adenoma|\bRCC|ccRCC|NSCLC|SCLC|LUAD|PDAC|KIRC|LUSC|Wilms|oncogen\w*'
+
+
+def massive_recheck(rows, exclusions):
+    """Allow missing organ names and deduplicate overlapping searches."""
+    _, first = massive_screen(rows, set())
+    counts = Counter()
+    new = set()
+    for row in rows:
+        key = row["dataset"]
+        text = " ".join(str(row.get(k) or "") for k in ("title", "keywords", "description")).casefold()
+        if not re.search(_MSV_SMALL_MOLECULES, text):
+            continue
+        blood = bool(re.search(_MSV_BLOOD, text))
+        oncology = bool(re.search(_MSV_ONCOLOGY, text))
+        organ = bool(re.search(_MSV_ORGAN, text))
+        for name, matched in (("blood", blood), ("blood_cancer", blood and oncology), ("organ", organ)):
+            if matched:
+                counts[name] += 1
+                if key not in first:
+                    counts[name+"_extra"] += 1
+        if (blood or organ) and key not in first and key not in exclusions:
+            new.add(key)
+    return dict(counts), sorted(new)
+
+
+def workbench_recheck(studies, sources, diseases, exclusions):
+    """Permit unspecified material or platforms. Only use study-level terms."""
+    from collections import defaultdict
+    studies, sources = list(studies), list(sources)
+    _, first = workbench_screen(studies, sources, exclusions)
+    skip = set(first) | set(exclusions)
+    matrices, terms = defaultdict(set), defaultdict(set)
+    for row in sources:
+        matrices[row["Study ID"]].add(row["Sample source"])
+    for row in diseases:
+        terms[row["Study ID"]].add(row["Disease"])
+    remaining = {r["study_id"]: r for r in studies if r["study_id"] not in skip
+                 and re.search("human|Homo sapiens", r.get("species") or "", re.I)}
+    broad, review = set(), set()
+    for key, row in remaining.items():
+        source = " ".join(sorted(matrices[key]))
+        title = row.get("study_title") or ""
+        platform = row.get("analysis_type") or ""
+        text = title+" "+" ".join(sorted(terms[key]))
+        organ = re.search(_MW_ORGAN, text, re.I)
+        oncology = re.search(_MW_CANCER, text, re.I)
+        if not matrices[key] or re.search(_MW_SOURCE, source+" "+title, re.I):
+            broad.add(key)
+            if (organ or oncology or not platform or "Blood" not in matrices[key]
+                    or re.search("^(MS|API-MS|APCI-MS)$|LC-MS", platform, re.I)):
+                review.add(key)
+        if organ and oncology and not re.search(
+                "cell|tissue|lung|urine|kidney|pancrea|breath|tumor|media|saliva|fluid", source, re.I):
+            review.add(key)
+    return {"remaining": len(remaining), "broad": len(broad)}, sorted(review)
+
+
+def replay_mzdata_prefixes(rows, study, ledger, receipts, blocks, reader):
+    """Rebind the three existing prefixes to the current directory, offline.
+
+    Receipts must be pinned by the caller. No acquisition or result keys leave
+    this function. This checks the reader only, never any clinical endpoint.
+    """
+    from .mzdata_prefix import CAP, check_prefix
+    if study in registry_keys(ledger) or reader is None:
+        raise ValueError("excluded study or missing C++ reader")
+    selected = positive_mzdata_entries(rows, study)
+    if len(receipts) != 3 or len(blocks) != 3:
+        raise ValueError("expected exactly three original header probes")
     seen = set()
-    for query in QUERIES:
+    for entry, record, data in zip(selected, receipts, blocks):
+        fingerprint = sha256(data).hexdigest()
+        if (fingerprint in seen or len(data) != CAP or record["bytes"] != CAP
+                or record["size"] != int(entry["size"]) or record["size"] <= CAP*2
+                or record["key"] != sha256(entry["file_descriptor"].encode()).hexdigest()
+                or record["sha"] != fingerprint):
+            raise ValueError("directory, receipt or prefix mismatch")
+        seen.add(fingerprint)
+    results = [check_prefix(data, reader=reader) for data in blocks]
+    return {"headers": len(results), "bytes": sum(r["bytes"] for r in results),
+            "complete_positive_ms1": sum(r["positive_ms1"] for r in results),
+            "cpp_matches": sum(r["cpp_checked"] for r in results)}
+
+
+def lights_screen(exclusions, *, expanded=False):
+    seen = set()
+    for query in (QUERIES + EXTRA_QUERIES if expanded else QUERIES):
         offset = 0
         while True:
             data = json.loads(_metadata(LIGHTS + "?" + urlencode(dict(
@@ -269,13 +366,18 @@ def massive_prefix(row, ledger):
         return limited_header(r, size)
 
 
-def survey(ledger):
+def survey(ledger, *, expanded=False):
     """Refresh study-level indices. No automatic raw-data requests."""
     excluded = registry_keys(ledger)
     rows = json.loads(_metadata(BASE+"datasets_json.jsp").decode("latin-1"), strict=False)["datasets"]
     counts, leads = massive_screen(rows, excluded)
-    return {"MassIVE": (counts, sorted(leads)), "MetaboLights": lights_screen(excluded),
-            "Workbench": workbench_candidates(excluded)}
+    if not expanded:
+        return {"MassIVE": (counts, sorted(leads)), "MetaboLights": lights_screen(excluded),
+                "Workbench": workbench_candidates(excluded)}
+    indices = [json.loads(_metadata(MW+"ST/"+key)).values() for key in ("summary", "source", "disease")]
+    return {"MetaboLights_combined": lights_screen(excluded, expanded=True),
+            "MassIVE_extra": massive_recheck(rows, excluded),
+            "Workbench_extra": workbench_recheck(*indices, excluded)}
 
 
 if __name__ == "__main__":
@@ -283,6 +385,7 @@ if __name__ == "__main__":
     from pathlib import Path
     parser = argparse.ArgumentParser(description="Study metadata only")
     parser.add_argument("ledger", type=Path, help="private study-keyed registry")
+    parser.add_argument("--expanded", action="store_true", help="include organ-independent searches")
     options = parser.parse_args()
-    report = survey(json.loads(options.ledger.read_bytes()))
+    report = survey(json.loads(options.ledger.read_bytes()), expanded=options.expanded)
     print(json.dumps({k: [n, len(rows)] for k, (n, rows) in report.items()}))

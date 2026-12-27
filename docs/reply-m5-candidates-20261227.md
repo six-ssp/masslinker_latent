@@ -29,6 +29,8 @@
 
 ## 2. 三库检索口径
 
+### 首轮检索
+
 | 入口 | 实际检索范围 | 进一步核实 |
 |---|---|---|
 | [MetaboLights / EBI Search](https://www.ebi.ac.uk/ebisearch/ws/rest/metabolights) | 11 组器官、癌种及血液词，共 1,110 个唯一返回标识。排除 88 个化合物标识后有 1,022 项研究，65 项命中既用登记，余 957 项 | 107 项同时命中肿瘤与血液词。核对 39 项调查表技术字段、24 项官方原件目录 |
@@ -36,6 +38,20 @@
 | [MassIVE](https://massive.ucsd.edu/ProteoSAFe/datasets_json.jsp) | 20,918 项登记，器官或泛癌词 690 项，叠加肿瘤词 280 项。41 项匹配血液介质，补查 28 项代谢、脂质等相关记录 | 69 项中直接剔除 2 个历史 MSV 号，余 67 项继续查关联、格式和研究设计。逐项核对 15 个原生目录 |
 
 三库命中范围不同，存在镜像和重复版本，不能直接相加。目录技术计数包含多方法、复测和可能的质控针。提前因研究设计、材料、既往使用或机构冲突退出的对象不再获取原件。对未确认的项目不以登记描述替代物理证据。早期还对 MSV000088324 和韩国登记做过链接与范围请求探测，未取得可解析的正离子前缀，不计入成功样本。
+
+### 扩大检索后的复核
+
+2026-12-27 拉取至 `3470d3c` 后，指定的候选执行单没有变化。本次继续限定在候选筛查。**未增加符合条件的独立研究。** 下表中的条数是研究级检索覆盖，不代表合格受试者人数。
+
+| 来源 | 补查方式 | 结果 |
+|---|---|---|
+| MetaboLights | 加入泛癌、血液诊断筛查及人血非靶向代谢组 3 组检索词 | 14 组共 1,712 个去重研究号，排除 100 个已用号后余 1,612 项。较首轮增加 690 项，其中 35 项已用，净增 655 项。复核 35 项宽词命中和 14 项标题含糊的技术描述，未发现新增符合者 |
+| Workbench | 暂时取消 LC-MS 平台限制，补查未注明来源、其他材料、血液同义词和混合平台 | 170 项宽筛，复核 72 份研究级说明和 28 份分析记录。15 项同时出现目标器官和肿瘤词，其中 11 项 GC-MS、2 项 NMR、2 项直接进样 |
+| MassIVE | 不强制在标题或摘要中出现器官名，补查泛癌、液体活检、代谢和脂质等表述。另用器官别名复查 | 血液与代谢词交集 527 项，较首轮 69 项宽筛新增覆盖 512 项。其内泛肿瘤词命中 44 项，复核新增的 29 项。器官别名与代谢词另命中 253 项。两条路线去重并应用排除表后，新增自动筛查范围共 670 项，不能把重叠计数相加 |
+
+- Workbench 复拉后首轮 495 个保留登记号无增删。发现 ST002097 同时有人和小鼠两条登记，现按“保留人类记录后去重”核对。该研究取材为肝，不改变 72 项复核清单。扩检中的 [ST003989](https://www.metabolomicsworkbench.org/rest/study/study_id/ST003989/analysis) 与 [ST004177](https://www.metabolomicsworkbench.org/rest/study/study_id/ST004177/analysis) 虽标记正离子 ESI，但色谱字段是 GC，已计入上述 11 项。[ST001269](https://www.metabolomicsworkbench.org/rest/study/study_id/ST001269/analysis) 为正离子 Orbitrap 直接进样。
+- [MSV000093118](https://doi.org/10.25345/C5GM8202W) 的[相关论文 PMID 38253803](https://doi.org/10.1038/s43018-023-00697-7)涉及可切除胰腺癌术前血浆。没有核实到健康或良性对照设计。[MTBLS13787](https://www.ebi.ac.uk/metabolights/MTBLS13787) 中的质控样本不作为临床对照。
+- 对唯一待审对象 MSV000092213，重新请求官方目录，**444/444 个原件的路径和字节数与先前一致**。PROXI 的登记号、物种、仪器、论文、摘要和数据链接与上轮一致。重新确定的 3 个抽检位置与原收据逐一匹配，复核前缀 SHA-256 后用重新编译的读入器离线回放，3/3 份、35/35 个完整扫描仍然逐值一致。没有重复下载或把同一批抽检计成 6 份。目录相同不能证明远端完整文件逐字节不变。
 
 ## 3. 独立性与文献泄漏
 
@@ -66,16 +82,18 @@
 
 ## 5. MTBLS14248 的 Linux 工具链
 
-**当前账户没有证据能离线、无损地将该批 WIFF 直接读为正离子 MS1。** 沿用 [上次技术目录回执](reply-m5-intake-20261227.md) 核实的 28 份血清、正负各 28 针、56 个压缩包内均有成对的 `.wiff` 和 `.wiff.scan`。本轮未重新请求其原件。
+**当前账户没有证据能离线、无损地将该批 WIFF 直接读为正离子 MS1。** 沿用 [上次技术目录回执](reply-m5-intake-20261227.md) 核实的 28 份血清、正负各 28 针、56 个压缩包内均有成对的 `.wiff` 和 `.wiff.scan`。本轮未重新请求其原件。重新核对 [EBI 文件索引](https://www.ebi.ac.uk/metabolights/ws/studies/MTBLS14248/public-data-files?file_match=true&folder_match=true) 仍只有 56 个 WIFF 压缩包。系统 Python、项目虚拟环境和命令路径的重复检查没有发现新增可用工具。
 
 - 项目读取器接受 mzML 与 mzXML。检查可执行路径、项目、用户本地软件目录、系统 Python 和项目虚拟环境，未找到可用的 SCIEX 读入器、已配置的 msconvert / Wine 链或 OpenSXRaw。存在 Docker 命令，但当前账户无权访问 Docker 服务，无法据此确认镜像可用。
 - [ProteoWizard 官方说明](https://www.proteowizard.org/download.html)列出的原生 Linux 厂商支持范围不包含该 SCIEX 路径。[OpenSXRaw 说明](https://github.com/Sigilweaver/OpenSXRaw)对 TripleTOF 系列列有质量校准限制。即使另装工具，也需用独立参照验证数值对应。本轮没有安装转换器或把可打开容器视作无损验证。
 
 ## 6. 复核入口与封存状态
 
-- [检索与登记交叉检查](../masslinker_latent/fm/evaluation/candidate_search.py) 包含 11 条 EBI 检索式、Workbench 血液研究宽筛、MassIVE 补充筛查、技术目录、文献关联和三文件选择。命令行只更新公开研究索引计数，不自动下载原件。研究级检索命中仍需核实材料和任务设计。
-- [mzData 有界验证](../masslinker_latent/fm/evaluation/mzdata_prefix.py) 与 [C++ 逐值检查](../tests/check_mzdata_prefix.cpp) 只覆盖所见的 XML 方言。不能直接当作完整队列转换器。[合成测试](../tests/test_candidate_search.py) 覆盖错误极性、MS 层级、阵列精度、截断、下载上限、目录重复和排除条件等。四个相关测试文件合计 **51 项通过**，其中包含实际编译的 C++ 读取器合成回归。
+- [检索与登记交叉检查](../masslinker_latent/fm/evaluation/candidate_search.py) 包含首轮 11 条和补充 3 条 EBI 检索式、Workbench 血液研究宽筛、MassIVE 补充筛查、技术目录、文献关联和三文件选择。命令行只更新公开研究索引计数，不自动下载原件。研究级检索命中仍需核实材料和任务设计。
+- [mzData 有界验证](../masslinker_latent/fm/evaluation/mzdata_prefix.py) 与 [C++ 逐值检查](../tests/check_mzdata_prefix.cpp) 只覆盖所见的 XML 方言。不能直接当作完整队列转换器。[合成测试](../tests/test_candidate_search.py) 覆盖错误极性、MS 层级、阵列精度、截断、下载上限、目录重复和排除条件等。四个相关测试文件合计 **55 项通过**，其中包含实际编译的 C++ 读取器合成回归。
 - 私有回执根目录为 `reports/phase0_baseline_20261226/m5_candidates_v1/`。按本次缓存重放了 11 组查询的登记去重、495 项 Workbench 清单、MassIVE 宽筛、三份头部选择及数值比较。历史登记排除用 `audit/registry.py`、`xref.py`、`org.py` 与 `terms.py`，主核验为 `audit/audit.py`。文献标识匹配见 `audit/literature.json`。旧训练接触仅查本地 `data/audit/` 下以研究号开头的历史目录和 `reports/deletion_adapted_latent_20261205/plasma_bridge.py` 的使用约定。
+- 增量检查支持用 `python -m masslinker_latent.fm.evaluation.candidate_search --expanded "$LEDGER"` 刷新元数据计数，其中参数应指向私有登记表。`replay_mzdata_prefixes` 离线核对已选条目、长度、前缀摘要和读入结果，拒绝错位、重复或不完整的三份前缀。增量收据位于同一根目录下的 `review/` 和三库各自的 `recheck/` 子目录。
+
 在有 C++17、zlib 开发文件和项目 Python 环境的工作副本中，可仅用合成数据执行以下回归。
 
 ```bash
@@ -97,5 +115,10 @@ MS1_PREFIX_READER="$work/compare" CUDA_VISIBLE_DEVICES="" python -m pytest -q \
 | `audit/receipt.json` | `43e54fb522632949888b003dfc1e0673292b136c133a92c46dc1d8d420742b4c` |
 | `audit/literature.json` | `37d788b486a992e9c4f45bb677ede6138221b158e24ac633747904f4580a6733` |
 | `audit/lexical.json` | `375c0d050c6ce0965024b6893a442d16973f01875628abc5cdd44537a1467d60` |
+| `lights/recheck/counts.json` | `f0de7f62c667bb3330aada1a86239b982a4374dec30c21f1cc59727592b55790` |
+| `mw/recheck/extended.json` | `07165ec947818f25be6dce8df1ad3bce641b8789869df80503a835d748513dba` |
+| `mw/recheck/analysis.json` | `16ebd446900677e733692006bb60a6cee69f9c487ab13aa6e97c5eea94005498` |
+| `massive/recheck/counts.json` | `a0f66e32fdd2d0d28ad26f4f7cda1207f1c3a15d6ffc56971c170e35fcee239d` |
+| `review/review.json` | `f6f13b69ba7f35b410e457cd02ae1b8db98321ecaa48266be13489ff2d725389` |
 
 与 [M5 上轮清单](reply-m5-intake-20261227.md) 核对，三肺发布清单 `6c94533f…`、统一 LoRA 清单 `97d11f3d…`、入库收据 `b73faff7…`、只读文献追加策略 `c87c00d9…` 均保持不变。**停在候选审议，不进入正式预登记和拆封。**

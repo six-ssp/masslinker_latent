@@ -159,3 +159,68 @@ def test_literal_xml_and_codec_safety():
         mz.check_prefix(bad)
     with pytest.raises(ValueError):
         mz.check_prefix(sample() + b"x"*mz.CAP)
+
+
+def test_no_organ_name_required_for_second_pass():
+    registry = [
+        dict(dataset="MSV000900001", title="Pan-cancer serum metabolomics", task="a"),
+        dict(dataset="MSV000900002", title="Plasma screening of solid lesions by lipidomics", task="b"),
+        dict(dataset="MSV000900003", title="Plasma profiling by lipidomics", task="c"),
+    ]
+    counts, extra = search.massive_recheck(registry, {"MSV000900003"})
+    assert extra == ["MSV000900002"]
+    assert counts["blood_cancer"] == 2
+    assert counts["blood_cancer_extra"] == 1
+    assert counts["blood_extra"] == 2
+
+
+def test_missing_assay_and_mixed_species_are_reviewed_once():
+    human = dict(study_id="ST900005", study_title="Other", species="Homo sapiens",
+                 analysis_type="MS")
+    mouse = dict(human, species="Mus musculus")
+    for rows in ([human, mouse], [mouse, human]):
+        counts, extra = search.workbench_recheck(rows, [], [], set())
+        assert counts == {"remaining": 1, "broad": 1}
+        assert extra == ["ST900005"]
+        assert search.workbench_recheck(rows, [], [], {"ST900005"})[1] == []
+
+
+def test_ebi_recheck_merges_repeated_accessions(monkeypatch):
+    calls = []
+
+    def page(url):
+        calls.append(url)
+        return json.dumps({"entries": [{"id": "MTBLS90001"}, {"id": "MTBLC888"}], "hitCount": 2})
+
+    monkeypatch.setattr(search, "_metadata", page)
+    assert search.lights_screen(set(), expanded=True) == (1, ["MTBLS90001"])
+    assert len(set(calls)) == 14
+
+
+def test_cached_probes_bound_to_all_three_distinct_directory_rows(monkeypatch):
+    from hashlib import sha256
+    study = "MSV000900010"
+    ledger = {f"MSV{n:09d}": {} for n in range(159)}
+    ledger.update({"ST001937": {}, "ST002498": {}})
+    rows = [dict(collection="raw", file_descriptor=f"f.{study}/positive/{i}.xml",
+                 size=4*mz.CAP) for i in range(3)]
+    selected = search.positive_mzdata_entries(rows, study)
+    blocks = [sample().replace(b"NEVER_COPY", str(i).encode()).ljust(mz.CAP, b" ") for i in range(3)]
+    receipts = [dict(key=sha256(r["file_descriptor"].encode()).hexdigest(),
+                     size=int(r["size"]), sha=sha256(b).hexdigest(), bytes=len(b))
+                for r, b in zip(selected, blocks)]
+
+    def fail_on_network(*args, **kwargs):
+        raise AssertionError("offline only")
+
+    monkeypatch.setattr(search, "urlopen", fail_on_network)
+    reader = os.environ.get("MS1_PREFIX_READER")
+    if reader:
+        info = search.replay_mzdata_prefixes(rows, study, ledger, receipts, blocks, reader)
+        assert info == dict(headers=3, bytes=3*mz.CAP, complete_positive_ms1=6, cpp_matches=3)
+    for changed in (blocks[1:], blocks[::-1], blocks[:2] + [blocks[0]]):
+        with pytest.raises(ValueError):
+            search.replay_mzdata_prefixes(rows, study, ledger, receipts, changed, "unused")
+    updated = [dict(row, size=row["size"]+1) for row in rows]
+    with pytest.raises(ValueError):
+        search.replay_mzdata_prefixes(updated, study, ledger, receipts, blocks, "unused")
