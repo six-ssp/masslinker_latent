@@ -1,6 +1,6 @@
 """One fresh, single-device Qwen3 LoRA per held-out task.
 
-Only the caller's real source-fold token pairs are accepted. Prompt tokens
+The caller supplies real source-fold token pairs and optional synthetic pairs. Prompt tokens
 condition the decoder but never enter the cross-entropy targets. No tokenizer,
 model download, outcome, generation or evaluation is needed here.
 """
@@ -129,8 +129,8 @@ def _signature(model, examples, fold):
 
 
 @torch.enable_grad()
-def fit(model, examples, fold, out, log):
-    """Fit once with fixed order, then return the frozen, merged model.
+def fit(model, examples, fold, out, log, *, epochs=1):
+    """Fit with a deterministic shuffle per epoch, then return the frozen, merged model.
 
     Supply a fresh pinned base and a distinct local directory per fold.
     Checkpoint data stay private. The caller must check the base digest and the
@@ -138,13 +138,21 @@ def fit(model, examples, fold, out, log):
     """
     if torch.is_inference_mode_enabled():
         raise ValueError("fit requires a model loaded outside inference_mode")
+    if type(epochs) is not int or epochs < 1:
+        raise ValueError("expected a positive epoch count")
     fingerprint = _signature(model, examples, fold)
+    fingerprint = hashlib.sha256(f"{fingerprint}:{epochs}".encode()).hexdigest()
     path = Path(out) / "lora_resume.pt"
     width = MICRO * ACCUM
-    steps = math.ceil(len(examples) / width)
+    per_epoch = math.ceil(len(examples) / width)
+    steps = epochs * per_epoch
     seed = SEED + fold
-    order = list(range(len(examples)))
-    random.Random(seed).shuffle(order)
+    rng = random.Random(seed)
+    groups = []
+    for _ in range(epochs):
+        order = list(range(len(examples)))
+        rng.shuffle(order)
+        groups.extend(order[i:i+width] for i in range(0, len(order), width))
     device = model.lm_head.weight.device
     adapters, params = _install(model, seed)
     optimizer = torch.optim.AdamW(params.values(), lr=PEAK_LR, weight_decay=.01, foreach=False)
@@ -164,7 +172,7 @@ def fit(model, examples, fold, out, log):
         params=sum(p.numel() for p in params.values()), seed=seed, rank=RANK, alpha=ALPHA,
         layers=LAST, microbatch=MICRO, accumulation=ACCUM, peak_lr=PEAK_LR)
     for step in range(start + 1, steps + 1):
-        group = [examples[i] for i in order[(step - 1)*width:step*width]]
+        group = [examples[i] for i in groups[step - 1]]
         denominator = sum(len(c) for _, c in group)
         rate = _rate(step, steps)
         optimizer.param_groups[0]["lr"] = rate
@@ -179,10 +187,11 @@ def fit(model, examples, fold, out, log):
         optimizer.step()
         tokens += denominator
         loss_sum += value
-        if step % SAVE_EVERY == 0 or step == steps:
+        if step % SAVE_EVERY == 0 or step % per_epoch == 0:
             _save(path, dict(signature=fingerprint, params={k: p.detach().cpu() for k, p in params.items()},
                              optimizer=optimizer.state_dict(), tokens=tokens, loss_sum=loss_sum, step=step))
-        log("lora_step", fold=fold, step=step, steps=steps, lr=rate, grad_norm=norm.item(),
+        log("lora_step", fold=fold, step=step, steps=steps, epoch=math.ceil(step / per_epoch),
+            lr=rate, grad_norm=norm.item(),
             completion_tokens=denominator, loss=value / denominator)
     optimizer.zero_grad(set_to_none=True)
     for attn, name, mod in adapters:

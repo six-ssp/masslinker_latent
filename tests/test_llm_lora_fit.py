@@ -126,3 +126,38 @@ def test_restart_matches_fresh_and_folds_do_not_mix(tmp_path, monkeypatch):
 def test_bad_examples(examples, tmp_path):
     with pytest.raises(ValueError):
         fit.fit(tiny(), examples, 1, tmp_path, nop)
+
+
+def test_two_passes_replay_and_load_tensors_only(tmp_path):
+    from masslinker_latent.llm.release_adapter import export_adapter, merge_adapter
+
+    calls = []
+    examples = ROWS * 4 + [ROWS[0]]
+
+    def interrupt(event, **values):
+        if event == "lora_step" and values["step"] == 2:
+            raise InterruptedError
+
+    with pytest.raises(InterruptedError):
+        fit.fit(tiny(), examples, 1, tmp_path, interrupt, epochs=2)
+    with pytest.raises(ValueError):
+        fit.fit(tiny(), examples, 1, tmp_path, nop, epochs=1)
+    model = fit.fit(tiny(), examples, 1, tmp_path, lambda e, **v: calls.append((e, v)), epochs=2)
+    assert calls[0][1]["resume_step"] == 2
+    assert calls[-1][1]["completion_tokens"] == 46
+    assert calls[-1][1]["steps"] == 4
+    state = torch.load(tmp_path/"lora_resume.pt", weights_only=True)
+    args = dict(base_hash="base", recipe_hash="recipe", protocol_hash="grammar")
+    loc = tmp_path / "synthetic"
+    h = export_adapter(loc, state["params"], **args)
+    loaded = merge_adapter(tiny(), loc, h, **args)
+    for k, v in model.state_dict().items():
+        assert torch.equal(loaded.state_dict()[k], v)
+    with pytest.raises(ValueError):
+        merge_adapter(tiny(), loc, h, **dict(args, protocol_hash="wrong"))
+    loc.chmod(0o700)
+    artifact = loc / "adapter.safetensors"
+    artifact.chmod(0o600)
+    artifact.write_bytes(artifact.read_bytes()[:-1])
+    with pytest.raises(ValueError):
+        merge_adapter(tiny(), loc, h, **args)
