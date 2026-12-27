@@ -2,7 +2,7 @@
 
 从血清或血浆质谱学习代谢表征，用同一标本的跨测法复测、同一人的跨访视检索和跨研究癌症分类检验表征保留的信息。项目用于方法研究，未经临床验证。
 
-**[MassLinker 2.0 的统一标尺](docs/reply-phase0-baseline-20261226.md)** · [基模结构](docs/fm-prototype-20261226.md) · [冻结读出结果](docs/fm-results-20261226.md) · [证据索引](docs/evidence-index-20261227.md) · [通路缺项与原句定位](docs/evidence-strict-20261227.md)
+**[MassLinker 2.0 的统一标尺](docs/reply-phase0-baseline-20261226.md)** · [基模结构](docs/fm-prototype-20261226.md) · [冻结读出结果](docs/fm-results-20261226.md) · [证据索引](docs/evidence-index-20261227.md) · [通路缺项与原句定位](docs/evidence-strict-20261227.md) · [文献用途限制](docs/evidence-scope-20261227.md)
 
 **[固定余量训练与三组同折对照](docs/fm-margin-20261227.md)** 721 对来源中，余量组比方向组净多配对正确 26 对，比不加方向损失的差量组多 1 对。七研究纯 FM 的 AUC / ACC 为 0.5231 / 54.17%，原窗 ML 为 0.5509 / 55.12%。乳腺四队 AUC 为 0.4448。M2 未过线。
 
