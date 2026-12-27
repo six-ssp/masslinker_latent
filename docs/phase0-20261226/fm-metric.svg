@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="790" viewBox="0 0 1100 790">
+<rect width="1100" height="790" rx="14" fill="#f7f9fc"/>
+<g font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" fill="#1a2e42">
+<text x="34" y="40" text-anchor="start" font-size="24" font-weight="700" fill="#1a2e42">通路差异分布约束  ·  从训练到投影层复核</text>
+<line x1="695" y1="32" x2="733" y2="32" stroke="#007974" stroke-width="3" stroke-dasharray="none"/>
+<text x="740" y="38" text-anchor="start" font-size="16" font-weight="400" fill="#1a2e42">差量组</text>
+<line x1="873" y1="32" x2="911" y2="32" stroke="#c0581b" stroke-width="3" stroke-dasharray="8 4"/>
+<text x="918" y="38" text-anchor="start" font-size="16" font-weight="400" fill="#1a2e42">投影组</text>
+<text x="42" y="87" text-anchor="start" font-size="18" font-weight="650" fill="#1a2e42">A   验证核心损失 · 越低越好</text>
+<line x1="88" y1="115" x2="516" y2="115" stroke="#d2deea" stroke-width="1" stroke-dasharray="none"/>
+<text x="78" y="120" text-anchor="end" font-size="13" font-weight="400" fill="#1a2e42">1.435</text>
+<line x1="88" y1="157.8" x2="516" y2="157.8" stroke="#d2deea" stroke-width="1" stroke-dasharray="none"/>
+<text x="78" y="162.8" text-anchor="end" font-size="13" font-weight="400" fill="#1a2e42">1.423</text>
+<line x1="88" y1="200.6" x2="516" y2="200.6" stroke="#d2deea" stroke-width="1" stroke-dasharray="none"/>
+<text x="78" y="205.6" text-anchor="end" font-size="13" font-weight="400" fill="#1a2e42">1.411</text>
+<line x1="88" y1="243.4" x2="516" y2="243.4" stroke="#d2deea" stroke-width="1" stroke-dasharray="none"/>
+<text x="78" y="248.4" text-anchor="end" font-size="13" font-weight="400" fill="#1a2e42">1.399</text>
+<line x1="88" y1="286.2" x2="516" y2="286.2" stroke="#d2deea" stroke-width="1" stroke-dasharray="none"/>
+<text x="78" y="291.2" text-anchor="end" font-size="13" font-weight="400" fill="#1a2e42">1.387</text>
+<line x1="88" y1="329" x2="516" y2="329" stroke="#d2deea" stroke-width="1" stroke-dasharray="none"/>
+<text x="78" y="334" text-anchor="end" font-size="13" font-weight="400" fill="#1a2e42">1.375</text>
+<text x="88" y="351" text-anchor="middle" font-size="13" font-weight="400" fill="#1a2e42">1</text>
+<text x="135.55555555555554" y="351" text-anchor="middle" font-size="13" font-weight="400" fill="#1a2e42">2</text>
+<text x="183.11111111111111" y="351" text-anchor="middle" font-size="13" font-weight="400" fill="#1a2e42">3</text>
+<text x="230.66666666666666" y="351" text-anchor="middle" font-size="13" font-weight="400" fill="#1a2e42">4</text>
+<text x="278.22222222222223" y="351" text-anchor="middle" font-size="13" font-weight="400" fill="#1a2e42">5</text>
+<text x="325.77777777777777" y="351" text-anchor="middle" font-size="13" font-weight="400" fill="#1a2e42">6</text>
+<text x="373.3333333333333" y="351" text-anchor="middle" font-size="13" font-weight="400" fill="#1a2e42">7</text>
+<text x="420.8888888888889" y="351" text-anchor="middle" font-size="13" font-weight="400" fill="#1a2e42">8</text>
+<text x="468.44444444444446" y="351" text-anchor="middle" font-size="13" font-weight="400" fill="#1a2e42">9</text>
+<text x="516" y="351" text-anchor="middle" font-size="13" font-weight="400" fill="#1a2e42">10</text>
+<line x1="373.3333333333333" y1="115" x2="373.3333333333333" y2="329" stroke="#7d8b9a" stroke-width="1.4" stroke-dasharray="4 4"/>
+<polyline points="88.0,138.47 135.6,221.99 183.1,263.71 230.7,270.24 278.2,296.97 325.8,302.26 373.3,316.61 420.9,310.47 468.4,308.55 516.0,310.82" fill="none" stroke="#007974" stroke-width="2.6" stroke-dasharray="none"/>
+<circle cx="373.3333333333333" cy="316.6114431768656" r="4.1" fill="#007974"/>
+<polyline points="88.0,137.55 135.6,220.78 183.1,263.09 230.7,269.53 278.2,296.72 325.8,300.39 373.3,314.22 420.9,307.81 468.4,305.83 516.0,308.01" fill="none" stroke="#c0581b" stroke-width="2.6" stroke-dasharray="8 4"/>
+<circle cx="373.3333333333333" cy="314.2200307838975" r="2.6" fill="#c0581b"/>
+<text x="302" y="378" text-anchor="middle" font-size="15" font-weight="400" fill="#1a2e42">训练轮次</text>
+<text x="579" y="87" text-anchor="start" font-size="18" font-weight="650" fill="#1a2e42">B   隐藏窗差量改善率（%）</text>
+<line x1="625" y1="115" x2="1053" y2="115" stroke="#d2deea" stroke-width="1" stroke-dasharray="none"/>
+<text x="615" y="120" text-anchor="end" font-size="13" font-weight="400" fill="#1a2e42">12.0</text>
+<line x1="625" y1="157.8" x2="1053" y2="157.8" stroke="#d2deea" stroke-width="1" stroke-dasharray="none"/>
+<text x="615" y="162.8" text-anchor="end" font-size="13" font-weight="400" fill="#1a2e42">9.6</text>
+<line x1="625" y1="200.60000000000002" x2="1053" y2="200.60000000000002" stroke="#d2deea" stroke-width="1" stroke-dasharray="none"/>
+<text x="615" y="205.60000000000002" text-anchor="end" font-size="13" font-weight="400" fill="#1a2e42">7.2</text>
+<line x1="625" y1="243.4" x2="1053" y2="243.4" stroke="#d2deea" stroke-width="1" stroke-dasharray="none"/>
+<text x="615" y="248.4" text-anchor="end" font-size="13" font-weight="400" fill="#1a2e42">4.8</text>
+<line x1="625" y1="286.20000000000005" x2="1053" y2="286.20000000000005" stroke="#d2deea" stroke-width="1" stroke-dasharray="none"/>
+<text x="615" y="291.20000000000005" text-anchor="end" font-size="13" font-weight="400" fill="#1a2e42">2.4</text>
+<line x1="625" y1="329" x2="1053" y2="329" stroke="#d2deea" stroke-width="1" stroke-dasharray="none"/>
+<text x="615" y="334" text-anchor="end" font-size="13" font-weight="400" fill="#1a2e42">0.0</text>
+<text x="625" y="351" text-anchor="middle" font-size="13" font-weight="400" fill="#1a2e42">1</text>
+<text x="672.5555555555555" y="351" text-anchor="middle" font-size="13" font-weight="400" fill="#1a2e42">2</text>
+<text x="720.1111111111111" y="351" text-anchor="middle" font-size="13" font-weight="400" fill="#1a2e42">3</text>
+<text x="767.6666666666666" y="351" text-anchor="middle" font-size="13" font-weight="400" fill="#1a2e42">4</text>
+<text x="815.2222222222222" y="351" text-anchor="middle" font-size="13" font-weight="400" fill="#1a2e42">5</text>
+<text x="862.7777777777778" y="351" text-anchor="middle" font-size="13" font-weight="400" fill="#1a2e42">6</text>
+<text x="910.3333333333333" y="351" text-anchor="middle" font-size="13" font-weight="400" fill="#1a2e42">7</text>
+<text x="957.8888888888889" y="351" text-anchor="middle" font-size="13" font-weight="400" fill="#1a2e42">8</text>
+<text x="1005.4444444444445" y="351" text-anchor="middle" font-size="13" font-weight="400" fill="#1a2e42">9</text>
+<text x="1053" y="351" text-anchor="middle" font-size="13" font-weight="400" fill="#1a2e42">10</text>
+<line x1="910.3333333333333" y1="115" x2="910.3333333333333" y2="329" stroke="#7d8b9a" stroke-width="1.4" stroke-dasharray="4 4"/>
+<polyline points="625.0,238.27 672.6,207.78 720.1,190.91 767.7,182.48 815.2,177.02 862.8,173.09 910.3,171.67 957.9,169.75 1005.4,168.89 1053.0,168.32" fill="none" stroke="#007974" stroke-width="2.6" stroke-dasharray="none"/>
+<circle cx="910.3333333333333" cy="171.67237115750717" r="4.1" fill="#007974"/>
+<polyline points="625.0,236.37 672.6,206.95 720.1,189.80 767.7,181.14 815.2,175.23 862.8,171.01 910.3,169.41 957.9,167.54 1005.4,166.55 1053.0,166.00" fill="none" stroke="#c0581b" stroke-width="2.6" stroke-dasharray="8 4"/>
+<circle cx="910.3333333333333" cy="169.41314084015866" r="2.6" fill="#c0581b"/>
+<text x="839" y="378" text-anchor="middle" font-size="15" font-weight="400" fill="#1a2e42">训练轮次</text>
+<text x="42" y="437" text-anchor="start" font-size="18" font-weight="650" fill="#1a2e42">C   相对两项的通路分布误差 · 越低越好</text>
+<line x1="88" y1="465" x2="516" y2="465" stroke="#d2deea" stroke-width="1" stroke-dasharray="none"/>
+<text x="78" y="470" text-anchor="end" font-size="13" font-weight="400" fill="#1a2e42">0.15</text>
+<line x1="88" y1="507.8" x2="516" y2="507.8" stroke="#d2deea" stroke-width="1" stroke-dasharray="none"/>
+<text x="78" y="512.8" text-anchor="end" font-size="13" font-weight="400" fill="#1a2e42">0.12</text>
+<line x1="88" y1="550.6" x2="516" y2="550.6" stroke="#d2deea" stroke-width="1" stroke-dasharray="none"/>
+<text x="78" y="555.6" text-anchor="end" font-size="13" font-weight="400" fill="#1a2e42">0.09</text>
+<line x1="88" y1="593.4" x2="516" y2="593.4" stroke="#d2deea" stroke-width="1" stroke-dasharray="none"/>
+<text x="78" y="598.4" text-anchor="end" font-size="13" font-weight="400" fill="#1a2e42">0.06</text>
+<line x1="88" y1="636.2" x2="516" y2="636.2" stroke="#d2deea" stroke-width="1" stroke-dasharray="none"/>
+<text x="78" y="641.2" text-anchor="end" font-size="13" font-weight="400" fill="#1a2e42">0.03</text>
+<line x1="88" y1="679" x2="516" y2="679" stroke="#d2deea" stroke-width="1" stroke-dasharray="none"/>
+<text x="78" y="684" text-anchor="end" font-size="13" font-weight="400" fill="#1a2e42">0.00</text>
+<text x="88" y="701" text-anchor="middle" font-size="13" font-weight="400" fill="#1a2e42">两项</text>
+<text x="141.5" y="701" text-anchor="middle" font-size="13" font-weight="400" fill="#1a2e42">五项</text>
+<text x="195" y="701" text-anchor="middle" font-size="13" font-weight="400" fill="#1a2e42">投影</text>
+<text x="248.5" y="701" text-anchor="middle" font-size="13" font-weight="400" fill="#1a2e42">路由</text>
+<text x="302" y="701" text-anchor="middle" font-size="13" font-weight="400" fill="#1a2e42">层1</text>
+<text x="355.5" y="701" text-anchor="middle" font-size="13" font-weight="400" fill="#1a2e42">层2</text>
+<text x="409" y="701" text-anchor="middle" font-size="13" font-weight="400" fill="#1a2e42">层3</text>
+<text x="462.5" y="701" text-anchor="middle" font-size="13" font-weight="400" fill="#1a2e42">层4</text>
+<text x="516" y="701" text-anchor="middle" font-size="13" font-weight="400" fill="#1a2e42">输出</text>
+<polyline points="88.0,679.00 141.5,607.65 195.0,587.00 248.5,586.83 302.0,551.86 355.5,514.49 409.0,499.60 462.5,495.50 516.0,507.36" fill="none" stroke="#007974" stroke-width="2.6" stroke-dasharray="none"/>
+<circle cx="88" cy="679" r="4.1" fill="#007974"/>
+<circle cx="141.5" cy="607.6523748475714" r="4.1" fill="#007974"/>
+<circle cx="195" cy="586.9984460838429" r="4.1" fill="#007974"/>
+<circle cx="248.5" cy="586.8258994103153" r="4.1" fill="#007974"/>
+<circle cx="302" cy="551.8615041232667" r="4.1" fill="#007974"/>
+<circle cx="355.5" cy="514.4851935212733" r="4.1" fill="#007974"/>
+<circle cx="409" cy="499.60305419665707" r="4.1" fill="#007974"/>
+<circle cx="462.5" cy="495.5020344754254" r="4.1" fill="#007974"/>
+<circle cx="516" cy="507.35690657291565" r="4.1" fill="#007974"/>
+<polyline points="88.0,679.00 141.5,607.65 195.0,601.23 248.5,601.22 302.0,557.69 355.5,514.29 409.0,496.65 462.5,492.17 516.0,507.03" fill="none" stroke="#c0581b" stroke-width="2.6" stroke-dasharray="8 4"/>
+<circle cx="88" cy="679" r="2.6" fill="#c0581b"/>
+<circle cx="141.5" cy="607.6523748475714" r="2.6" fill="#c0581b"/>
+<circle cx="195" cy="601.2289248745993" r="2.6" fill="#c0581b"/>
+<circle cx="248.5" cy="601.2158133342098" r="2.6" fill="#c0581b"/>
+<circle cx="302" cy="557.6942531270179" r="2.6" fill="#c0581b"/>
+<circle cx="355.5" cy="514.2900851210297" r="2.6" fill="#c0581b"/>
+<circle cx="409" cy="496.6542850605804" r="2.6" fill="#c0581b"/>
+<circle cx="462.5" cy="492.16936025710385" r="2.6" fill="#c0581b"/>
+<circle cx="516" cy="507.0286531503302" r="2.6" fill="#c0581b"/>
+<text x="302" y="728" text-anchor="middle" font-size="15" font-weight="400" fill="#1a2e42">同一批 721 对的处理阶段</text>
+<text x="579" y="437" text-anchor="start" font-size="18" font-weight="650" fill="#1a2e42">D   同源二选一正确率（%）</text>
+<line x1="625" y1="465" x2="1053" y2="465" stroke="#d2deea" stroke-width="1" stroke-dasharray="none"/>
+<text x="615" y="470" text-anchor="end" font-size="13" font-weight="400" fill="#1a2e42">80</text>
+<line x1="625" y1="507.8" x2="1053" y2="507.8" stroke="#d2deea" stroke-width="1" stroke-dasharray="none"/>
+<text x="615" y="512.8" text-anchor="end" font-size="13" font-weight="400" fill="#1a2e42">74</text>
+<line x1="625" y1="550.6" x2="1053" y2="550.6" stroke="#d2deea" stroke-width="1" stroke-dasharray="none"/>
+<text x="615" y="555.6" text-anchor="end" font-size="13" font-weight="400" fill="#1a2e42">68</text>
+<line x1="625" y1="593.4" x2="1053" y2="593.4" stroke="#d2deea" stroke-width="1" stroke-dasharray="none"/>
+<text x="615" y="598.4" text-anchor="end" font-size="13" font-weight="400" fill="#1a2e42">62</text>
+<line x1="625" y1="636.2" x2="1053" y2="636.2" stroke="#d2deea" stroke-width="1" stroke-dasharray="none"/>
+<text x="615" y="641.2" text-anchor="end" font-size="13" font-weight="400" fill="#1a2e42">56</text>
+<line x1="625" y1="679" x2="1053" y2="679" stroke="#d2deea" stroke-width="1" stroke-dasharray="none"/>
+<text x="615" y="684" text-anchor="end" font-size="13" font-weight="400" fill="#1a2e42">50</text>
+<text x="625" y="701" text-anchor="middle" font-size="13" font-weight="400" fill="#1a2e42">两项</text>
+<text x="678.5" y="701" text-anchor="middle" font-size="13" font-weight="400" fill="#1a2e42">五项</text>
+<text x="732" y="701" text-anchor="middle" font-size="13" font-weight="400" fill="#1a2e42">投影</text>
+<text x="785.5" y="701" text-anchor="middle" font-size="13" font-weight="400" fill="#1a2e42">路由</text>
+<text x="839" y="701" text-anchor="middle" font-size="13" font-weight="400" fill="#1a2e42">层1</text>
+<text x="892.5" y="701" text-anchor="middle" font-size="13" font-weight="400" fill="#1a2e42">层2</text>
+<text x="946" y="701" text-anchor="middle" font-size="13" font-weight="400" fill="#1a2e42">层3</text>
+<text x="999.5" y="701" text-anchor="middle" font-size="13" font-weight="400" fill="#1a2e42">层4</text>
+<text x="1053" y="701" text-anchor="middle" font-size="13" font-weight="400" fill="#1a2e42">输出</text>
+<polyline points="625.0,470.74 678.5,502.40 732.0,562.75 785.5,563.74 839.0,571.65 892.5,578.58 946.0,580.56 999.5,578.58 1053.0,577.59" fill="none" stroke="#007974" stroke-width="2.6" stroke-dasharray="none"/>
+<circle cx="625" cy="470.7383263985206" r="4.1" fill="#007974"/>
+<circle cx="678.5" cy="502.3980582524273" r="4.1" fill="#007974"/>
+<circle cx="732" cy="562.7494220989367" r="4.1" fill="#007974"/>
+<circle cx="785.5" cy="563.7387887193713" r="4.1" fill="#007974"/>
+<circle cx="839" cy="571.653721682848" r="4.1" fill="#007974"/>
+<circle cx="892.5" cy="578.57928802589" r="4.1" fill="#007974"/>
+<circle cx="946" cy="580.5580212667592" r="4.1" fill="#007974"/>
+<circle cx="999.5" cy="578.57928802589" r="4.1" fill="#007974"/>
+<circle cx="1053" cy="577.5899214054554" r="4.1" fill="#007974"/>
+<polyline points="625.0,470.74 678.5,502.40 732.0,548.90 785.5,551.87 839.0,559.78 892.5,576.60 946.0,582.54 999.5,579.57 1053.0,578.58" fill="none" stroke="#c0581b" stroke-width="2.6" stroke-dasharray="8 4"/>
+<circle cx="625" cy="470.7383263985206" r="2.6" fill="#c0581b"/>
+<circle cx="678.5" cy="502.3980582524273" r="2.6" fill="#c0581b"/>
+<circle cx="732" cy="548.8982894128526" r="2.6" fill="#c0581b"/>
+<circle cx="785.5" cy="551.8663892741564" r="2.6" fill="#c0581b"/>
+<circle cx="839" cy="559.781322237633" r="2.6" fill="#c0581b"/>
+<circle cx="892.5" cy="576.6005547850208" r="2.6" fill="#c0581b"/>
+<circle cx="946" cy="582.5367545076283" r="2.6" fill="#c0581b"/>
+<circle cx="999.5" cy="579.5686546463246" r="2.6" fill="#c0581b"/>
+<circle cx="1053" cy="578.57928802589" r="2.6" fill="#c0581b"/>
+<text x="839" y="728" text-anchor="middle" font-size="15" font-weight="400" fill="#1a2e42">同一批 721 对的处理阶段</text>
+<text x="550" y="765" text-anchor="middle" font-size="16" font-weight="400" fill="#435971">上排竖线标出按 A 选中的轮次。下排从共同窗出发，两项和五项均直接取自可见测量。</text>
+</g>
+</svg>
