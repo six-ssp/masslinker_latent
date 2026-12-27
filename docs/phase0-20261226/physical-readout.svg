@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="642" viewBox="0 0 1180 642" role="img" aria-label="四个开发评测面的 AUC 对照，按各自原窗机器学习标尺比较">
+<rect width="1180" height="642" rx="18" fill="#f6f9fb"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" fill="#17334a"><text x="32" y="46" text-anchor="start" font-size="27" fill="#112e45" font-weight="bold">跨时间提升，跨研究仍不稳定</text>
+<text x="32" y="80" text-anchor="start" font-size="17" fill="#17334a" font-weight="normal">AUC  ·  同一行是一套固定方法，每列独立评分。色块按相对该列原窗 ML 的差值着色。</text>
+<rect x="875" y="59" width="22" height="22" rx="4" fill="#d2ebe4"/><text x="905" y="77" text-anchor="start" font-size="15" fill="#17334a" font-weight="normal">高于基线</text>
+<rect x="1014" y="59" width="22" height="22" rx="4" fill="#f5e0d5"/><text x="1044" y="77" text-anchor="start" font-size="15" fill="#17334a" font-weight="normal">低于基线</text>
+<text x="345" y="128" text-anchor="middle" font-size="17" fill="#17334a" font-weight="bold">七研究 · 693</text>
+<text x="575" y="128" text-anchor="middle" font-size="17" fill="#17334a" font-weight="bold">天津晚批 · 59</text>
+<text x="805" y="128" text-anchor="middle" font-size="17" fill="#17334a" font-weight="bold">杭州 · 101</text>
+<text x="1035" y="128" text-anchor="middle" font-size="17" fill="#17334a" font-weight="bold">乳腺四队 · 348</text>
+<text x="35" y="170" text-anchor="start" font-size="17" fill="#17334a" font-weight="bold">原窗 ML</text>
+<rect x="235" y="143" width="220" height="42" rx="6" fill="#203f55"/><text x="345" y="171" text-anchor="middle" font-size="20" fill="white" font-weight="bold">0.5509</text>
+<rect x="465" y="143" width="220" height="42" rx="6" fill="#203f55"/><text x="575" y="171" text-anchor="middle" font-size="20" fill="white" font-weight="bold">0.6469</text>
+<rect x="695" y="143" width="220" height="42" rx="6" fill="#203f55"/><text x="805" y="171" text-anchor="middle" font-size="20" fill="white" font-weight="bold">0.6514</text>
+<rect x="925" y="143" width="220" height="42" rx="6" fill="#203f55"/><text x="1035" y="171" text-anchor="middle" font-size="20" fill="white" font-weight="bold">0.5843</text>
+<text x="35" y="218" text-anchor="start" font-size="17" fill="#17334a" font-weight="normal">逐窗 v1</text>
+<rect x="235" y="191" width="220" height="42" rx="6" fill="#d2ebe4"/><text x="345" y="219" text-anchor="middle" font-size="20" fill="#0b5b50" font-weight="bold">0.5595</text>
+<rect x="465" y="191" width="220" height="42" rx="6" fill="#d2ebe4"/><text x="575" y="219" text-anchor="middle" font-size="20" fill="#0b5b50" font-weight="bold">0.7995</text>
+<rect x="695" y="191" width="220" height="42" rx="6" fill="#f5e0d5"/><text x="805" y="219" text-anchor="middle" font-size="20" fill="#813b21" font-weight="bold">0.4975</text>
+<rect x="925" y="191" width="220" height="42" rx="6" fill="#d2ebe4"/><text x="1035" y="219" text-anchor="middle" font-size="20" fill="#0b5b50" font-weight="bold">0.6249</text>
+<text x="35" y="266" text-anchor="start" font-size="17" fill="#17334a" font-weight="normal">逐窗 v2</text>
+<rect x="235" y="239" width="220" height="42" rx="6" fill="#f5e0d5"/><text x="345" y="267" text-anchor="middle" font-size="20" fill="#813b21" font-weight="bold">0.5480</text>
+<rect x="465" y="239" width="220" height="42" rx="6" fill="#d2ebe4"/><text x="575" y="267" text-anchor="middle" font-size="20" fill="#0b5b50" font-weight="bold">0.7995</text>
+<rect x="695" y="239" width="220" height="42" rx="6" fill="#f5e0d5"/><text x="805" y="267" text-anchor="middle" font-size="20" fill="#813b21" font-weight="bold">0.5038</text>
+<rect x="925" y="239" width="220" height="42" rx="6" fill="#f5e0d5"/><text x="1035" y="267" text-anchor="middle" font-size="20" fill="#813b21" font-weight="bold">0.5331</text>
+<text x="35" y="314" text-anchor="start" font-size="17" fill="#17334a" font-weight="normal">通路 v1</text>
+<rect x="235" y="287" width="220" height="42" rx="6" fill="#d2ebe4"/><text x="345" y="315" text-anchor="middle" font-size="20" fill="#0b5b50" font-weight="bold">0.5702</text>
+<rect x="465" y="287" width="220" height="42" rx="6" fill="#d2ebe4"/><text x="575" y="315" text-anchor="middle" font-size="20" fill="#0b5b50" font-weight="bold">0.7657</text>
+<rect x="695" y="287" width="220" height="42" rx="6" fill="#f5e0d5"/><text x="805" y="315" text-anchor="middle" font-size="20" fill="#813b21" font-weight="bold">0.4609</text>
+<rect x="925" y="287" width="220" height="42" rx="6" fill="#f5e0d5"/><text x="1035" y="315" text-anchor="middle" font-size="20" fill="#813b21" font-weight="bold">0.4992</text>
+<text x="35" y="362" text-anchor="start" font-size="17" fill="#17334a" font-weight="normal">通路 v2</text>
+<rect x="235" y="335" width="220" height="42" rx="6" fill="#d2ebe4"/><text x="345" y="363" text-anchor="middle" font-size="20" fill="#0b5b50" font-weight="bold">0.5559</text>
+<rect x="465" y="335" width="220" height="42" rx="6" fill="#d2ebe4"/><text x="575" y="363" text-anchor="middle" font-size="20" fill="#0b5b50" font-weight="bold">0.8100</text>
+<rect x="695" y="335" width="220" height="42" rx="6" fill="#f5e0d5"/><text x="805" y="363" text-anchor="middle" font-size="20" fill="#813b21" font-weight="bold">0.4249</text>
+<rect x="925" y="335" width="220" height="42" rx="6" fill="#f5e0d5"/><text x="1035" y="363" text-anchor="middle" font-size="20" fill="#813b21" font-weight="bold">0.5363</text>
+<text x="35" y="410" text-anchor="start" font-size="17" fill="#17334a" font-weight="normal">去相关 v1</text>
+<rect x="235" y="383" width="220" height="42" rx="6" fill="#f5e0d5"/><text x="345" y="411" text-anchor="middle" font-size="20" fill="#813b21" font-weight="bold">0.5182</text>
+<rect x="465" y="383" width="220" height="42" rx="6" fill="#d2ebe4"/><text x="575" y="411" text-anchor="middle" font-size="20" fill="#0b5b50" font-weight="bold">0.7459</text>
+<rect x="695" y="383" width="220" height="42" rx="6" fill="#f5e0d5"/><text x="805" y="411" text-anchor="middle" font-size="20" fill="#813b21" font-weight="bold">0.4350</text>
+<rect x="925" y="383" width="220" height="42" rx="6" fill="#f5e0d5"/><text x="1035" y="411" text-anchor="middle" font-size="20" fill="#813b21" font-weight="bold">0.5770</text>
+<text x="35" y="458" text-anchor="start" font-size="17" fill="#17334a" font-weight="normal">去相关 v2</text>
+<rect x="235" y="431" width="220" height="42" rx="6" fill="#f5e0d5"/><text x="345" y="459" text-anchor="middle" font-size="20" fill="#813b21" font-weight="bold">0.4965</text>
+<rect x="465" y="431" width="220" height="42" rx="6" fill="#d2ebe4"/><text x="575" y="459" text-anchor="middle" font-size="20" fill="#0b5b50" font-weight="bold">0.8100</text>
+<rect x="695" y="431" width="220" height="42" rx="6" fill="#f5e0d5"/><text x="805" y="459" text-anchor="middle" font-size="20" fill="#813b21" font-weight="bold">0.4427</text>
+<rect x="925" y="431" width="220" height="42" rx="6" fill="#d2ebe4"/><text x="1035" y="459" text-anchor="middle" font-size="20" fill="#0b5b50" font-weight="bold">0.6364</text>
+<text x="35" y="506" text-anchor="start" font-size="17" fill="#17334a" font-weight="normal">联合 v1</text>
+<rect x="235" y="479" width="220" height="42" rx="6" fill="#d2ebe4"/><text x="345" y="507" text-anchor="middle" font-size="20" fill="#0b5b50" font-weight="bold">0.5630</text>
+<rect x="465" y="479" width="220" height="42" rx="6" fill="#d2ebe4"/><text x="575" y="507" text-anchor="middle" font-size="20" fill="#0b5b50" font-weight="bold">0.8124</text>
+<rect x="695" y="479" width="220" height="42" rx="6" fill="#f5e0d5"/><text x="805" y="507" text-anchor="middle" font-size="20" fill="#813b21" font-weight="bold">0.4558</text>
+<rect x="925" y="479" width="220" height="42" rx="6" fill="#f5e0d5"/><text x="1035" y="507" text-anchor="middle" font-size="20" fill="#813b21" font-weight="bold">0.5563</text>
+<text x="35" y="554" text-anchor="start" font-size="17" fill="#17334a" font-weight="normal">联合 v2</text>
+<rect x="235" y="527" width="220" height="42" rx="6" fill="#f5e0d5"/><text x="345" y="555" text-anchor="middle" font-size="20" fill="#813b21" font-weight="bold">0.5355</text>
+<rect x="465" y="527" width="220" height="42" rx="6" fill="#d2ebe4"/><text x="575" y="555" text-anchor="middle" font-size="20" fill="#0b5b50" font-weight="bold">0.8124</text>
+<rect x="695" y="527" width="220" height="42" rx="6" fill="#f5e0d5"/><text x="805" y="555" text-anchor="middle" font-size="20" fill="#813b21" font-weight="bold">0.4381</text>
+<rect x="925" y="527" width="220" height="42" rx="6" fill="#f5e0d5"/><text x="1035" y="555" text-anchor="middle" font-size="20" fill="#813b21" font-weight="bold">0.5690</text>
+<text x="33" y="611" text-anchor="start" font-size="16" fill="#17334a" font-weight="normal">v1 固定 α = 1     ·     v2 仅从来源内折选 α     ·     未使用参照     ·     完整 ACC、配对区间与换曲线结果见正文</text>
+</g></svg>
