@@ -1,4 +1,4 @@
-// Prefix-only comparison against the original mzData arrays. No encoder or weights.
+// Compare parsed scans to the original mzData arrays. No encoder or weights.
 #include "mzxml_parser.h"
 #include <cstdint>
 #include <cstring>
@@ -15,8 +15,10 @@ int main(int argc, char** argv) {
         std::uint32_t n;
         if (!input.read(reinterpret_cast<char*>(&seconds), sizeof(seconds)) ||
             !input.read(reinterpret_cast<char*>(&n), sizeof(n)) ||
-            n != scan.peaks.size() || n == 0 ||
+            n != scan.peaks.size() ||
             std::memcmp(&seconds, &scan.retention_time, sizeof(seconds))) return 3;
+        // Empty scans still consume one reference time and count, but no arrays.
+        if (n == 0) continue;
         std::vector<double> mz(n);
         std::vector<float> intensity(n);
         if (!input.read(reinterpret_cast<char*>(mz.data()), n * sizeof(double)) ||
