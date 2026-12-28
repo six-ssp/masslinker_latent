@@ -1,0 +1,1025 @@
+layer,pathway,major,subcategory,tsne_x,tsne_y
+h0,hsa00010,Metabolism,Carbohydrate metabolism,-2.8017871,-2.3655598
+h0,hsa00020,Metabolism,Carbohydrate metabolism,-4.3874083,-0.5396193
+h0,hsa00030,Metabolism,Carbohydrate metabolism,-14.009757,2.2305253
+h0,hsa00040,Metabolism,Carbohydrate metabolism,-3.0785353,4.3539376
+h0,hsa00051,Metabolism,Carbohydrate metabolism,-5.545947,5.6644936
+h0,hsa00052,Metabolism,Carbohydrate metabolism,-5.694256,6.179111
+h0,hsa00053,Metabolism,Carbohydrate metabolism,-3.1548853,3.9648015
+h0,hsa00500,Metabolism,Carbohydrate metabolism,-8.706557,8.793704
+h0,hsa00520,Metabolism,Glycan biosynthesis and metabolism,-11.0335,6.750074
+h0,hsa00620,Metabolism,Carbohydrate metabolism,-3.4562583,-5.149983
+h0,hsa00630,Metabolism,Carbohydrate metabolism,-2.304313,-4.7231097
+h0,hsa00640,Metabolism,Carbohydrate metabolism,-4.56325,-3.4355826
+h0,hsa00650,Metabolism,Carbohydrate metabolism,-2.2231677,-5.3533187
+h0,hsa00562,Metabolism,Carbohydrate metabolism,-6.2900095,4.5325155
+h0,hsa00190,Metabolism,Energy metabolism,5.232673,0.01360873
+h0,hsa00910,Metabolism,Energy metabolism,15.928005,-8.482953
+h0,hsa00920,Metabolism,Energy metabolism,-1.6020069,-5.0982456
+h0,hsa00061,Metabolism,Lipid metabolism,-8.307565,-2.5416958
+h0,hsa00062,Metabolism,Lipid metabolism,-4.6843157,7.6333103
+h0,hsa00071,Metabolism,Lipid metabolism,-5.013025,6.5915847
+h0,hsa00100,Metabolism,Lipid metabolism,-11.922271,10.004011
+h0,hsa00120,Metabolism,Lipid metabolism,1.377638,5.559292
+h0,hsa00140,Metabolism,Lipid metabolism,-11.990151,6.3477335
+h0,hsa00561,Metabolism,Lipid metabolism,-3.0150595,5.936189
+h0,hsa00564,Metabolism,Lipid metabolism,-7.8500905,-1.2307223
+h0,hsa00565,Metabolism,Lipid metabolism,-12.190866,7.49478
+h0,hsa00600,Metabolism,Lipid metabolism,-7.9342914,7.0798507
+h0,hsa00590,Metabolism,Lipid metabolism,-12.540771,5.715644
+h0,hsa00591,Metabolism,Lipid metabolism,-14.698623,4.743792
+h0,hsa00592,Metabolism,Lipid metabolism,-8.37423,0.97482455
+h0,hsa01040,Metabolism,Lipid metabolism,7.752027,-3.75714
+h0,hsa00230,Metabolism,Nucleotide metabolism,-8.817718,4.376918
+h0,hsa00240,Metabolism,Nucleotide metabolism,-8.020548,1.9722636
+h0,hsa00250,Metabolism,Amino acid metabolism,-2.9771864,-1.585528
+h0,hsa00260,Metabolism,Amino acid metabolism,-5.1057563,-4.4331336
+h0,hsa00270,Metabolism,Amino acid metabolism,-4.8305397,-1.8896271
+h0,hsa00280,Metabolism,Amino acid metabolism,-9.280952,-0.48548102
+h0,hsa00290,Metabolism,Amino acid metabolism,-4.286738,-5.329223
+h0,hsa00310,Metabolism,Amino acid metabolism,-7.290518,-4.274585
+h0,hsa00220,Metabolism,Amino acid metabolism,2.2245846,-2.7688127
+h0,hsa00330,Metabolism,Amino acid metabolism,-5.6232667,-3.2128053
+h0,hsa00340,Metabolism,Amino acid metabolism,-2.2941754,4.0940924
+h0,hsa00350,Metabolism,Amino acid metabolism,-3.8648834,-2.2820268
+h0,hsa00360,Metabolism,Amino acid metabolism,-4.6870556,-2.9893107
+h0,hsa00380,Metabolism,Amino acid metabolism,-7.7207923,-3.3803744
+h0,hsa00400,Metabolism,Amino acid metabolism,-13.936114,1.6383162
+h0,hsa00410,Metabolism,Metabolism of other amino acids,-6.1245766,-4.604457
+h0,hsa00430,Metabolism,Metabolism of other amino acids,-1.5154301,-3.9865654
+h0,hsa00440,Metabolism,Metabolism of other amino acids,-0.95926344,2.1102295
+h0,hsa00450,Metabolism,Metabolism of other amino acids,-2.213057,5.7047563
+h0,hsa00470,Metabolism,Metabolism of other amino acids,-3.7696111,-3.4206643
+h0,hsa00480,Metabolism,Metabolism of other amino acids,-8.818331,-1.1034052
+h0,hsa00510,Metabolism,Glycan biosynthesis and metabolism,-6.0680027,9.896381
+h0,hsa00515,Metabolism,Glycan biosynthesis and metabolism,-12.070057,10.57383
+h0,hsa00532,Metabolism,Glycan biosynthesis and metabolism,-9.889153,9.843245
+h0,hsa00534,Metabolism,Glycan biosynthesis and metabolism,-5.918299,8.157217
+h0,hsa00563,Metabolism,Glycan biosynthesis and metabolism,7.9193954,7.470308
+h0,hsa00730,Metabolism,Metabolism of cofactors and vitamins,-8.306288,4.940866
+h0,hsa00740,Metabolism,Metabolism of cofactors and vitamins,-9.896985,5.2215824
+h0,hsa00750,Metabolism,Metabolism of cofactors and vitamins,-13.77182,0.2887512
+h0,hsa00760,Metabolism,Metabolism of cofactors and vitamins,-3.495498,-1.3043023
+h0,hsa00770,Metabolism,Metabolism of cofactors and vitamins,-7.005211,2.2885218
+h0,hsa00780,Metabolism,Metabolism of cofactors and vitamins,-7.7864714,4.5658436
+h0,hsa00785,Metabolism,Metabolism of cofactors and vitamins,-8.448111,3.8200092
+h0,hsa00790,Metabolism,Metabolism of cofactors and vitamins,-12.174358,4.6844835
+h0,hsa00670,Metabolism,Metabolism of cofactors and vitamins,-9.594456,6.2310033
+h0,hsa00830,Metabolism,Metabolism of cofactors and vitamins,-13.484013,5.455631
+h0,hsa00860,Metabolism,Metabolism of cofactors and vitamins,-5.539033,2.7696142
+h0,hsa00130,Metabolism,Metabolism of cofactors and vitamins,-11.639657,5.549022
+h0,hsa00900,Metabolism,Metabolism of terpenoids and polyketides,-10.918766,1.2854613
+h0,hsa00232,Metabolism,Biosynthesis of other secondary metabolites,-14.332411,1.6942112
+h0,hsa00524,Metabolism,Biosynthesis of other secondary metabolites,-12.962996,6.049938
+h0,hsa00980,Metabolism,Xenobiotics biodegradation and metabolism,-5.152052,4.7042856
+h0,hsa00982,Metabolism,Xenobiotics biodegradation and metabolism,-8.817882,4.972632
+h0,hsa00983,Metabolism,Xenobiotics biodegradation and metabolism,-8.892588,3.388145
+h0,hsa00970,Genetic Information Processing,Translation,-4.302457,-1.6603984
+h0,hsa04141,Genetic Information Processing,"Folding, sorting and degradation",16.62509,-11.240652
+h0,hsa04122,Genetic Information Processing,"Folding, sorting and degradation",-7.9642925,5.740736
+h0,hsa02010,Environmental Information Processing,Membrane transport,-3.3647146,-0.42533147
+h0,hsa04010,Environmental Information Processing,Signal transduction,7.201971,6.6761928
+h0,hsa04012,Environmental Information Processing,Signal transduction,9.168249,8.873762
+h0,hsa04014,Environmental Information Processing,Signal transduction,1.53604,6.3425
+h0,hsa04015,Environmental Information Processing,Signal transduction,2.3870208,5.9752517
+h0,hsa04370,Environmental Information Processing,Signal transduction,11.700444,-2.4412208
+h0,hsa04371,Environmental Information Processing,Signal transduction,13.907945,-3.2703934
+h0,hsa04064,Environmental Information Processing,Signal transduction,9.030702,8.244395
+h0,hsa04066,Environmental Information Processing,Signal transduction,6.8084717,-5.584256
+h0,hsa04068,Environmental Information Processing,Signal transduction,-5.982665,5.0713415
+h0,hsa04020,Environmental Information Processing,Signal transduction,-3.8175924,3.142451
+h0,hsa04070,Environmental Information Processing,Signal transduction,-7.67141,3.0886831
+h0,hsa04072,Environmental Information Processing,Signal transduction,1.5260049,3.6301396
+h0,hsa04071,Environmental Information Processing,Signal transduction,2.6961377,3.8591425
+h0,hsa04024,Environmental Information Processing,Signal transduction,6.842919,-1.4912407
+h0,hsa04022,Environmental Information Processing,Signal transduction,8.142523,-2.2845614
+h0,hsa04151,Environmental Information Processing,Signal transduction,10.6869955,-5.007237
+h0,hsa04152,Environmental Information Processing,Signal transduction,-7.9004135,-4.26703
+h0,hsa04150,Environmental Information Processing,Signal transduction,-13.683273,0.7002834
+h0,hsa04080,Environmental Information Processing,Signaling molecules and interaction,-8.825386,-0.7340349
+h0,hsa04144,Cellular Processes,Transport and catabolism,-11.634572,10.899314
+h0,hsa04142,Cellular Processes,Transport and catabolism,-11.0153265,7.161173
+h0,hsa04140,Cellular Processes,Transport and catabolism,-11.238725,10.851255
+h0,hsa04137,Cellular Processes,Transport and catabolism,-11.219867,10.639232
+h0,hsa04148,Cellular Processes,Transport and catabolism,-9.602364,4.248394
+h0,hsa04114,Cellular Processes,Cell growth and death,-5.5672,-1.3013145
+h0,hsa04210,Cellular Processes,Cell growth and death,16.72817,-4.0794797
+h0,hsa04216,Cellular Processes,Cell growth and death,-8.383072,0.2407658
+h0,hsa04217,Cellular Processes,Cell growth and death,12.181096,-3.360305
+h0,hsa04218,Cellular Processes,Cell growth and death,17.120333,-4.8286176
+h0,hsa04540,Cellular Processes,Cellular community - eukaryotes,4.8693132,0.98906755
+h0,hsa04810,Cellular Processes,Cell motility,-14.8834715,0.6382582
+h0,hsa04610,Organismal Systems,Immune system,9.51272,-10.065839
+h0,hsa04611,Organismal Systems,Immune system,-8.551954,1.5140244
+h0,hsa04613,Organismal Systems,Immune system,10.341732,-2.3200946
+h0,hsa04621,Organismal Systems,Immune system,11.254525,-3.5989761
+h0,hsa04623,Organismal Systems,Immune system,-5.6835575,9.306347
+h0,hsa04625,Organismal Systems,Immune system,13.115935,-5.289351
+h0,hsa04650,Organismal Systems,Immune system,8.19089,8.533654
+h0,hsa04660,Organismal Systems,Immune system,9.926572,8.323173
+h0,hsa04658,Organismal Systems,Immune system,8.611154,8.685099
+h0,hsa04659,Organismal Systems,Immune system,5.428055,5.8929243
+h0,hsa04662,Organismal Systems,Immune system,9.798641,7.632404
+h0,hsa04664,Organismal Systems,Immune system,-9.462225,-2.774805
+h0,hsa04666,Organismal Systems,Immune system,-1.4928659,1.9652845
+h0,hsa04670,Organismal Systems,Immune system,17.561588,-3.7279897
+h0,hsa04672,Organismal Systems,Immune system,-15.823466,7.573668
+h0,hsa04062,Organismal Systems,Immune system,7.032324,7.247026
+h0,hsa04911,Organismal Systems,Endocrine system,5.7709475,-0.746111
+h0,hsa04910,Organismal Systems,Endocrine system,-14.73983,2.457955
+h0,hsa04922,Organismal Systems,Endocrine system,-2.951309,-3.371083
+h0,hsa04923,Organismal Systems,Endocrine system,-13.999868,2.995604
+h0,hsa04920,Organismal Systems,Endocrine system,4.9053636,-3.7762518
+h0,hsa03320,Organismal Systems,Endocrine system,-15.020626,6.480332
+h0,hsa04929,Organismal Systems,Endocrine system,10.529634,-2.980815
+h0,hsa04912,Organismal Systems,Endocrine system,2.6993241,3.4266517
+h0,hsa04913,Organismal Systems,Endocrine system,-11.516444,3.880451
+h0,hsa04915,Organismal Systems,Endocrine system,10.042161,-3.1483283
+h0,hsa04914,Organismal Systems,Endocrine system,-15.120832,4.641174
+h0,hsa04917,Organismal Systems,Endocrine system,-10.747771,4.770528
+h0,hsa04921,Organismal Systems,Endocrine system,-1.4508774,-1.8015913
+h0,hsa04926,Organismal Systems,Endocrine system,14.7540865,-0.69633764
+h0,hsa04935,Organismal Systems,Endocrine system,6.96239,6.891684
+h0,hsa04918,Organismal Systems,Endocrine system,7.2701793,-0.12520276
+h0,hsa04919,Organismal Systems,Endocrine system,12.038178,-4.218234
+h0,hsa04928,Organismal Systems,Endocrine system,3.4777794,4.1275783
+h0,hsa04916,Organismal Systems,Endocrine system,3.7264502,0.7862307
+h0,hsa04924,Organismal Systems,Endocrine system,7.167574,-2.7278159
+h0,hsa04614,Organismal Systems,Endocrine system,2.1215422,2.9854856
+h0,hsa04925,Organismal Systems,Endocrine system,-5.632233,0.6497384
+h0,hsa04927,Organismal Systems,Endocrine system,-5.437467,2.1485918
+h0,hsa04260,Organismal Systems,Circulatory system,16.318771,-10.624088
+h0,hsa04261,Organismal Systems,Circulatory system,12.324982,-2.8141341
+h0,hsa04270,Organismal Systems,Circulatory system,3.683922,-0.1262423
+h0,hsa04970,Organismal Systems,Digestive system,13.564058,-6.1302547
+h0,hsa04971,Organismal Systems,Digestive system,15.658961,-4.9670076
+h0,hsa04972,Organismal Systems,Digestive system,13.818875,-6.2623415
+h0,hsa04976,Organismal Systems,Digestive system,-9.876392,-0.02970569
+h0,hsa04973,Organismal Systems,Digestive system,8.4681225,-4.9188237
+h0,hsa04974,Organismal Systems,Digestive system,8.186941,-8.59345
+h0,hsa04975,Organismal Systems,Digestive system,-7.011193,9.085911
+h0,hsa04979,Organismal Systems,Digestive system,-10.47388,9.841938
+h0,hsa04977,Organismal Systems,Digestive system,-4.1712112,2.9587524
+h0,hsa04981,Organismal Systems,Digestive system,-8.960745,6.177637
+h0,hsa04980,Organismal Systems,Digestive system,12.9140625,-6.803651
+h0,hsa04978,Organismal Systems,Digestive system,6.386708,-6.3656535
+h0,hsa04962,Organismal Systems,Excretory system,13.60901,-0.7583674
+h0,hsa04960,Organismal Systems,Excretory system,11.131025,-5.3342323
+h0,hsa04961,Organismal Systems,Excretory system,8.455353,6.6825714
+h0,hsa04964,Organismal Systems,Excretory system,12.158883,-9.104828
+h0,hsa04966,Organismal Systems,Excretory system,16.580408,-9.012252
+h0,hsa04724,Organismal Systems,Nervous system,12.648513,-2.2646396
+h0,hsa04727,Organismal Systems,Nervous system,9.9749775,-7.880647
+h0,hsa04725,Organismal Systems,Nervous system,8.534189,-3.6134918
+h0,hsa04728,Organismal Systems,Nervous system,8.884679,-2.404942
+h0,hsa04726,Organismal Systems,Nervous system,-6.0365767,1.4823006
+h0,hsa04720,Organismal Systems,Nervous system,14.726632,-1.7039124
+h0,hsa04730,Organismal Systems,Nervous system,9.15487,-4.2891197
+h0,hsa04723,Organismal Systems,Nervous system,3.3348126,2.4414062
+h0,hsa04721,Organismal Systems,Nervous system,5.117086,0.5509038
+h0,hsa04722,Organismal Systems,Nervous system,9.527547,8.040955
+h0,hsa04744,Organismal Systems,Sensory system,11.753006,-7.6589665
+h0,hsa04740,Organismal Systems,Sensory system,10.331069,-7.5570726
+h0,hsa04742,Organismal Systems,Sensory system,-2.050544,-1.1963066
+h0,hsa04750,Organismal Systems,Sensory system,-0.12650988,3.3482933
+h0,hsa04380,Organismal Systems,Development and regeneration,15.767598,-1.8639746
+h0,hsa04211,Organismal Systems,Aging,-6.640121,-3.7366672
+h0,hsa04213,Organismal Systems,Aging,-14.809982,8.3880415
+h0,hsa04710,Organismal Systems,Environmental adaptation,13.703385,-0.73436815
+h0,hsa04713,Organismal Systems,Environmental adaptation,10.709437,-8.058543
+h0,hsa04714,Organismal Systems,Environmental adaptation,-7.132685,0.33829957
+h0,hsa05200,Human Diseases,Cancer: overview,4.646429,-0.6111493
+h0,hsa05204,Human Diseases,Cancer: overview,-2.8177202,3.0591345
+h0,hsa05207,Human Diseases,Cancer: overview,-14.281912,2.4735644
+h0,hsa05208,Human Diseases,Cancer: overview,4.104733,1.3552377
+h0,hsa05230,Human Diseases,Cancer: overview,-3.8002517,-5.9686723
+h0,hsa05231,Human Diseases,Cancer: overview,-5.0681987,5.2461085
+h0,hsa05235,Human Diseases,Cancer: overview,8.96135,7.4176407
+h0,hsa05225,Human Diseases,Cancer: specific types,14.688787,-6.3208685
+h0,hsa05226,Human Diseases,Cancer: specific types,-15.790056,7.782073
+h0,hsa05214,Human Diseases,Cancer: specific types,8.393236,8.087365
+h0,hsa05211,Human Diseases,Cancer: specific types,9.615592,-9.406349
+h0,hsa05215,Human Diseases,Cancer: specific types,-14.301841,5.474479
+h0,hsa05224,Human Diseases,Cancer: specific types,-14.439997,4.5862803
+h0,hsa05222,Human Diseases,Cancer: specific types,-15.666712,7.8418946
+h0,hsa05223,Human Diseases,Cancer: specific types,5.4862256,5.877238
+h0,hsa05166,Human Diseases,Infectious disease: viral,17.56119,-4.533418
+h0,hsa05170,Human Diseases,Infectious disease: viral,8.562703,9.545247
+h0,hsa05171,Human Diseases,Infectious disease: viral,15.213348,-3.2235951
+h0,hsa05164,Human Diseases,Infectious disease: viral,15.626106,-10.63388
+h0,hsa05168,Human Diseases,Infectious disease: viral,-5.7718463,9.413998
+h0,hsa05163,Human Diseases,Infectious disease: viral,2.0977604,3.9516537
+h0,hsa05167,Human Diseases,Infectious disease: viral,9.544285,8.778427
+h0,hsa05169,Human Diseases,Infectious disease: viral,9.401539,7.2619834
+h0,hsa05165,Human Diseases,Infectious disease: viral,-14.728646,7.1099815
+h0,hsa05110,Human Diseases,Infectious disease: bacterial,17.075762,-3.0194943
+h0,hsa05120,Human Diseases,Infectious disease: bacterial,16.356144,-9.612376
+h0,hsa05131,Human Diseases,Infectious disease: bacterial,4.747643,-3.1975358
+h0,hsa05135,Human Diseases,Infectious disease: bacterial,8.796833,7.7954545
+h0,hsa05133,Human Diseases,Infectious disease: bacterial,3.5099432,-2.1466653
+h0,hsa05150,Human Diseases,Infectious disease: bacterial,-11.467449,10.051079
+h0,hsa05152,Human Diseases,Infectious disease: bacterial,4.430071,4.506971
+h0,hsa05146,Human Diseases,Infectious disease: parasitic,8.645007,-1.9936125
+h0,hsa05144,Human Diseases,Infectious disease: parasitic,16.18158,-11.322501
+h0,hsa05145,Human Diseases,Infectious disease: parasitic,10.455916,-6.8094363
+h0,hsa05140,Human Diseases,Infectious disease: parasitic,10.035133,-7.162757
+h0,hsa05142,Human Diseases,Infectious disease: parasitic,11.16373,-1.7709606
+h0,hsa05143,Human Diseases,Infectious disease: parasitic,-2.8159904,-5.4240503
+h0,hsa05310,Human Diseases,Immune disease,-10.101715,-2.894184
+h0,hsa05322,Human Diseases,Immune disease,15.947622,-10.3770485
+h0,hsa05323,Human Diseases,Immune disease,2.5986733,-2.0924933
+h0,hsa05320,Human Diseases,Immune disease,-5.7408757,7.4480796
+h0,hsa05332,Human Diseases,Immune disease,16.769835,-10.439993
+h0,hsa05010,Human Diseases,Neurodegenerative disease,15.15076,-3.6930516
+h0,hsa05012,Human Diseases,Neurodegenerative disease,6.0057445,0.061809145
+h0,hsa05014,Human Diseases,Neurodegenerative disease,14.762674,-5.796483
+h0,hsa05016,Human Diseases,Neurodegenerative disease,16.20527,-3.0184228
+h0,hsa05017,Human Diseases,Neurodegenerative disease,16.09208,-2.778891
+h0,hsa05020,Human Diseases,Neurodegenerative disease,13.48679,-7.2095876
+h0,hsa05022,Human Diseases,Neurodegenerative disease,9.881496,-3.8230758
+h0,hsa05030,Human Diseases,Substance dependence,1.8346312,-2.2490523
+h0,hsa05031,Human Diseases,Substance dependence,9.168944,-7.9496274
+h0,hsa05032,Human Diseases,Substance dependence,4.4928017,-0.06883146
+h0,hsa05033,Human Diseases,Substance dependence,10.861058,-9.358726
+h0,hsa05034,Human Diseases,Substance dependence,8.950207,-7.522822
+h0,hsa05417,Human Diseases,Cardiovascular disease,16.18418,-1.7564915
+h0,hsa05418,Human Diseases,Cardiovascular disease,15.364173,-5.9020867
+h0,hsa05410,Human Diseases,Cardiovascular disease,15.534543,-2.4702585
+h0,hsa05412,Human Diseases,Cardiovascular disease,16.929817,-10.793713
+h0,hsa05414,Human Diseases,Cardiovascular disease,17.230808,-3.8769972
+h0,hsa05415,Human Diseases,Cardiovascular disease,6.2738113,-5.5192566
+h0,hsa04930,Human Diseases,Endocrine and metabolic disease,9.110751,-3.4173007
+h0,hsa04940,Human Diseases,Endocrine and metabolic disease,15.760273,-11.129432
+h0,hsa04936,Human Diseases,Endocrine and metabolic disease,7.7267385,-5.2775393
+h0,hsa04932,Human Diseases,Endocrine and metabolic disease,-14.786219,0.2724981
+h0,hsa04931,Human Diseases,Endocrine and metabolic disease,-6.807482,-5.230875
+h0,hsa04933,Human Diseases,Endocrine and metabolic disease,4.5164967,-1.3167943
+h0,hsa04934,Human Diseases,Endocrine and metabolic disease,-5.9752717,2.4736757
+h4,hsa00010,Metabolism,Carbohydrate metabolism,-2.953007,-3.3007967
+h4,hsa00020,Metabolism,Carbohydrate metabolism,-5.36809,-2.9519846
+h4,hsa00030,Metabolism,Carbohydrate metabolism,-16.19007,0.19118704
+h4,hsa00040,Metabolism,Carbohydrate metabolism,-6.7373137,1.9870486
+h4,hsa00051,Metabolism,Carbohydrate metabolism,-9.155992,1.4763057
+h4,hsa00052,Metabolism,Carbohydrate metabolism,-9.378249,1.929908
+h4,hsa00053,Metabolism,Carbohydrate metabolism,-6.4829884,1.8395764
+h4,hsa00500,Metabolism,Carbohydrate metabolism,-13.210052,-2.4474883
+h4,hsa00520,Metabolism,Glycan biosynthesis and metabolism,-14.4358635,-2.5678902
+h4,hsa00620,Metabolism,Carbohydrate metabolism,-2.0799565,-5.913227
+h4,hsa00630,Metabolism,Carbohydrate metabolism,-1.2563807,-4.9129915
+h4,hsa00640,Metabolism,Carbohydrate metabolism,-4.3629017,-5.3132257
+h4,hsa00650,Metabolism,Carbohydrate metabolism,-0.94452953,-5.3658395
+h4,hsa00562,Metabolism,Carbohydrate metabolism,-11.135824,-3.0444562
+h4,hsa00190,Metabolism,Energy metabolism,2.7356176,1.567339
+h4,hsa00910,Metabolism,Energy metabolism,15.955244,-1.5366756
+h4,hsa00920,Metabolism,Energy metabolism,-0.564246,-4.8143015
+h4,hsa00061,Metabolism,Lipid metabolism,-8.22768,-6.384348
+h4,hsa00062,Metabolism,Lipid metabolism,-8.44042,3.6420455
+h4,hsa00071,Metabolism,Lipid metabolism,-8.773562,2.5959375
+h4,hsa00100,Metabolism,Lipid metabolism,-20.463982,1.2366213
+h4,hsa00120,Metabolism,Lipid metabolism,-2.4812,4.593841
+h4,hsa00140,Metabolism,Lipid metabolism,-15.585135,-2.7923772
+h4,hsa00561,Metabolism,Lipid metabolism,-6.8808355,3.2237785
+h4,hsa00564,Metabolism,Lipid metabolism,-9.10991,-4.810086
+h4,hsa00565,Metabolism,Lipid metabolism,-15.988611,-1.5040439
+h4,hsa00600,Metabolism,Lipid metabolism,-11.211315,2.041789
+h4,hsa00590,Metabolism,Lipid metabolism,-15.616721,-3.674377
+h4,hsa00591,Metabolism,Lipid metabolism,-17.306303,-3.9439561
+h4,hsa00592,Metabolism,Lipid metabolism,-9.937312,-3.677795
+h4,hsa01040,Metabolism,Lipid metabolism,7.688846,-1.5304374
+h4,hsa00230,Metabolism,Nucleotide metabolism,-11.436295,-0.801128
+h4,hsa00240,Metabolism,Nucleotide metabolism,-9.871511,-2.3633814
+h4,hsa00250,Metabolism,Amino acid metabolism,-3.7602777,-3.3095627
+h4,hsa00260,Metabolism,Amino acid metabolism,-4.220312,-6.5523877
+h4,hsa00270,Metabolism,Amino acid metabolism,-5.0403,-4.4377594
+h4,hsa00280,Metabolism,Amino acid metabolism,-9.924769,-5.423283
+h4,hsa00290,Metabolism,Amino acid metabolism,-3.0617142,-6.736395
+h4,hsa00310,Metabolism,Amino acid metabolism,-6.772173,-7.198986
+h4,hsa00220,Metabolism,Amino acid metabolism,0.99317694,-2.2075365
+h4,hsa00330,Metabolism,Amino acid metabolism,-5.2000713,-5.801764
+h4,hsa00340,Metabolism,Amino acid metabolism,-5.9630604,2.1845179
+h4,hsa00350,Metabolism,Amino acid metabolism,-4.023418,-4.35275
+h4,hsa00360,Metabolism,Amino acid metabolism,-4.639972,-5.3040557
+h4,hsa00380,Metabolism,Amino acid metabolism,-7.172239,-6.6602936
+h4,hsa00400,Metabolism,Amino acid metabolism,-16.068913,0.63582927
+h4,hsa00410,Metabolism,Metabolism of other amino acids,-5.421888,-6.8896055
+h4,hsa00430,Metabolism,Metabolism of other amino acids,-1.1078745,-3.9306126
+h4,hsa00440,Metabolism,Metabolism of other amino acids,-3.1396298,0.8422568
+h4,hsa00450,Metabolism,Metabolism of other amino acids,-6.2161202,3.4012578
+h4,hsa00470,Metabolism,Metabolism of other amino acids,-3.5220084,-5.2271304
+h4,hsa00480,Metabolism,Metabolism of other amino acids,-10.131361,-5.008973
+h4,hsa00510,Metabolism,Glycan biosynthesis and metabolism,-9.996569,5.2560725
+h4,hsa00515,Metabolism,Glycan biosynthesis and metabolism,-20.99257,1.2460678
+h4,hsa00532,Metabolism,Glycan biosynthesis and metabolism,-19.975433,2.6802864
+h4,hsa00534,Metabolism,Glycan biosynthesis and metabolism,-9.927184,3.7904115
+h4,hsa00563,Metabolism,Glycan biosynthesis and metabolism,3.5369408,9.450564
+h4,hsa00730,Metabolism,Metabolism of cofactors and vitamins,-10.862456,0.023418695
+h4,hsa00740,Metabolism,Metabolism of cofactors and vitamins,-12.6851635,-0.707479
+h4,hsa00750,Metabolism,Metabolism of cofactors and vitamins,-15.682891,1.7552496
+h4,hsa00760,Metabolism,Metabolism of cofactors and vitamins,-4.2954497,-3.579408
+h4,hsa00770,Metabolism,Metabolism of cofactors and vitamins,-8.972231,-1.4794813
+h4,hsa00780,Metabolism,Metabolism of cofactors and vitamins,-10.327947,-0.2070881
+h4,hsa00785,Metabolism,Metabolism of cofactors and vitamins,-11.221036,-1.5982479
+h4,hsa00790,Metabolism,Metabolism of cofactors and vitamins,-14.892527,-3.7424355
+h4,hsa00670,Metabolism,Metabolism of cofactors and vitamins,-12.534867,0.12041413
+h4,hsa00830,Metabolism,Metabolism of cofactors and vitamins,-16.421934,-4.012537
+h4,hsa00860,Metabolism,Metabolism of cofactors and vitamins,-7.5335155,-0.7863635
+h4,hsa00130,Metabolism,Metabolism of cofactors and vitamins,-14.963003,-3.0899928
+h4,hsa00900,Metabolism,Metabolism of terpenoids and polyketides,-13.652383,-4.6813827
+h4,hsa00232,Metabolism,Biosynthesis of other secondary metabolites,-16.348625,0.78164476
+h4,hsa00524,Metabolism,Biosynthesis of other secondary metabolites,-15.747899,-4.4487433
+h4,hsa00980,Metabolism,Xenobiotics biodegradation and metabolism,-8.520982,0.83357704
+h4,hsa00982,Metabolism,Xenobiotics biodegradation and metabolism,-11.333238,-0.0049743396
+h4,hsa00983,Metabolism,Xenobiotics biodegradation and metabolism,-10.964637,-1.346776
+h4,hsa00970,Genetic Information Processing,Translation,-4.61565,-4.220175
+h4,hsa04141,Genetic Information Processing,"Folding, sorting and degradation",17.219296,-4.0629234
+h4,hsa04122,Genetic Information Processing,"Folding, sorting and degradation",-10.903099,0.929752
+h4,hsa02010,Environmental Information Processing,Membrane transport,-4.5512824,-2.4171162
+h4,hsa04010,Environmental Information Processing,Signal transduction,2.7647948,8.752229
+h4,hsa04012,Environmental Information Processing,Signal transduction,4.1390243,11.214563
+h4,hsa04014,Environmental Information Processing,Signal transduction,-2.751132,5.216129
+h4,hsa04015,Environmental Information Processing,Signal transduction,-1.833716,5.2085376
+h4,hsa04370,Environmental Information Processing,Signal transduction,10.045803,1.975881
+h4,hsa04371,Environmental Information Processing,Signal transduction,12.727343,1.8084713
+h4,hsa04064,Environmental Information Processing,Signal transduction,4.6225863,11.186569
+h4,hsa04066,Environmental Information Processing,Signal transduction,6.113344,-1.4913385
+h4,hsa04068,Environmental Information Processing,Signal transduction,-9.346147,0.6111292
+h4,hsa04020,Environmental Information Processing,Signal transduction,-6.284214,-0.17673971
+h4,hsa04070,Environmental Information Processing,Signal transduction,-10.612169,-2.3429263
+h4,hsa04072,Environmental Information Processing,Signal transduction,-1.7107399,3.0845973
+h4,hsa04071,Environmental Information Processing,Signal transduction,-0.51365733,3.553788
+h4,hsa04024,Environmental Information Processing,Signal transduction,4.524713,1.1461573
+h4,hsa04022,Environmental Information Processing,Signal transduction,6.4120836,1.1710019
+h4,hsa04151,Environmental Information Processing,Signal transduction,9.868016,-0.1699959
+h4,hsa04152,Environmental Information Processing,Signal transduction,-7.397526,-7.4257574
+h4,hsa04150,Environmental Information Processing,Signal transduction,-15.755708,1.4503658
+h4,hsa04080,Environmental Information Processing,Signaling molecules and interaction,-10.393589,-4.638038
+h4,hsa04144,Cellular Processes,Transport and catabolism,-20.96422,2.0413454
+h4,hsa04142,Cellular Processes,Transport and catabolism,-14.58071,-2.340958
+h4,hsa04140,Cellular Processes,Transport and catabolism,-20.929375,2.106001
+h4,hsa04137,Cellular Processes,Transport and catabolism,-21.1809,1.7394964
+h4,hsa04148,Cellular Processes,Transport and catabolism,-12.034287,-0.93523115
+h4,hsa04114,Cellular Processes,Cell growth and death,-5.814809,-4.429185
+h4,hsa04210,Cellular Processes,Cell growth and death,15.259757,1.4949381
+h4,hsa04216,Cellular Processes,Cell growth and death,-9.4868555,-4.326789
+h4,hsa04217,Cellular Processes,Cell growth and death,11.010543,1.5935626
+h4,hsa04218,Cellular Processes,Cell growth and death,15.889261,0.74150103
+h4,hsa04540,Cellular Processes,Cellular community - eukaryotes,2.0471866,2.2970188
+h4,hsa04810,Cellular Processes,Cell motility,-16.539948,1.9443713
+h4,hsa04610,Organismal Systems,Immune system,8.618957,-5.3739815
+h4,hsa04611,Organismal Systems,Immune system,-9.64642,-2.991414
+h4,hsa04613,Organismal Systems,Immune system,8.719278,1.842973
+h4,hsa04621,Organismal Systems,Immune system,10.023097,0.9228772
+h4,hsa04623,Organismal Systems,Immune system,-9.560804,4.859297
+h4,hsa04625,Organismal Systems,Immune system,11.94418,-0.088387355
+h4,hsa04650,Organismal Systems,Immune system,3.9145675,10.9018
+h4,hsa04660,Organismal Systems,Immune system,5.092097,10.9836
+h4,hsa04658,Organismal Systems,Immune system,3.7377822,10.366795
+h4,hsa04659,Organismal Systems,Immune system,1.1764686,6.171843
+h4,hsa04662,Organismal Systems,Immune system,4.899891,9.740724
+h4,hsa04664,Organismal Systems,Immune system,-9.66969,-7.0394874
+h4,hsa04666,Organismal Systems,Immune system,-3.281943,0.469711
+h4,hsa04670,Organismal Systems,Immune system,15.938043,1.764061
+h4,hsa04672,Organismal Systems,Immune system,-19.124266,-2.0487964
+h4,hsa04062,Organismal Systems,Immune system,3.130013,8.673974
+h4,hsa04911,Organismal Systems,Endocrine system,3.5156417,1.4044869
+h4,hsa04910,Organismal Systems,Endocrine system,-16.835331,0.16463156
+h4,hsa04922,Organismal Systems,Endocrine system,-2.8335009,-4.452184
+h4,hsa04923,Organismal Systems,Endocrine system,-16.47931,-0.70903045
+h4,hsa04920,Organismal Systems,Endocrine system,3.8087027,-3.432312
+h4,hsa03320,Organismal Systems,Endocrine system,-17.983047,-2.124941
+h4,hsa04929,Organismal Systems,Endocrine system,9.155069,1.3129932
+h4,hsa04912,Organismal Systems,Endocrine system,-0.97116286,3.8323174
+h4,hsa04913,Organismal Systems,Endocrine system,-14.391477,-0.943654
+h4,hsa04915,Organismal Systems,Endocrine system,8.676086,1.0010786
+h4,hsa04914,Organismal Systems,Endocrine system,-17.613956,-4.2526846
+h4,hsa04917,Organismal Systems,Endocrine system,-13.6741705,-0.47647434
+h4,hsa04921,Organismal Systems,Endocrine system,-1.6216036,-1.69387
+h4,hsa04926,Organismal Systems,Endocrine system,12.383399,4.1184535
+h4,hsa04935,Organismal Systems,Endocrine system,2.969114,8.488977
+h4,hsa04918,Organismal Systems,Endocrine system,4.879451,2.4013472
+h4,hsa04919,Organismal Systems,Endocrine system,10.939445,0.6513743
+h4,hsa04928,Organismal Systems,Endocrine system,-0.05458188,4.1491976
+h4,hsa04916,Organismal Systems,Endocrine system,0.9611192,1.7127864
+h4,hsa04924,Organismal Systems,Endocrine system,5.5245824,0.2502448
+h4,hsa04614,Organismal Systems,Endocrine system,-0.904585,2.583717
+h4,hsa04925,Organismal Systems,Endocrine system,-7.440597,-2.3085659
+h4,hsa04927,Organismal Systems,Endocrine system,-7.889747,-1.12136
+h4,hsa04260,Organismal Systems,Circulatory system,17.504658,-3.1107106
+h4,hsa04261,Organismal Systems,Circulatory system,10.601945,1.7838348
+h4,hsa04270,Organismal Systems,Circulatory system,1.1110269,0.85966694
+h4,hsa04970,Organismal Systems,Digestive system,12.5144825,-0.80971265
+h4,hsa04971,Organismal Systems,Digestive system,14.449878,0.8478324
+h4,hsa04972,Organismal Systems,Digestive system,12.796942,-0.80008155
+h4,hsa04976,Organismal Systems,Digestive system,-11.312949,-4.969411
+h4,hsa04973,Organismal Systems,Digestive system,7.344987,-0.53152555
+h4,hsa04974,Organismal Systems,Digestive system,6.644538,-4.522162
+h4,hsa04975,Organismal Systems,Digestive system,-10.771725,4.216889
+h4,hsa04979,Organismal Systems,Digestive system,-19.902115,2.201323
+h4,hsa04977,Organismal Systems,Digestive system,-6.65151,-0.17135389
+h4,hsa04981,Organismal Systems,Digestive system,-12.0322075,0.5524989
+h4,hsa04980,Organismal Systems,Digestive system,11.816812,-1.6003609
+h4,hsa04978,Organismal Systems,Digestive system,5.785846,-2.2908115
+h4,hsa04962,Organismal Systems,Excretory system,11.014594,3.940065
+h4,hsa04960,Organismal Systems,Excretory system,10.381311,3.2483175
+h4,hsa04961,Organismal Systems,Excretory system,4.3279715,8.94143
+h4,hsa04964,Organismal Systems,Excretory system,11.174277,-3.813058
+h4,hsa04966,Organismal Systems,Excretory system,16.729397,-1.7371867
+h4,hsa04724,Organismal Systems,Nervous system,11.000928,2.3380067
+h4,hsa04727,Organismal Systems,Nervous system,8.916692,-3.2409976
+h4,hsa04725,Organismal Systems,Nervous system,7.417285,0.23888153
+h4,hsa04728,Organismal Systems,Nervous system,6.8713684,1.1985171
+h4,hsa04726,Organismal Systems,Nervous system,-7.7949343,-1.87211
+h4,hsa04720,Organismal Systems,Nervous system,12.909362,3.2705297
+h4,hsa04730,Organismal Systems,Nervous system,8.033022,-0.2350863
+h4,hsa04723,Organismal Systems,Nervous system,0.33256269,2.800726
+h4,hsa04721,Organismal Systems,Nervous system,2.4304292,2.0904212
+h4,hsa04722,Organismal Systems,Nervous system,5.2177396,10.501757
+h4,hsa04744,Organismal Systems,Sensory system,10.861542,-2.5692863
+h4,hsa04740,Organismal Systems,Sensory system,9.398815,-2.9455817
+h4,hsa04742,Organismal Systems,Sensory system,-2.6255634,-1.6800077
+h4,hsa04750,Organismal Systems,Sensory system,-3.4839594,1.8831749
+h4,hsa04380,Organismal Systems,Development and regeneration,14.114332,3.494031
+h4,hsa04211,Organismal Systems,Aging,-6.1668797,-6.555033
+h4,hsa04213,Organismal Systems,Aging,-19.381035,-0.9551064
+h4,hsa04710,Organismal Systems,Environmental adaptation,11.06762,3.9636297
+h4,hsa04713,Organismal Systems,Environmental adaptation,9.858898,-3.2883112
+h4,hsa04714,Organismal Systems,Environmental adaptation,-8.96688,-3.4414454
+h4,hsa05200,Human Diseases,Cancer: overview,2.243965,0.98042244
+h4,hsa05204,Human Diseases,Cancer: overview,-5.7348113,0.8346936
+h4,hsa05207,Human Diseases,Cancer: overview,-16.556137,-0.08661629
+h4,hsa05208,Human Diseases,Cancer: overview,1.2883488,2.321257
+h4,hsa05230,Human Diseases,Cancer: overview,-2.382779,-6.8062134
+h4,hsa05231,Human Diseases,Cancer: overview,-8.566276,1.4141437
+h4,hsa05235,Human Diseases,Cancer: overview,4.3279543,9.828895
+h4,hsa05225,Human Diseases,Cancer: specific types,13.805154,-0.50734603
+h4,hsa05226,Human Diseases,Cancer: specific types,-19.233583,-2.0159729
+h4,hsa05214,Human Diseases,Cancer: specific types,4.5217295,10.127827
+h4,hsa05211,Human Diseases,Cancer: specific types,8.779777,-4.7315817
+h4,hsa05215,Human Diseases,Cancer: specific types,-16.9655,-2.4913566
+h4,hsa05224,Human Diseases,Cancer: specific types,-17.21651,-4.359807
+h4,hsa05222,Human Diseases,Cancer: specific types,-19.181503,-1.8734394
+h4,hsa05223,Human Diseases,Cancer: specific types,1.2826998,6.1530385
+h4,hsa05166,Human Diseases,Infectious disease: viral,16.193213,1.1262348
+h4,hsa05170,Human Diseases,Infectious disease: viral,3.0868747,10.837252
+h4,hsa05171,Human Diseases,Infectious disease: viral,14.007006,2.2294724
+h4,hsa05164,Human Diseases,Infectious disease: viral,16.67507,-3.3777833
+h4,hsa05168,Human Diseases,Infectious disease: viral,-9.6651945,4.9900813
+h4,hsa05163,Human Diseases,Infectious disease: viral,-0.8767745,3.3810577
+h4,hsa05167,Human Diseases,Infectious disease: viral,3.9493072,10.306733
+h4,hsa05169,Human Diseases,Infectious disease: viral,5.2158422,10.028963
+h4,hsa05165,Human Diseases,Infectious disease: viral,-18.202793,-1.472988
+h4,hsa05110,Human Diseases,Infectious disease: bacterial,15.8152485,2.703989
+h4,hsa05120,Human Diseases,Infectious disease: bacterial,16.77394,-2.4233403
+h4,hsa05131,Human Diseases,Infectious disease: bacterial,3.518149,-2.982558
+h4,hsa05135,Human Diseases,Infectious disease: bacterial,4.5868773,10.606577
+h4,hsa05133,Human Diseases,Infectious disease: bacterial,1.948617,-0.91420335
+h4,hsa05150,Human Diseases,Infectious disease: bacterial,-20.399286,1.6387458
+h4,hsa05152,Human Diseases,Infectious disease: bacterial,0.686679,4.644494
+h4,hsa05146,Human Diseases,Infectious disease: parasitic,7.246908,1.3596714
+h4,hsa05144,Human Diseases,Infectious disease: parasitic,16.801281,-4.019131
+h4,hsa05145,Human Diseases,Infectious disease: parasitic,9.543382,-2.2318802
+h4,hsa05140,Human Diseases,Infectious disease: parasitic,9.26259,-2.5370939
+h4,hsa05142,Human Diseases,Infectious disease: parasitic,9.225249,2.4562173
+h4,hsa05143,Human Diseases,Infectious disease: parasitic,-1.4044727,-5.6679177
+h4,hsa05310,Human Diseases,Immune disease,-10.270376,-7.4306984
+h4,hsa05322,Human Diseases,Immune disease,17.078487,-3.212519
+h4,hsa05323,Human Diseases,Immune disease,1.2886558,-1.2192453
+h4,hsa05320,Human Diseases,Immune disease,-9.503447,3.08615
+h4,hsa05332,Human Diseases,Immune disease,17.540306,-3.8289444
+h4,hsa05010,Human Diseases,Neurodegenerative disease,15.359405,3.7604682
+h4,hsa05012,Human Diseases,Neurodegenerative disease,3.2395432,2.0528765
+h4,hsa05014,Human Diseases,Neurodegenerative disease,13.875595,-0.043493018
+h4,hsa05016,Human Diseases,Neurodegenerative disease,14.862323,2.5076833
+h4,hsa05017,Human Diseases,Neurodegenerative disease,14.537792,2.392792
+h4,hsa05020,Human Diseases,Neurodegenerative disease,12.4048195,-1.8643014
+h4,hsa05022,Human Diseases,Neurodegenerative disease,8.511779,0.53813523
+h4,hsa05030,Human Diseases,Substance dependence,0.52261776,-1.8271887
+h4,hsa05031,Human Diseases,Substance dependence,8.044608,-3.623857
+h4,hsa05032,Human Diseases,Substance dependence,1.9718912,1.1958675
+h4,hsa05033,Human Diseases,Substance dependence,9.912635,-4.5908523
+h4,hsa05034,Human Diseases,Substance dependence,7.8786087,-3.345656
+h4,hsa05417,Human Diseases,Cardiovascular disease,14.534509,3.6473918
+h4,hsa05418,Human Diseases,Cardiovascular disease,14.541939,0.078364156
+h4,hsa05410,Human Diseases,Cardiovascular disease,14.2754,2.9592128
+h4,hsa05412,Human Diseases,Cardiovascular disease,17.671274,-3.4200487
+h4,hsa05414,Human Diseases,Cardiovascular disease,15.653742,1.6426744
+h4,hsa05415,Human Diseases,Cardiovascular disease,5.6666594,-1.4769636
+h4,hsa04930,Human Diseases,Endocrine and metabolic disease,8.45126,-0.4394402
+h4,hsa04940,Human Diseases,Endocrine and metabolic disease,16.536976,-3.659054
+h4,hsa04936,Human Diseases,Endocrine and metabolic disease,6.6714272,-0.5298161
+h4,hsa04932,Human Diseases,Endocrine and metabolic disease,-16.323208,2.227477
+h4,hsa04931,Human Diseases,Endocrine and metabolic disease,-6.1901846,-7.7784085
+h4,hsa04933,Human Diseases,Endocrine and metabolic disease,2.5385413,0.21424489
+h4,hsa04934,Human Diseases,Endocrine and metabolic disease,-8.256411,-0.97012633
+ep0,hsa00010,Metabolism,Carbohydrate metabolism,2.712063,1.0688133
+ep0,hsa00020,Metabolism,Carbohydrate metabolism,8.144647,0.32769468
+ep0,hsa00030,Metabolism,Carbohydrate metabolism,3.7575853,-1.4550859
+ep0,hsa00040,Metabolism,Carbohydrate metabolism,3.7219954,1.5582359
+ep0,hsa00051,Metabolism,Carbohydrate metabolism,11.562664,3.2792249
+ep0,hsa00052,Metabolism,Carbohydrate metabolism,12.843802,3.858579
+ep0,hsa00053,Metabolism,Carbohydrate metabolism,3.0874054,1.822825
+ep0,hsa00500,Metabolism,Carbohydrate metabolism,19.48275,5.561979
+ep0,hsa00520,Metabolism,Glycan biosynthesis and metabolism,18.952826,5.8177814
+ep0,hsa00620,Metabolism,Carbohydrate metabolism,-1.3684899,-1.0482689
+ep0,hsa00630,Metabolism,Carbohydrate metabolism,-2.632524,-0.6880771
+ep0,hsa00640,Metabolism,Carbohydrate metabolism,7.683226,0.20838198
+ep0,hsa00650,Metabolism,Carbohydrate metabolism,-2.8282633,-1.0934924
+ep0,hsa00562,Metabolism,Carbohydrate metabolism,15.542847,4.7219796
+ep0,hsa00190,Metabolism,Energy metabolism,-5.080682,2.128333
+ep0,hsa00910,Metabolism,Energy metabolism,-22.537046,-6.2962155
+ep0,hsa00920,Metabolism,Energy metabolism,-5.878322,0.1239279
+ep0,hsa00061,Metabolism,Lipid metabolism,10.552837,0.07116751
+ep0,hsa00062,Metabolism,Lipid metabolism,12.896017,5.0122647
+ep0,hsa00071,Metabolism,Lipid metabolism,15.154098,3.225226
+ep0,hsa00100,Metabolism,Lipid metabolism,20.157412,6.470238
+ep0,hsa00120,Metabolism,Lipid metabolism,13.193395,4.08072
+ep0,hsa00140,Metabolism,Lipid metabolism,17.684504,5.195066
+ep0,hsa00561,Metabolism,Lipid metabolism,3.0816593,3.2361457
+ep0,hsa00564,Metabolism,Lipid metabolism,10.44494,1.1460261
+ep0,hsa00565,Metabolism,Lipid metabolism,15.368621,0.052926276
+ep0,hsa00600,Metabolism,Lipid metabolism,16.130066,3.9733005
+ep0,hsa00590,Metabolism,Lipid metabolism,17.698706,5.8223305
+ep0,hsa00591,Metabolism,Lipid metabolism,13.732284,-1.8412133
+ep0,hsa00592,Metabolism,Lipid metabolism,11.175138,1.7235979
+ep0,hsa01040,Metabolism,Lipid metabolism,-8.683073,-1.8983787
+ep0,hsa00230,Metabolism,Nucleotide metabolism,14.906323,3.9975207
+ep0,hsa00240,Metabolism,Nucleotide metabolism,11.550345,3.7407184
+ep0,hsa00250,Metabolism,Amino acid metabolism,0.52938664,0.87728626
+ep0,hsa00260,Metabolism,Amino acid metabolism,-3.5909677,-1.2856436
+ep0,hsa00270,Metabolism,Amino acid metabolism,-1.019168,-1.7629143
+ep0,hsa00280,Metabolism,Amino acid metabolism,14.472642,5.658854
+ep0,hsa00290,Metabolism,Amino acid metabolism,-3.5526257,-3.781694
+ep0,hsa00310,Metabolism,Amino acid metabolism,7.3777423,-1.261895
+ep0,hsa00220,Metabolism,Amino acid metabolism,-8.0825815,-3.3406029
+ep0,hsa00330,Metabolism,Amino acid metabolism,0.35506833,-1.6912495
+ep0,hsa00340,Metabolism,Amino acid metabolism,2.9414477,2.6820679
+ep0,hsa00350,Metabolism,Amino acid metabolism,-0.018709758,-0.40328875
+ep0,hsa00360,Metabolism,Amino acid metabolism,5.3837028,-0.9831136
+ep0,hsa00380,Metabolism,Amino acid metabolism,7.7253523,-0.72335035
+ep0,hsa00400,Metabolism,Amino acid metabolism,3.3251061,-1.9272907
+ep0,hsa00410,Metabolism,Metabolism of other amino acids,6.950421,-1.9522954
+ep0,hsa00430,Metabolism,Metabolism of other amino acids,-3.7698412,-0.17985342
+ep0,hsa00440,Metabolism,Metabolism of other amino acids,2.787889,1.9644393
+ep0,hsa00450,Metabolism,Metabolism of other amino acids,1.5428039,5.457288
+ep0,hsa00470,Metabolism,Metabolism of other amino acids,-3.6784608,-0.7356264
+ep0,hsa00480,Metabolism,Metabolism of other amino acids,13.9383335,3.8439534
+ep0,hsa00510,Metabolism,Glycan biosynthesis and metabolism,17.749512,1.759033
+ep0,hsa00515,Metabolism,Glycan biosynthesis and metabolism,20.561543,5.747469
+ep0,hsa00532,Metabolism,Glycan biosynthesis and metabolism,21.30396,5.9211326
+ep0,hsa00534,Metabolism,Glycan biosynthesis and metabolism,18.685587,3.7823102
+ep0,hsa00563,Metabolism,Glycan biosynthesis and metabolism,-5.6202116,2.6185837
+ep0,hsa00730,Metabolism,Metabolism of cofactors and vitamins,11.729331,2.688794
+ep0,hsa00740,Metabolism,Metabolism of cofactors and vitamins,15.974159,5.224549
+ep0,hsa00750,Metabolism,Metabolism of cofactors and vitamins,2.8627198,-2.2526774
+ep0,hsa00760,Metabolism,Metabolism of cofactors and vitamins,-1.8078295,-1.754097
+ep0,hsa00770,Metabolism,Metabolism of cofactors and vitamins,7.6838036,0.94948035
+ep0,hsa00780,Metabolism,Metabolism of cofactors and vitamins,11.456414,1.8892299
+ep0,hsa00785,Metabolism,Metabolism of cofactors and vitamins,15.676973,5.2591166
+ep0,hsa00790,Metabolism,Metabolism of cofactors and vitamins,16.99939,5.2570806
+ep0,hsa00670,Metabolism,Metabolism of cofactors and vitamins,16.647627,4.4497905
+ep0,hsa00830,Metabolism,Metabolism of cofactors and vitamins,18.354788,6.381076
+ep0,hsa00860,Metabolism,Metabolism of cofactors and vitamins,12.294788,3.5192
+ep0,hsa00130,Metabolism,Metabolism of cofactors and vitamins,17.685856,6.104508
+ep0,hsa00900,Metabolism,Metabolism of terpenoids and polyketides,16.250256,5.74612
+ep0,hsa00232,Metabolism,Biosynthesis of other secondary metabolites,2.8259459,-2.1600573
+ep0,hsa00524,Metabolism,Biosynthesis of other secondary metabolites,19.460226,6.3007684
+ep0,hsa00980,Metabolism,Xenobiotics biodegradation and metabolism,9.881085,4.442117
+ep0,hsa00982,Metabolism,Xenobiotics biodegradation and metabolism,11.008781,2.5149949
+ep0,hsa00983,Metabolism,Xenobiotics biodegradation and metabolism,13.559432,3.4148145
+ep0,hsa00970,Genetic Information Processing,Translation,-1.5036261,-2.2049232
+ep0,hsa04141,Genetic Information Processing,"Folding, sorting and degradation",-24.289864,-6.112327
+ep0,hsa04122,Genetic Information Processing,"Folding, sorting and degradation",11.621929,1.3998008
+ep0,hsa02010,Environmental Information Processing,Membrane transport,2.3094707,1.164051
+ep0,hsa04010,Environmental Information Processing,Signal transduction,0.9872144,2.5076802
+ep0,hsa04012,Environmental Information Processing,Signal transduction,-7.305429,4.237768
+ep0,hsa04014,Environmental Information Processing,Signal transduction,17.22173,3.4131067
+ep0,hsa04015,Environmental Information Processing,Signal transduction,12.096672,4.5512404
+ep0,hsa04370,Environmental Information Processing,Signal transduction,-11.908176,-2.322133
+ep0,hsa04371,Environmental Information Processing,Signal transduction,-16.940193,-4.4997125
+ep0,hsa04064,Environmental Information Processing,Signal transduction,-7.921947,4.0367227
+ep0,hsa04066,Environmental Information Processing,Signal transduction,-9.457262,-0.99859583
+ep0,hsa04068,Environmental Information Processing,Signal transduction,12.148657,2.395017
+ep0,hsa04020,Environmental Information Processing,Signal transduction,11.092771,4.128009
+ep0,hsa04070,Environmental Information Processing,Signal transduction,15.7936535,4.2524
+ep0,hsa04072,Environmental Information Processing,Signal transduction,5.4930058,0.30299225
+ep0,hsa04071,Environmental Information Processing,Signal transduction,2.5133703,2.6019385
+ep0,hsa04024,Environmental Information Processing,Signal transduction,-9.486679,-2.5122492
+ep0,hsa04022,Environmental Information Processing,Signal transduction,-9.393224,-2.0488281
+ep0,hsa04151,Environmental Information Processing,Signal transduction,-16.393799,-3.8518457
+ep0,hsa04152,Environmental Information Processing,Signal transduction,8.448707,-0.9320926
+ep0,hsa04150,Environmental Information Processing,Signal transduction,2.345569,-2.418525
+ep0,hsa04080,Environmental Information Processing,Signaling molecules and interaction,12.747589,3.2397077
+ep0,hsa04144,Cellular Processes,Transport and catabolism,21.149244,6.533054
+ep0,hsa04142,Cellular Processes,Transport and catabolism,18.820127,5.3883815
+ep0,hsa04140,Cellular Processes,Transport and catabolism,21.151865,6.531879
+ep0,hsa04137,Cellular Processes,Transport and catabolism,21.115074,5.9523077
+ep0,hsa04148,Cellular Processes,Transport and catabolism,13.698456,3.1579764
+ep0,hsa04114,Cellular Processes,Cell growth and death,5.53391,-0.21103229
+ep0,hsa04210,Cellular Processes,Cell growth and death,-21.251026,-5.1066937
+ep0,hsa04216,Cellular Processes,Cell growth and death,11.040699,0.2829486
+ep0,hsa04217,Cellular Processes,Cell growth and death,-14.299049,-4.2166734
+ep0,hsa04218,Cellular Processes,Cell growth and death,-21.850006,-5.982973
+ep0,hsa04540,Cellular Processes,Cellular community - eukaryotes,-6.4758615,-1.5978605
+ep0,hsa04810,Cellular Processes,Cell motility,-7.616648,-3.9593608
+ep0,hsa04610,Organismal Systems,Immune system,-20.663729,-3.4632993
+ep0,hsa04611,Organismal Systems,Immune system,10.179647,1.9726884
+ep0,hsa04613,Organismal Systems,Immune system,-10.851287,-1.1323637
+ep0,hsa04621,Organismal Systems,Immune system,-12.909805,-2.1382706
+ep0,hsa04623,Organismal Systems,Immune system,17.968304,1.7560307
+ep0,hsa04625,Organismal Systems,Immune system,-17.234419,-4.3071404
+ep0,hsa04650,Organismal Systems,Immune system,-7.4002304,3.6540103
+ep0,hsa04660,Organismal Systems,Immune system,-7.0556955,4.810796
+ep0,hsa04658,Organismal Systems,Immune system,-6.873136,3.9625783
+ep0,hsa04659,Organismal Systems,Immune system,-0.49197066,-1.6666828
+ep0,hsa04662,Organismal Systems,Immune system,-7.1144056,3.7061155
+ep0,hsa04664,Organismal Systems,Immune system,14.993371,4.6695294
+ep0,hsa04666,Organismal Systems,Immune system,4.3977747,1.0440592
+ep0,hsa04670,Organismal Systems,Immune system,-21.01407,-5.027099
+ep0,hsa04672,Organismal Systems,Immune system,13.135256,-2.650361
+ep0,hsa04062,Organismal Systems,Immune system,0.9106955,2.2444444
+ep0,hsa04911,Organismal Systems,Endocrine system,-6.689751,-0.04655015
+ep0,hsa04910,Organismal Systems,Endocrine system,3.7407358,-2.226146
+ep0,hsa04922,Organismal Systems,Endocrine system,0.5982886,-1.6108233
+ep0,hsa04923,Organismal Systems,Endocrine system,12.740985,-0.06730365
+ep0,hsa04920,Organismal Systems,Endocrine system,-3.6772866,-3.9574478
+ep0,hsa03320,Organismal Systems,Endocrine system,14.05869,-1.5652027
+ep0,hsa04929,Organismal Systems,Endocrine system,-11.604381,-2.3334346
+ep0,hsa04912,Organismal Systems,Endocrine system,4.7764993,0.8180663
+ep0,hsa04913,Organismal Systems,Endocrine system,12.517454,-1.8829978
+ep0,hsa04915,Organismal Systems,Endocrine system,-11.496566,-2.84604
+ep0,hsa04914,Organismal Systems,Endocrine system,13.818417,-1.8239952
+ep0,hsa04917,Organismal Systems,Endocrine system,10.705717,5.17487
+ep0,hsa04921,Organismal Systems,Endocrine system,-0.8282426,-1.195424
+ep0,hsa04926,Organismal Systems,Endocrine system,-11.80403,-1.7472179
+ep0,hsa04935,Organismal Systems,Endocrine system,0.9675609,2.2392886
+ep0,hsa04918,Organismal Systems,Endocrine system,-5.858336,3.4542737
+ep0,hsa04919,Organismal Systems,Endocrine system,-13.60323,-2.5485032
+ep0,hsa04928,Organismal Systems,Endocrine system,2.0631394,2.6281455
+ep0,hsa04916,Organismal Systems,Endocrine system,0.16556978,1.2152116
+ep0,hsa04924,Organismal Systems,Endocrine system,-7.450208,-0.537306
+ep0,hsa04614,Organismal Systems,Endocrine system,3.8318098,0.85593665
+ep0,hsa04925,Organismal Systems,Endocrine system,8.57073,0.93096465
+ep0,hsa04927,Organismal Systems,Endocrine system,6.2954073,0.15223585
+ep0,hsa04260,Organismal Systems,Circulatory system,-24.111555,-7.098269
+ep0,hsa04261,Organismal Systems,Circulatory system,-14.847987,-2.8559635
+ep0,hsa04270,Organismal Systems,Circulatory system,-2.5748203,-2.3113074
+ep0,hsa04970,Organismal Systems,Digestive system,-18.03299,-5.2229247
+ep0,hsa04971,Organismal Systems,Digestive system,-19.76835,-5.892307
+ep0,hsa04972,Organismal Systems,Digestive system,-17.527567,-5.4789205
+ep0,hsa04976,Organismal Systems,Digestive system,16.698126,4.9331493
+ep0,hsa04973,Organismal Systems,Digestive system,-12.377595,-2.6624434
+ep0,hsa04974,Organismal Systems,Digestive system,-16.273102,-1.5931112
+ep0,hsa04975,Organismal Systems,Digestive system,19.788399,5.2990594
+ep0,hsa04979,Organismal Systems,Digestive system,20.540611,6.326305
+ep0,hsa04977,Organismal Systems,Digestive system,9.976546,2.772525
+ep0,hsa04981,Organismal Systems,Digestive system,16.270714,4.6434917
+ep0,hsa04980,Organismal Systems,Digestive system,-15.075052,-3.4151845
+ep0,hsa04978,Organismal Systems,Digestive system,-13.251275,-3.3221679
+ep0,hsa04962,Organismal Systems,Excretory system,-17.075937,-2.7489636
+ep0,hsa04960,Organismal Systems,Excretory system,-16.984629,-3.18751
+ep0,hsa04961,Organismal Systems,Excretory system,-7.2264495,1.0827093
+ep0,hsa04964,Organismal Systems,Excretory system,-21.276955,-5.5091257
+ep0,hsa04966,Organismal Systems,Excretory system,-23.526505,-6.8030844
+ep0,hsa04724,Organismal Systems,Nervous system,-14.203913,-2.9646244
+ep0,hsa04727,Organismal Systems,Nervous system,-17.840872,-2.6531575
+ep0,hsa04725,Organismal Systems,Nervous system,-8.76801,-0.97815067
+ep0,hsa04728,Organismal Systems,Nervous system,-10.8766,-2.333689
+ep0,hsa04726,Organismal Systems,Nervous system,5.9274497,0.116630726
+ep0,hsa04720,Organismal Systems,Nervous system,-15.452786,-3.739794
+ep0,hsa04730,Organismal Systems,Nervous system,-11.680716,-3.1891418
+ep0,hsa04723,Organismal Systems,Nervous system,0.9844762,1.3376329
+ep0,hsa04721,Organismal Systems,Nervous system,-8.079657,2.104965
+ep0,hsa04722,Organismal Systems,Nervous system,-6.7729826,4.588659
+ep0,hsa04744,Organismal Systems,Sensory system,-18.726784,-4.20417
+ep0,hsa04740,Organismal Systems,Sensory system,-16.606785,-3.2709317
+ep0,hsa04742,Organismal Systems,Sensory system,-0.049588352,1.8341382
+ep0,hsa04750,Organismal Systems,Sensory system,2.456196,1.6323417
+ep0,hsa04380,Organismal Systems,Development and regeneration,-18.034111,-6.854193
+ep0,hsa04211,Organismal Systems,Aging,6.468865,-1.7413862
+ep0,hsa04213,Organismal Systems,Aging,14.969732,-0.4837998
+ep0,hsa04710,Organismal Systems,Environmental adaptation,-17.077667,-2.760603
+ep0,hsa04713,Organismal Systems,Environmental adaptation,-17.864855,-3.3924108
+ep0,hsa04714,Organismal Systems,Environmental adaptation,12.762018,2.7187595
+ep0,hsa05200,Human Diseases,Cancer: overview,-5.1444225,-2.5655582
+ep0,hsa05204,Human Diseases,Cancer: overview,2.0415354,2.083178
+ep0,hsa05207,Human Diseases,Cancer: overview,5.834377,3.1882782
+ep0,hsa05208,Human Diseases,Cancer: overview,-4.5248404,1.5654367
+ep0,hsa05230,Human Diseases,Cancer: overview,-3.6597183,-3.6627455
+ep0,hsa05231,Human Diseases,Cancer: overview,9.210878,1.7845774
+ep0,hsa05235,Human Diseases,Cancer: overview,-7.9189997,4.394172
+ep0,hsa05225,Human Diseases,Cancer: specific types,-20.315989,-5.8780413
+ep0,hsa05226,Human Diseases,Cancer: specific types,13.068281,-2.606857
+ep0,hsa05214,Human Diseases,Cancer: specific types,-6.7033877,4.2960186
+ep0,hsa05211,Human Diseases,Cancer: specific types,-18.587849,-2.979071
+ep0,hsa05215,Human Diseases,Cancer: specific types,14.971707,-0.39103845
+ep0,hsa05224,Human Diseases,Cancer: specific types,14.023606,-1.5570793
+ep0,hsa05222,Human Diseases,Cancer: specific types,13.036174,-2.590525
+ep0,hsa05223,Human Diseases,Cancer: specific types,-0.52076674,-1.6013136
+ep0,hsa05166,Human Diseases,Infectious disease: viral,-22.04608,-5.530119
+ep0,hsa05170,Human Diseases,Infectious disease: viral,1.1293182,5.5141706
+ep0,hsa05171,Human Diseases,Infectious disease: viral,-19.018152,-6.8659854
+ep0,hsa05164,Human Diseases,Infectious disease: viral,-24.267618,-6.1131744
+ep0,hsa05168,Human Diseases,Infectious disease: viral,17.968527,1.7579739
+ep0,hsa05163,Human Diseases,Infectious disease: viral,3.603705,4.009514
+ep0,hsa05167,Human Diseases,Infectious disease: viral,-7.4103575,4.8303475
+ep0,hsa05169,Human Diseases,Infectious disease: viral,-7.750843,3.7749147
+ep0,hsa05165,Human Diseases,Infectious disease: viral,14.546675,-0.951828
+ep0,hsa05110,Human Diseases,Infectious disease: bacterial,-20.612541,-6.2476654
+ep0,hsa05120,Human Diseases,Infectious disease: bacterial,-23.609129,-6.2985992
+ep0,hsa05131,Human Diseases,Infectious disease: bacterial,-6.125088,-0.41013387
+ep0,hsa05135,Human Diseases,Infectious disease: bacterial,-7.718917,4.673296
+ep0,hsa05133,Human Diseases,Infectious disease: bacterial,-6.7723975,0.33107066
+ep0,hsa05150,Human Diseases,Infectious disease: bacterial,20.615646,6.980408
+ep0,hsa05152,Human Diseases,Infectious disease: bacterial,1.5023752,1.7335796
+ep0,hsa05146,Human Diseases,Infectious disease: parasitic,-9.110944,-2.8587801
+ep0,hsa05144,Human Diseases,Infectious disease: parasitic,-24.102598,-6.5692368
+ep0,hsa05145,Human Diseases,Infectious disease: parasitic,-17.32865,-1.9970367
+ep0,hsa05140,Human Diseases,Infectious disease: parasitic,-17.236347,-2.1271875
+ep0,hsa05142,Human Diseases,Infectious disease: parasitic,-10.356639,-2.2451668
+ep0,hsa05143,Human Diseases,Infectious disease: parasitic,-3.2128305,-2.6141384
+ep0,hsa05310,Human Diseases,Immune disease,16.677067,6.5278172
+ep0,hsa05322,Human Diseases,Immune disease,-24.661364,-6.3646693
+ep0,hsa05323,Human Diseases,Immune disease,-7.548105,-3.4892528
+ep0,hsa05320,Human Diseases,Immune disease,16.797592,3.715332
+ep0,hsa05332,Human Diseases,Immune disease,-24.548784,-6.9784822
+ep0,hsa05010,Human Diseases,Neurodegenerative disease,-18.933071,-6.8746333
+ep0,hsa05012,Human Diseases,Neurodegenerative disease,-5.9215255,0.8610539
+ep0,hsa05014,Human Diseases,Neurodegenerative disease,-20.510696,-5.6882467
+ep0,hsa05016,Human Diseases,Neurodegenerative disease,-18.723434,-6.0995235
+ep0,hsa05017,Human Diseases,Neurodegenerative disease,-18.675156,-6.0782933
+ep0,hsa05020,Human Diseases,Neurodegenerative disease,-19.827831,-4.4755363
+ep0,hsa05022,Human Diseases,Neurodegenerative disease,-12.428485,-2.0210283
+ep0,hsa05030,Human Diseases,Substance dependence,-7.1834645,-3.4042745
+ep0,hsa05031,Human Diseases,Substance dependence,-16.421486,-2.384532
+ep0,hsa05032,Human Diseases,Substance dependence,-4.5568776,0.15117201
+ep0,hsa05033,Human Diseases,Substance dependence,-20.123226,-3.9740891
+ep0,hsa05034,Human Diseases,Substance dependence,-15.726727,-2.14688
+ep0,hsa05417,Human Diseases,Cardiovascular disease,-17.302969,-5.729063
+ep0,hsa05418,Human Diseases,Cardiovascular disease,-21.272648,-6.289026
+ep0,hsa05410,Human Diseases,Cardiovascular disease,-18.038515,-6.3432927
+ep0,hsa05412,Human Diseases,Cardiovascular disease,-24.106735,-7.0967937
+ep0,hsa05414,Human Diseases,Cardiovascular disease,-20.982918,-5.0485225
+ep0,hsa05415,Human Diseases,Cardiovascular disease,-7.557653,-0.43848398
+ep0,hsa04930,Human Diseases,Endocrine and metabolic disease,-12.831265,-3.2845144
+ep0,hsa04940,Human Diseases,Endocrine and metabolic disease,-24.68429,-6.6914196
+ep0,hsa04936,Human Diseases,Endocrine and metabolic disease,-10.005616,-1.4904912
+ep0,hsa04932,Human Diseases,Endocrine and metabolic disease,-7.626298,-3.9595897
+ep0,hsa04931,Human Diseases,Endocrine and metabolic disease,7.0211873,-1.4820732
+ep0,hsa04933,Human Diseases,Endocrine and metabolic disease,-6.7013173,1.0852783
+ep0,hsa04934,Human Diseases,Endocrine and metabolic disease,6.6387377,0.8886189
+sealed,hsa00010,Metabolism,Carbohydrate metabolism,-3.5651124,4.2278666
+sealed,hsa00020,Metabolism,Carbohydrate metabolism,-4.7095575,3.839279
+sealed,hsa00030,Metabolism,Carbohydrate metabolism,-9.181221,-7.0923376
+sealed,hsa00040,Metabolism,Carbohydrate metabolism,-4.844503,-0.92324954
+sealed,hsa00051,Metabolism,Carbohydrate metabolism,-11.636972,1.3984305
+sealed,hsa00052,Metabolism,Carbohydrate metabolism,-11.738107,0.8107513
+sealed,hsa00053,Metabolism,Carbohydrate metabolism,-4.8645787,-0.5989638
+sealed,hsa00500,Metabolism,Carbohydrate metabolism,-13.782856,-2.1818643
+sealed,hsa00520,Metabolism,Glycan biosynthesis and metabolism,-12.363636,-3.4187953
+sealed,hsa00620,Metabolism,Carbohydrate metabolism,-3.8879602,6.8117204
+sealed,hsa00630,Metabolism,Carbohydrate metabolism,-2.6596234,6.19437
+sealed,hsa00640,Metabolism,Carbohydrate metabolism,-4.7854056,5.4168253
+sealed,hsa00650,Metabolism,Carbohydrate metabolism,-2.6407595,6.631632
+sealed,hsa00562,Metabolism,Carbohydrate metabolism,-10.803929,2.2975705
+sealed,hsa00190,Metabolism,Energy metabolism,4.341162,0.07757982
+sealed,hsa00910,Metabolism,Energy metabolism,18.261574,-2.074855
+sealed,hsa00920,Metabolism,Energy metabolism,-2.0884008,6.3769736
+sealed,hsa00061,Metabolism,Lipid metabolism,-8.198489,5.4339786
+sealed,hsa00062,Metabolism,Lipid metabolism,-13.19461,0.3328427
+sealed,hsa00071,Metabolism,Lipid metabolism,-12.09252,0.6032574
+sealed,hsa00100,Metabolism,Lipid metabolism,-15.640684,-4.3628407
+sealed,hsa00120,Metabolism,Lipid metabolism,-1.5337206,-2.1810749
+sealed,hsa00140,Metabolism,Lipid metabolism,-12.828594,-4.410875
+sealed,hsa00561,Metabolism,Lipid metabolism,-4.6787157,-1.9000942
+sealed,hsa00564,Metabolism,Lipid metabolism,-8.2818985,3.9654307
+sealed,hsa00565,Metabolism,Lipid metabolism,-10.055568,-5.7497935
+sealed,hsa00600,Metabolism,Lipid metabolism,-12.2066965,-1.1333725
+sealed,hsa00590,Metabolism,Lipid metabolism,-12.183861,-4.678491
+sealed,hsa00591,Metabolism,Lipid metabolism,-11.580899,-7.0324507
+sealed,hsa00592,Metabolism,Lipid metabolism,-8.394934,2.2458363
+sealed,hsa01040,Metabolism,Lipid metabolism,7.8411565,-2.1064684
+sealed,hsa00230,Metabolism,Nucleotide metabolism,-9.7654505,-1.21661
+sealed,hsa00240,Metabolism,Nucleotide metabolism,-8.990003,1.293448
+sealed,hsa00250,Metabolism,Amino acid metabolism,-3.7085724,3.3281283
+sealed,hsa00260,Metabolism,Amino acid metabolism,-5.200074,6.5516067
+sealed,hsa00270,Metabolism,Amino acid metabolism,-5.720001,3.7531986
+sealed,hsa00280,Metabolism,Amino acid metabolism,-8.917549,4.2592263
+sealed,hsa00290,Metabolism,Amino acid metabolism,-4.6828218,7.1667023
+sealed,hsa00310,Metabolism,Amino acid metabolism,-7.071528,6.8585544
+sealed,hsa00220,Metabolism,Amino acid metabolism,1.6800591,2.3932588
+sealed,hsa00330,Metabolism,Amino acid metabolism,-5.822388,5.3053555
+sealed,hsa00340,Metabolism,Amino acid metabolism,-4.1901197,-0.69099927
+sealed,hsa00350,Metabolism,Amino acid metabolism,-4.521405,4.3405857
+sealed,hsa00360,Metabolism,Amino acid metabolism,-5.1001577,5.1458316
+sealed,hsa00380,Metabolism,Amino acid metabolism,-7.4892616,6.126817
+sealed,hsa00400,Metabolism,Amino acid metabolism,-8.685062,-7.2957983
+sealed,hsa00410,Metabolism,Metabolism of other amino acids,-6.056082,6.8617163
+sealed,hsa00430,Metabolism,Metabolism of other amino acids,-2.080275,5.3853526
+sealed,hsa00440,Metabolism,Metabolism of other amino acids,-3.0215683,0.43731368
+sealed,hsa00450,Metabolism,Metabolism of other amino acids,-3.915852,-1.8601401
+sealed,hsa00470,Metabolism,Metabolism of other amino acids,-4.2285304,5.236725
+sealed,hsa00480,Metabolism,Metabolism of other amino acids,-9.300997,4.0535073
+sealed,hsa00510,Metabolism,Glycan biosynthesis and metabolism,-15.177969,-0.20973028
+sealed,hsa00515,Metabolism,Glycan biosynthesis and metabolism,-16.192848,-4.3806114
+sealed,hsa00532,Metabolism,Glycan biosynthesis and metabolism,-15.130944,-2.754858
+sealed,hsa00534,Metabolism,Glycan biosynthesis and metabolism,-13.596245,-0.12211502
+sealed,hsa00563,Metabolism,Glycan biosynthesis and metabolism,6.2510824,7.9405537
+sealed,hsa00730,Metabolism,Metabolism of cofactors and vitamins,-9.081908,-1.5896266
+sealed,hsa00740,Metabolism,Metabolism of cofactors and vitamins,-10.402018,-2.3905675
+sealed,hsa00750,Metabolism,Metabolism of cofactors and vitamins,-7.615667,-7.446334
+sealed,hsa00760,Metabolism,Metabolism of cofactors and vitamins,-4.52936,2.8022888
+sealed,hsa00770,Metabolism,Metabolism of cofactors and vitamins,-8.062679,0.40205482
+sealed,hsa00780,Metabolism,Metabolism of cofactors and vitamins,-8.529747,-1.1654387
+sealed,hsa00785,Metabolism,Metabolism of cofactors and vitamins,-9.565579,-0.5847062
+sealed,hsa00790,Metabolism,Metabolism of cofactors and vitamins,-11.382856,-4.821332
+sealed,hsa00670,Metabolism,Metabolism of cofactors and vitamins,-11.56188,-2.0861652
+sealed,hsa00830,Metabolism,Metabolism of cofactors and vitamins,-12.1809225,-5.7382197
+sealed,hsa00860,Metabolism,Metabolism of cofactors and vitamins,-7.2411256,-0.5026823
+sealed,hsa00130,Metabolism,Metabolism of cofactors and vitamins,-11.651444,-4.0980935
+sealed,hsa00900,Metabolism,Metabolism of terpenoids and polyketides,-10.79975,-4.7808523
+sealed,hsa00232,Metabolism,Biosynthesis of other secondary metabolites,-8.823357,-7.5851603
+sealed,hsa00524,Metabolism,Biosynthesis of other secondary metabolites,-12.468422,-5.1379104
+sealed,hsa00980,Metabolism,Xenobiotics biodegradation and metabolism,-10.573671,1.1322653
+sealed,hsa00982,Metabolism,Xenobiotics biodegradation and metabolism,-10.074091,-1.2379823
+sealed,hsa00983,Metabolism,Xenobiotics biodegradation and metabolism,-9.059396,-0.16762018
+sealed,hsa00970,Genetic Information Processing,Translation,-5.182851,3.7212932
+sealed,hsa04141,Genetic Information Processing,"Folding, sorting and degradation",20.232294,-1.9432428
+sealed,hsa04122,Genetic Information Processing,"Folding, sorting and degradation",-8.379952,-2.0211327
+sealed,hsa02010,Environmental Information Processing,Membrane transport,-4.010763,3.1870887
+sealed,hsa04010,Environmental Information Processing,Signal transduction,5.7180843,7.2660527
+sealed,hsa04012,Environmental Information Processing,Signal transduction,7.723175,8.6378975
+sealed,hsa04014,Environmental Information Processing,Signal transduction,-1.5921423,-2.82434
+sealed,hsa04015,Environmental Information Processing,Signal transduction,-1.0072511,-2.5256236
+sealed,hsa04370,Environmental Information Processing,Signal transduction,11.448919,-2.041469
+sealed,hsa04371,Environmental Information Processing,Signal transduction,13.441928,-2.5316432
+sealed,hsa04064,Environmental Information Processing,Signal transduction,7.018911,9.277204
+sealed,hsa04066,Environmental Information Processing,Signal transduction,9.140018,1.3385788
+sealed,hsa04068,Environmental Information Processing,Signal transduction,-11.004087,1.4640722
+sealed,hsa04020,Environmental Information Processing,Signal transduction,-5.6787786,-0.05757988
+sealed,hsa04070,Environmental Information Processing,Signal transduction,-9.967619,1.2018733
+sealed,hsa04072,Environmental Information Processing,Signal transduction,-1.010143,-0.5445844
+sealed,hsa04071,Environmental Information Processing,Signal transduction,0.2793982,-0.7776338
+sealed,hsa04024,Environmental Information Processing,Signal transduction,6.0539207,-0.6181369
+sealed,hsa04022,Environmental Information Processing,Signal transduction,7.623001,-0.72616005
+sealed,hsa04151,Environmental Information Processing,Signal transduction,10.067993,-3.0428593
+sealed,hsa04152,Environmental Information Processing,Signal transduction,-7.610326,6.887741
+sealed,hsa04150,Environmental Information Processing,Signal transduction,-7.977101,-7.3444886
+sealed,hsa04080,Environmental Information Processing,Signaling molecules and interaction,-9.34375,3.57771
+sealed,hsa04144,Cellular Processes,Transport and catabolism,-16.189026,-3.707228
+sealed,hsa04142,Cellular Processes,Transport and catabolism,-12.822392,-3.2384307
+sealed,hsa04140,Cellular Processes,Transport and catabolism,-16.189499,-3.7073457
+sealed,hsa04137,Cellular Processes,Transport and catabolism,-16.319073,-3.9032364
+sealed,hsa04148,Cellular Processes,Transport and catabolism,-9.607933,-1.9520441
+sealed,hsa04114,Cellular Processes,Cell growth and death,-6.3153176,3.378241
+sealed,hsa04210,Cellular Processes,Cell growth and death,16.147518,-3.2962227
+sealed,hsa04216,Cellular Processes,Cell growth and death,-7.8179436,3.0760846
+sealed,hsa04217,Cellular Processes,Cell growth and death,11.427275,-2.5533543
+sealed,hsa04218,Cellular Processes,Cell growth and death,16.900377,-3.0187066
+sealed,hsa04540,Cellular Processes,Cellular community - eukaryotes,3.6995113,0.16098195
+sealed,hsa04810,Cellular Processes,Cell motility,-8.005579,-8.3538
+sealed,hsa04610,Organismal Systems,Immune system,8.094799,-6.443375
+sealed,hsa04611,Organismal Systems,Immune system,-7.9897423,1.1763451
+sealed,hsa04613,Organismal Systems,Immune system,10.602136,-0.48555663
+sealed,hsa04621,Organismal Systems,Immune system,10.768938,-1.19588
+sealed,hsa04623,Organismal Systems,Immune system,-14.737468,0.15124173
+sealed,hsa04625,Organismal Systems,Immune system,13.164456,-0.52643305
+sealed,hsa04650,Organismal Systems,Immune system,6.2531567,9.065022
+sealed,hsa04660,Organismal Systems,Immune system,7.423655,9.276452
+sealed,hsa04658,Organismal Systems,Immune system,6.2608776,8.806053
+sealed,hsa04659,Organismal Systems,Immune system,4.158629,5.885627
+sealed,hsa04662,Organismal Systems,Immune system,7.0275135,8.814303
+sealed,hsa04664,Organismal Systems,Immune system,-9.104302,6.043219
+sealed,hsa04666,Organismal Systems,Immune system,-3.307935,1.0061997
+sealed,hsa04670,Organismal Systems,Immune system,16.102394,-3.9698937
+sealed,hsa04672,Organismal Systems,Immune system,-14.184665,-7.8339915
+sealed,hsa04062,Organismal Systems,Immune system,5.58288,7.4031725
+sealed,hsa04911,Organismal Systems,Endocrine system,4.9395022,-0.37830445
+sealed,hsa04910,Organismal Systems,Endocrine system,-9.466891,-7.7109714
+sealed,hsa04922,Organismal Systems,Endocrine system,-3.540397,5.0638094
+sealed,hsa04923,Organismal Systems,Endocrine system,-9.762305,-6.781576
+sealed,hsa04920,Organismal Systems,Endocrine system,5.5883274,-2.9132218
+sealed,hsa03320,Organismal Systems,Endocrine system,-13.001347,-7.313052
+sealed,hsa04929,Organismal Systems,Endocrine system,10.173331,-1.5262619
+sealed,hsa04912,Organismal Systems,Endocrine system,-0.11944198,-0.61258894
+sealed,hsa04913,Organismal Systems,Endocrine system,-10.16553,-4.1480103
+sealed,hsa04915,Organismal Systems,Endocrine system,9.9503765,-1.8520491
+sealed,hsa04914,Organismal Systems,Endocrine system,-11.60377,-7.3931713
+sealed,hsa04917,Organismal Systems,Endocrine system,-10.584893,-3.3165736
+sealed,hsa04921,Organismal Systems,Endocrine system,-2.4099646,3.159128
+sealed,hsa04926,Organismal Systems,Endocrine system,13.180691,-4.2893496
+sealed,hsa04935,Organismal Systems,Endocrine system,5.8887944,7.1320863
+sealed,hsa04918,Organismal Systems,Endocrine system,5.676549,0.8577421
+sealed,hsa04919,Organismal Systems,Endocrine system,11.48294,-0.6034592
+sealed,hsa04928,Organismal Systems,Endocrine system,0.5715817,-0.22804408
+sealed,hsa04916,Organismal Systems,Endocrine system,2.3549712,-0.07108106
+sealed,hsa04924,Organismal Systems,Endocrine system,6.795884,-0.5633489
+sealed,hsa04614,Organismal Systems,Endocrine system,-0.26865846,-0.056076027
+sealed,hsa04925,Organismal Systems,Endocrine system,-6.6803765,2.2295249
+sealed,hsa04927,Organismal Systems,Endocrine system,-6.7591367,0.35352397
+sealed,hsa04260,Organismal Systems,Circulatory system,20.023472,-2.4486768
+sealed,hsa04261,Organismal Systems,Circulatory system,11.989475,-2.157395
+sealed,hsa04270,Organismal Systems,Circulatory system,2.9329321,0.2532226
+sealed,hsa04970,Organismal Systems,Digestive system,13.868844,0.13532554
+sealed,hsa04971,Organismal Systems,Digestive system,15.384436,-1.5089389
+sealed,hsa04972,Organismal Systems,Digestive system,14.023405,0.3183608
+sealed,hsa04976,Organismal Systems,Digestive system,-9.955573,3.7186105
+sealed,hsa04973,Organismal Systems,Digestive system,9.436512,0.31493515
+sealed,hsa04974,Organismal Systems,Digestive system,6.885568,-4.8286343
+sealed,hsa04975,Organismal Systems,Digestive system,-14.421404,-0.7591276
+sealed,hsa04979,Organismal Systems,Digestive system,-15.278091,-3.2231581
+sealed,hsa04977,Organismal Systems,Digestive system,-5.650206,0.16088393
+sealed,hsa04981,Organismal Systems,Digestive system,-11.063597,-1.8033856
+sealed,hsa04980,Organismal Systems,Digestive system,13.07661,1.2228736
+sealed,hsa04978,Organismal Systems,Digestive system,9.619974,1.9371907
+sealed,hsa04962,Organismal Systems,Excretory system,12.438662,-4.9325004
+sealed,hsa04960,Organismal Systems,Excretory system,10.587624,-4.010969
+sealed,hsa04961,Organismal Systems,Excretory system,6.8557982,7.4059825
+sealed,hsa04964,Organismal Systems,Excretory system,18.163101,-1.2117523
+sealed,hsa04966,Organismal Systems,Excretory system,18.734718,-2.572129
+sealed,hsa04724,Organismal Systems,Nervous system,12.220756,-2.8532815
+sealed,hsa04727,Organismal Systems,Nervous system,8.673011,-4.4864554
+sealed,hsa04725,Organismal Systems,Nervous system,8.924032,-0.6860796
+sealed,hsa04728,Organismal Systems,Nervous system,8.262367,-0.66559684
+sealed,hsa04726,Organismal Systems,Nervous system,-7.068011,1.0230486
+sealed,hsa04720,Organismal Systems,Nervous system,13.570457,-3.9357388
+sealed,hsa04730,Organismal Systems,Nervous system,9.12993,-1.2361585
+sealed,hsa04723,Organismal Systems,Nervous system,1.3175684,-0.25672674
+sealed,hsa04721,Organismal Systems,Nervous system,3.8581412,0.55185825
+sealed,hsa04722,Organismal Systems,Nervous system,7.3010907,8.181468
+sealed,hsa04744,Organismal Systems,Sensory system,12.888754,0.29520065
+sealed,hsa04740,Organismal Systems,Sensory system,8.617942,-4.0777197
+sealed,hsa04742,Organismal Systems,Sensory system,-2.8933578,3.5425105
+sealed,hsa04750,Organismal Systems,Sensory system,-2.21664,-0.3732659
+sealed,hsa04380,Organismal Systems,Development and regeneration,14.322976,-3.8303437
+sealed,hsa04211,Organismal Systems,Aging,-6.6049857,6.1694446
+sealed,hsa04213,Organismal Systems,Aging,-14.665202,-7.0
+sealed,hsa04710,Organismal Systems,Environmental adaptation,12.439723,-4.9325857
+sealed,hsa04713,Organismal Systems,Environmental adaptation,9.175711,-4.6838174
+sealed,hsa04714,Organismal Systems,Environmental adaptation,-9.533946,2.3863463
+sealed,hsa05200,Human Diseases,Cancer: overview,3.6881993,-0.6494177
+sealed,hsa05204,Human Diseases,Cancer: overview,-4.709183,0.03717679
+sealed,hsa05207,Human Diseases,Cancer: overview,-9.489401,-7.2448025
+sealed,hsa05208,Human Diseases,Cancer: overview,2.768377,-0.21047992
+sealed,hsa05230,Human Diseases,Cancer: overview,-4.2924895,7.6200557
+sealed,hsa05231,Human Diseases,Cancer: overview,-10.946769,1.2752075
+sealed,hsa05235,Human Diseases,Cancer: overview,7.551432,8.24015
+sealed,hsa05225,Human Diseases,Cancer: specific types,14.911594,0.09131347
+sealed,hsa05226,Human Diseases,Cancer: specific types,-14.185477,-7.834186
+sealed,hsa05214,Human Diseases,Cancer: specific types,6.94456,8.36645
+sealed,hsa05211,Human Diseases,Cancer: specific types,8.323305,-5.918537
+sealed,hsa05215,Human Diseases,Cancer: specific types,-11.116777,-6.545927
+sealed,hsa05224,Human Diseases,Cancer: specific types,-11.590846,-6.870683
+sealed,hsa05222,Human Diseases,Cancer: specific types,-14.185463,-7.8339686
+sealed,hsa05223,Human Diseases,Cancer: specific types,4.1592,5.8861957
+sealed,hsa05166,Human Diseases,Infectious disease: viral,16.716032,-3.4541595
+sealed,hsa05170,Human Diseases,Infectious disease: viral,6.894154,10.012795
+sealed,hsa05171,Human Diseases,Infectious disease: viral,14.489741,-2.6695988
+sealed,hsa05164,Human Diseases,Infectious disease: viral,20.05387,-2.8827732
+sealed,hsa05168,Human Diseases,Infectious disease: viral,-14.738641,0.15144666
+sealed,hsa05163,Human Diseases,Infectious disease: viral,-0.46932212,-0.9442397
+sealed,hsa05167,Human Diseases,Infectious disease: viral,6.5566382,9.290696
+sealed,hsa05169,Human Diseases,Infectious disease: viral,6.640631,8.569808
+sealed,hsa05165,Human Diseases,Infectious disease: viral,-13.548286,-7.021548
+sealed,hsa05110,Human Diseases,Infectious disease: bacterial,15.689449,-2.9172034
+sealed,hsa05120,Human Diseases,Infectious disease: bacterial,19.232347,-2.405741
+sealed,hsa05131,Human Diseases,Infectious disease: bacterial,5.0747185,-2.41529
+sealed,hsa05135,Human Diseases,Infectious disease: bacterial,7.646045,9.018006
+sealed,hsa05133,Human Diseases,Infectious disease: bacterial,4.063744,-1.7590876
+sealed,hsa05150,Human Diseases,Infectious disease: bacterial,-15.673864,-4.0618544
+sealed,hsa05152,Human Diseases,Infectious disease: bacterial,5.27856,5.994386
+sealed,hsa05146,Human Diseases,Infectious disease: parasitic,8.047798,-1.1330544
+sealed,hsa05144,Human Diseases,Infectious disease: parasitic,20.183064,-2.974317
+sealed,hsa05145,Human Diseases,Infectious disease: parasitic,9.352754,-4.0868087
+sealed,hsa05140,Human Diseases,Infectious disease: parasitic,8.763729,-3.7670815
+sealed,hsa05142,Human Diseases,Infectious disease: parasitic,10.819304,-2.1636834
+sealed,hsa05143,Human Diseases,Infectious disease: parasitic,-3.2501569,6.732857
+sealed,hsa05310,Human Diseases,Immune disease,-9.646192,6.3016214
+sealed,hsa05322,Human Diseases,Immune disease,20.627111,-2.1310165
+sealed,hsa05323,Human Diseases,Immune disease,2.0105903,1.9906454
+sealed,hsa05320,Human Diseases,Immune disease,-12.819707,0.12752552
+sealed,hsa05332,Human Diseases,Immune disease,20.090145,-2.027539
+sealed,hsa05010,Human Diseases,Neurodegenerative disease,14.611466,-2.1941712
+sealed,hsa05012,Human Diseases,Neurodegenerative disease,4.7154813,0.4676929
+sealed,hsa05014,Human Diseases,Neurodegenerative disease,14.926866,-0.2169177
+sealed,hsa05016,Human Diseases,Neurodegenerative disease,14.97421,-3.5669234
+sealed,hsa05017,Human Diseases,Neurodegenerative disease,14.972436,-3.568624
+sealed,hsa05020,Human Diseases,Neurodegenerative disease,13.725325,1.0320705
+sealed,hsa05022,Human Diseases,Neurodegenerative disease,9.804194,-0.68024063
+sealed,hsa05030,Human Diseases,Substance dependence,1.4061631,2.3430772
+sealed,hsa05031,Human Diseases,Substance dependence,7.8253584,-4.316962
+sealed,hsa05032,Human Diseases,Substance dependence,3.7245018,-0.22639899
+sealed,hsa05033,Human Diseases,Substance dependence,7.5968556,-5.513997
+sealed,hsa05034,Human Diseases,Substance dependence,7.708078,-3.9882443
+sealed,hsa05417,Human Diseases,Cardiovascular disease,14.434406,-4.2119904
+sealed,hsa05418,Human Diseases,Cardiovascular disease,15.2864275,-0.7821081
+sealed,hsa05410,Human Diseases,Cardiovascular disease,14.375702,-3.327332
+sealed,hsa05412,Human Diseases,Cardiovascular disease,20.59813,-2.823295
+sealed,hsa05414,Human Diseases,Cardiovascular disease,16.102222,-3.969716
+sealed,hsa05415,Human Diseases,Cardiovascular disease,8.677667,1.5512553
+sealed,hsa04930,Human Diseases,Endocrine and metabolic disease,8.737251,-2.1259198
+sealed,hsa04940,Human Diseases,Endocrine and metabolic disease,20.715607,-2.4807012
+sealed,hsa04936,Human Diseases,Endocrine and metabolic disease,9.979075,0.8434519
+sealed,hsa04932,Human Diseases,Endocrine and metabolic disease,-7.662959,-8.270655
+sealed,hsa04931,Human Diseases,Endocrine and metabolic disease,-6.5271916,7.570839
+sealed,hsa04933,Human Diseases,Endocrine and metabolic disease,4.152425,-0.9150578
+sealed,hsa04934,Human Diseases,Endocrine and metabolic disease,-7.2743216,-0.07065433
