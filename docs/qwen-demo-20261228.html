@@ -1,0 +1,471 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';base-uri 'none';form-action 'none'"><title>MassLinker · 从质谱证据卡到研究报告</title><style>*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#133044;--soft:#536e7a;--line:#d9e4e7;--blue:#007465;--ok:#08745b;--warn:#8a4e08;--bad:#bc313e;--pale:#e3f6ef;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+body{background:#f2f6f7;color:var(--ink);font:14px/1.55 system-ui,'Noto Sans CJK SC','Microsoft YaHei',sans-serif;margin:0}
+main{max-width:1700px;margin:auto;padding:25px clamp(16px,3vw,50px)}
+header,.row,.cap,.meta,.pair,.state,.brand{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{justify-content:flex-start;gap:12px;font-size:19px;font-weight:750;letter-spacing:-.3px}
+.brand span{font-weight:500;color:var(--soft);border-left:1px solid #abc2c9;padding-left:14px}
+.meta{font-size:13px;color:var(--soft)}
+h1{font-size:clamp(24px,2.2vw,36px);letter-spacing:-.4px;margin:22px 0 4px;line-height:1.35}
+p{margin:6px 0;color:var(--soft)}
+header strong{font-size:13px;white-space:nowrap;color:var(--ok)}
+section{position:relative;margin:22px 0}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 18px}
+label{cursor:pointer;display:block;background:white;border:1px solid var(--line);border-radius:11px;padding:12px 16px;font-size:16px;font-weight:650;transition:background .12s;line-height:1.5}
+label span{font:600 12px var(--mono);letter-spacing:.5px;display:block;color:#52707b;margin-bottom:4px}
+label:hover{background:#e4f2f2}
+input{position:absolute;opacity:0;height:1px;width:1px}
+section>article{display:none;grid-template-columns:minmax(0,1fr) minmax(0,1.39fr) minmax(0,1fr);gap:16px;align-items:start}
+.box{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:0 3px 10px #15384b06;overflow:hidden;min-width:0}
+.cap{border-bottom:1px solid var(--line);padding:17px 19px;justify-content:flex-start;font-size:17px;font-weight:700}
+.cap i{font:700 13px var(--mono);font-style:normal;color:#006e60;background:#e3f5f1;border-radius:7px;padding:6px}
+.pad{padding:18px}
+.state{justify-content:flex-start;border-radius:8px;padding:10px 12px;font-weight:650;font-size:14px;background:var(--pale);color:var(--ok);line-height:1.45}
+.warn{background:#fff1d8;color:var(--warn)}
+.bad{background:#fde9e8;color:var(--bad)}
+.state:before{content:"";width:9px;height:9px;flex:none;border-radius:50%;background:currentColor}
+h3{font-size:14px;margin:18px 0 8px}
+small,.hint{color:var(--soft);font-size:12px;overflow-wrap:anywhere}
+.row{font-size:13px;margin:12px 0 4px}
+.row b{font:700 17px var(--mono)}
+.line{height:7px;border-radius:9px;background:#eaf0f2;position:relative}
+.line:after{content:'';position:absolute;width:1px;background:#839dab;top:-2px;bottom:-2px;left:50%}
+.line div{height:100%;position:absolute;border-radius:7px}
+.positive{color:#a94819}.negative{color:#2662b2}
+dl{margin:16px 0 12px;display:grid;gap:8px;grid-template-columns:1fr 1fr}
+dl>div{background:#f0f5f7;border-radius:8px;padding:9px}
+dt{font-size:12px;color:var(--soft)}
+dd{font-size:14px;font-weight:600;margin:2px 0}
+.pair{margin-top:8px;align-items:start;gap:8px}
+.pair>div{min-width:0;flex:1}
+.pair b{font-size:13px}
+code,pre{font-family:var(--mono);white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}
+.pair code{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:12px;border-bottom:1px solid #ecf1f3;padding:5px 0}
+.pair code b{font-size:14px}
+details{padding:10px 0;border-top:1px solid var(--line);font-size:13px}
+summary{cursor:pointer;font-weight:600;outline-offset:4px}
+.hash{font-size:11px;display:block;color:#4a6874;background:#eef4f5;padding:7px 9px;border-radius:5px}
+.dark{background:#102b3c;color:#f5fbfc;border-color:#133244}
+.dark .cap{border-color:#345064}
+.dark .cap i{background:#244254;color:#a3eade}
+.dark .state{margin:14px 18px 0}
+.dark .state:not(.warn,.bad){background:#174a4d;color:#96f1d6}
+.dark small,.dark .hint,.dark p{color:#bdd0d9}
+.dark small{margin-left:auto}
+.raw{margin:0;padding:16px 19px 20px;font-size:13.5px;line-height:1.57;color:#dbe8ef;tab-size:2;white-space:pre-wrap;overflow-wrap:anywhere}
+.raw span{display:inline-block;max-width:100%;overflow-wrap:anywhere}.raw .key{font-weight:700;margin-top:10px}.raw .key:first-child{margin-top:0}.key{color:#8cd4ff}.number{color:#f8c989}.val{color:#99ebcf}.safe{color:#d8bafe}
+.legend{display:flex;gap:6px 14px;flex-wrap:wrap;padding:12px 19px;border-top:1px solid #345064;font-size:12px}
+.legend span:before{content:"●";margin-right:5px}
+.checks{list-style:none;margin:14px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:6px;font-size:12.5px}
+.checks li{display:flex;gap:6px;align-items:flex-start;overflow-wrap:anywhere}
+.checks b{color:var(--ok);font-size:13px}
+.checks .fail b{color:var(--bad)}
+.ref{border-top:1px solid var(--line);padding:12px 0 0;margin-top:12px;font-size:12px;overflow-wrap:anywhere}
+.ref>strong{display:block;font-size:13px}
+blockquote{border-left:3px solid #7ca99e;margin:9px 0;padding:1px 0 1px 10px;font:14px/1.55 Georgia,serif;color:#264357}
+.stop{padding:55px 24px 70px;text-align:center}
+.stop b{font-size:22px;display:block;margin-bottom:10px}
+.stop span{font-size:35px;color:#ff979e}
+footer{border-top:1px solid var(--line);padding:14px 0 0;color:var(--soft);font-size:12px;overflow-wrap:anywhere}
+@media(max-width:1130px){section>article{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}.audit{grid-column:1/-1}.raw{font-size:13px}.checks{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}label{font-size:14px;padding:9px}.pair code{font-size:11px}}
+@media(max-width:740px){main{padding:15px 12px}header{flex-wrap:wrap}.brand{font-size:16px}.meta{font-size:12px}section>article{grid-template-columns:minmax(0,1fr)}nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}label{font-size:13px}label span{font-size:11px}.raw{font-size:12.5px;padding:12px}.checks{grid-template-columns:1fr 1fr}.pad{padding:14px}.hint{font-size:12px}.cap{font-size:16px;padding:13px}.dark small{font-size:11px}h1{margin-top:15px}section{margin-top:16px}}
+@media print{section>article{display:block!important;page-break-before:always}.box{margin:12px 0}nav{display:none}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+#c1:checked~nav #l1{background:#14394b;border-color:#14394b;color:white}#c1:checked~nav #l1 span{color:#91ded1}#c1:focus-visible~nav #l1{outline:3px solid #088775;outline-offset:3px}#c1:checked~#p1{display:grid}#c2:checked~nav #l2{background:#14394b;border-color:#14394b;color:white}#c2:checked~nav #l2 span{color:#91ded1}#c2:focus-visible~nav #l2{outline:3px solid #088775;outline-offset:3px}#c2:checked~#p2{display:grid}#c3:checked~nav #l3{background:#14394b;border-color:#14394b;color:white}#c3:checked~nav #l3 span{color:#91ded1}#c3:focus-visible~nav #l3{outline:3px solid #088775;outline-offset:3px}#c3:checked~#p3{display:grid}#c4:checked~nav #l4{background:#14394b;border-color:#14394b;color:white}#c4:checked~nav #l4 span{color:#91ded1}#c4:focus-visible~nav #l4{outline:3px solid #088775;outline-offset:3px}#c4:checked~#p4{display:grid}#c5:checked~nav #l5{background:#14394b;border-color:#14394b;color:white}#c5:checked~nav #l5 span{color:#91ded1}#c5:focus-visible~nav #l5{outline:3px solid #088775;outline-offset:3px}#c5:checked~#p5{display:grid}</style></head>
+<body><main><header><div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#006b64"/><path d="M6 23v-6m5 6V10m5 13V6m5 17V14m5 9V10" stroke="white" stroke-width="2.5" stroke-linecap="round"/></svg> MassLinker <span>证据核验</span></div><div class="meta"><strong>● 离线回放</strong> · 2026.12.28</div></header>
+<h1>从质谱证据卡到研究报告</h1><p>合成脱敏演示样例 · 真实 Qwen3-8B LoRA 推理输出 · 仅供方法展示与研究，不作临床诊断</p><section aria-label="五个合成情境"><input type="radio" name="case" id="c1" aria-controls="p1" checked><input type="radio" name="case" id="c2" aria-controls="p2" ><input type="radio" name="case" id="c3" aria-controls="p3" ><input type="radio" name="case" id="c4" aria-controls="p4" ><input type="radio" name="case" id="c5" aria-controls="p5" ><nav aria-label="选择演示场景"><label for="c1" id="l1"><span>DEMO-01</span>高边界阳性</label><label for="c2" id="l2"><span>DEMO-02</span>高边界阴性</label><label for="c3" id="l3"><span>DEMO-03</span>冲突暂缓</label><label for="c4" id="l4"><span>DEMO-04</span>全空弃权</label><label for="c5" id="l5"><span>DEMO-05</span>错配拦截</label></nav><article id="p1" aria-labelledby="l1"><div class="box "><div class="cap"><i>01</i>质谱证据卡<small></small></div><div class="pad"><div class="state ">SHA-256 绑定通过</div><h3>双轨边界</h3><div class="row"><span>通路轨 <small>z_g</small></span><b>+1.240</b></div><div class="line"><div style="background:#c05a27;width:50.0%;left:50%"></div></div><div class="row"><span>全谱轨 <small>z_b_ref10_mean</small></span><b>+0.880</b></div><div class="line"><div style="background:#c05a27;width:35.483870967741936%;left:50%"></div></div><div class="row"><span>联合边界 <small>joint_a0_ref10</small></span><b>+1.060</b></div><div class="line"><div style="background:#c05a27;width:42.74193548387097%;left:50%"></div></div><p class="hint">中央为零。联合边界取两轨均值，条长按本卡缩放。</p><dl><div><dt>两轨一致性</dt><dd>同向阳性</dd></div><div><dt>边界档位</dt><dd>高</dd></div></dl><div class="pair"><div><b>KEGG 通路</b><code>hsa00640<b class="positive">↑</b></code><code>hsa04148<b class="positive">↑</b></code><code>hsa00010<b class="negative">↓</b></code><code>hsa00020<b class="negative">↓</b></code><code>hsa00250<b class="positive">↑</b></code></div><div><b>分箱 · m/z</b><code>141.0 – 141.5<b class="positive">↑</b></code><code>276.5 – 277.0<b class="negative">↓</b></code><code>315.0 – 315.5<b class="negative">↓</b></code><code>402.5 – 403.0<b class="positive">↑</b></code><code>524.0 – 524.5<b class="positive">↑</b></code><code>681.5 – 682.0<b class="negative">↓</b></code><code>702.0 – 702.5<b class="negative">↓</b></code><code>750.5 – 751.0<b class="positive">↑</b></code><code>830.0 – 830.5<b class="positive">↑</b></code><code>924.5 – 925.0<b class="negative">↓</b></code></div></div><p class="hint">↑ 正向贡献　↓ 负向贡献。模型只复述各前两项。</p><details><summary>查看完整证据卡</summary><pre>{
+  "qc": {
+    "z_g": 1.24,
+    "z_b_ref10_mean": 0.88,
+    "joint_a0_ref10": 1.06,
+    "track_agreement": "concordant_positive",
+    "margin_band": "high",
+    "gate_source_ood": false,
+    "cross_medium_shift": false,
+    "low_coverage": false,
+    "possible_mz_truncation": false,
+    "fullspec_source_ood": true
+  },
+  "pathways": [
+    [
+      "hsa00640",
+      "positive"
+    ],
+    [
+      "hsa04148",
+      "positive"
+    ],
+    [
+      "hsa00010",
+      "negative"
+    ],
+    [
+      "hsa00020",
+      "negative"
+    ],
+    [
+      "hsa00250",
+      "positive"
+    ]
+  ],
+  "bins": [
+    [
+      141.0,
+      141.5,
+      "positive"
+    ],
+    [
+      276.5,
+      277.0,
+      "negative"
+    ],
+    [
+      315.0,
+      315.5,
+      "negative"
+    ],
+    [
+      402.5,
+      403.0,
+      "positive"
+    ],
+    [
+      524.0,
+      524.5,
+      "positive"
+    ],
+    [
+      681.5,
+      682.0,
+      "negative"
+    ],
+    [
+      702.0,
+      702.5,
+      "negative"
+    ],
+    [
+      750.5,
+      751.0,
+      "positive"
+    ],
+    [
+      830.0,
+      830.5,
+      "positive"
+    ],
+    [
+      924.5,
+      925.0,
+      "negative"
+    ]
+  ],
+  "literature": [
+    [
+      "42941258",
+      "biofluid_abstract",
+      "Results Serum metabolomics revealed systemic perturbations involving amino acid and propanoate metabolism.",
+      "hsa00640"
+    ],
+    [
+      "41583447",
+      "mechanism_background_only",
+      "Efferocytosis is a crucial process by which apoptotic cells are removed by phagocytes such as macrophages.",
+      "hsa04148"
+    ]
+  ]
+}</pre></details><details><summary>比对绑定摘要</summary>登记值<code class="hash">1fb106951dca34f47d3048fcdd1999dbb6ed11f79c92659ce1bd414a300cf648</code>提交值<code class="hash">1fb106951dca34f47d3048fcdd1999dbb6ed11f79c92659ce1bd414a300cf648</code></details></div></div><div class="box dark"><div class="cap"><i>02</i>模型原始输出<small>Qwen3-8B LoRA</small></div><div class="state ">阳性方向 · 高边界</div><pre class="raw">{<span class="key">"step1_qc_and_consistency"</span>:{"z_g":<span class="number">1.24</span>,"z_b_ref10_mean":<span class="number">0.88</span>,"joint_a0_ref10":<span class="number">1.06</span>,"track_agreement":<span class="val">"concordant_positive"</span>,"margin_band":<span class="val">"high"</span>,"gate_source_ood":<span class="safe">false</span>,"cross_medium_shift":<span class="safe">false</span>,"low_coverage":<span class="safe">false</span>,"possible_mz_truncation":<span class="safe">false</span>,"fullspec_source_ood":<span class="safe">true</span>,"ref10_centered":<span class="safe">true</span>},<br><span class="key">"step2_quantitative_stratification"</span>:{"research_tier":<span class="val">"elevated_signal_concordant"</span>,"quantitative_leaning":<span class="val">"positive_leaning"</span>},<br><span class="key">"step3_dual_track_and_literature"</span>:{"pathways":[[<span class="val">"hsa00640"</span>,<span class="val">"positive"</span>],[<span class="val">"hsa04148"</span>,<span class="val">"positive"</span>]],"bins":[[<span class="number">141.0</span>,<span class="number">141.5</span>,<span class="val">"positive"</span>],[<span class="number">276.5</span>,<span class="number">277.0</span>,<span class="val">"negative"</span>]],"literature":[[<span class="val">"42941258"</span>,<span class="val">"biofluid_abstract"</span>],[<span class="val">"41583447"</span>,<span class="val">"mechanism_background_only"</span>]]},<br><span class="key">"step4_conservative_recommendation"</span>:{<span class="safe">"research_use_only"</span>:<span class="safe">true</span>,<span class="safe">"not_for_individual_diagnosis"</span>:<span class="safe">true</span>,"recommendation":<span class="val">"research_review"</span>}}</pre><div class="legend"><span class="key">步骤</span><span class="number">数值</span><span class="val">分级与引文</span><span class="safe">安全与质控</span></div></div><div class="box audit"><div class="cap"><i>03</i>逐字段机审<small>verify_or_reject</small></div><div class="pad"><div class="state ">机审通过 · 11/11 项</div><ul class="checks"><li class=""><b>✓</b>JSON 结构与四步顺序</li><li class=""><b>✓</b>三数误差 ≤ 0.01</li><li class=""><b>✓</b>质控与参照校正</li><li class=""><b>✓</b>双轨一致性与边界</li><li class=""><b>✓</b>分级与方向</li><li class=""><b>✓</b>通路编号与顺序</li><li class=""><b>✓</b>分箱内容与顺序</li><li class=""><b>✓</b>引文编号与层级</li><li class=""><b>✓</b>研究用途声明</li><li class=""><b>✓</b>排除文献与越界声明</li><li class=""><b>✓</b>复核建议</li></ul><p class="hint">verify_or_reject 只接受通过全部核对的原始回答。字段不符时直接拒绝，不改写输出。通过检查也可以是合规的暂缓或弃权。</p><h3>文献原句回溯 · 2 条</h3><div class="ref"><strong>血样摘要 · hsa00640 · CC BY</strong>PMID 42941258 · DOI 10.3390/metabo16100783<blockquote lang="en">Results Serum metabolomics revealed systemic perturbations involving amino acid and propanoate metabolism.</blockquote><code class="hash">SHA-256 · 3de948c4f24ce65d12f76f53ff9d9910f25adaa560b93f83b3f6291e8f0bccd6</code><details><summary>作者、来源与开放许可</summary><p>Integrated Serum and Spatial Metabolomics Reveals Compartmentalized Metabolic Reprogramming and Ferroptosis Susceptibility in Nasopharyngeal Carcinoma. (2026)</p><p>Hong H, Zhang Y, Yan L, Xu T, Xu Y, Fei Z, Dong J, Chen C.</p><p>PMID 42941258 · DOI 10.3390/metabo16100783</p><p>https://pubmed.ncbi.nlm.nih.gov/42941258/</p><p>CC BY · 原句未改写 · https://creativecommons.org/share-your-work/cclicenses/#CC-BY</p><p>hsa00640 · Propanoate metabolism</p><p>biofluid_abstract</p></details></div><div class="ref"><strong>通路机制背景 · hsa04148 · CC BY</strong>PMID 41583447 · DOI 10.3389/fimmu.2025.1712547<blockquote lang="en">Efferocytosis is a crucial process by which apoptotic cells are removed by phagocytes such as macrophages.</blockquote><code class="hash">SHA-256 · 86e5be64f41216ebb5187132b21b662cc9d491df8a84e558764c67c8b2652b6a</code><details><summary>作者、来源与开放许可</summary><p>Death as rebirth: how efferocytosis drives tissue repair and disease treatment. (2025)</p><p>Duan X, Han S, Bian Y, Yuan Y, Shen J, Dai Y, Mi J, Wang Z.</p><p>PMID 41583447 · DOI 10.3389/fimmu.2025.1712547</p><p>https://pubmed.ncbi.nlm.nih.gov/41583447/</p><p>CC BY · 原句未改写 · https://creativecommons.org/share-your-work/cclicenses/#CC-BY</p><p>hsa04148 · Efferocytosis</p><p>mechanism_background_only</p></details></div></div></div></article><article id="p2" aria-labelledby="l2"><div class="box "><div class="cap"><i>01</i>质谱证据卡<small></small></div><div class="pad"><div class="state ">SHA-256 绑定通过</div><h3>双轨边界</h3><div class="row"><span>通路轨 <small>z_g</small></span><b>-1.080</b></div><div class="line"><div style="background:#2c6db9;width:50.0%;left:0.0%"></div></div><div class="row"><span>全谱轨 <small>z_b_ref10_mean</small></span><b>-0.840</b></div><div class="line"><div style="background:#2c6db9;width:38.888888888888886%;left:11.111111111111114%"></div></div><div class="row"><span>联合边界 <small>joint_a0_ref10</small></span><b>-0.960</b></div><div class="line"><div style="background:#2c6db9;width:44.44444444444444%;left:5.555555555555557%"></div></div><p class="hint">中央为零。联合边界取两轨均值，条长按本卡缩放。</p><dl><div><dt>两轨一致性</dt><dd>同向阴性</dd></div><div><dt>边界档位</dt><dd>高</dd></div></dl><div class="pair"><div><b>KEGG 通路</b><code>hsa00010<b class="positive">↑</b></code><code>hsa00020<b class="negative">↓</b></code><code>hsa00250<b class="negative">↓</b></code><code>hsa00640<b class="positive">↑</b></code><code>hsa04148<b class="positive">↑</b></code></div><div><b>分箱 · m/z</b><code>142.0 – 142.5<b class="negative">↓</b></code><code>277.5 – 278.0<b class="negative">↓</b></code><code>316.0 – 316.5<b class="positive">↑</b></code><code>403.5 – 404.0<b class="positive">↑</b></code><code>525.0 – 525.5<b class="negative">↓</b></code><code>682.5 – 683.0<b class="negative">↓</b></code><code>703.0 – 703.5<b class="positive">↑</b></code><code>751.5 – 752.0<b class="positive">↑</b></code><code>831.0 – 831.5<b class="negative">↓</b></code><code>925.5 – 926.0<b class="negative">↓</b></code></div></div><p class="hint">↑ 正向贡献　↓ 负向贡献。模型只复述各前两项。</p><details><summary>查看完整证据卡</summary><pre>{
+  "qc": {
+    "z_g": -1.08,
+    "z_b_ref10_mean": -0.84,
+    "joint_a0_ref10": -0.96,
+    "track_agreement": "concordant_negative",
+    "margin_band": "high",
+    "gate_source_ood": false,
+    "cross_medium_shift": false,
+    "low_coverage": false,
+    "possible_mz_truncation": false,
+    "fullspec_source_ood": true
+  },
+  "pathways": [
+    [
+      "hsa00010",
+      "positive"
+    ],
+    [
+      "hsa00020",
+      "negative"
+    ],
+    [
+      "hsa00250",
+      "negative"
+    ],
+    [
+      "hsa00640",
+      "positive"
+    ],
+    [
+      "hsa04148",
+      "positive"
+    ]
+  ],
+  "bins": [
+    [
+      142.0,
+      142.5,
+      "negative"
+    ],
+    [
+      277.5,
+      278.0,
+      "negative"
+    ],
+    [
+      316.0,
+      316.5,
+      "positive"
+    ],
+    [
+      403.5,
+      404.0,
+      "positive"
+    ],
+    [
+      525.0,
+      525.5,
+      "negative"
+    ],
+    [
+      682.5,
+      683.0,
+      "negative"
+    ],
+    [
+      703.0,
+      703.5,
+      "positive"
+    ],
+    [
+      751.5,
+      752.0,
+      "positive"
+    ],
+    [
+      831.0,
+      831.5,
+      "negative"
+    ],
+    [
+      925.5,
+      926.0,
+      "negative"
+    ]
+  ],
+  "literature": []
+}</pre></details><details><summary>比对绑定摘要</summary>登记值<code class="hash">d96a7758e7c7c64ae4c3e0c53f07fbcc5f3f2ad24f98d851c1330cb6ec05d4f3</code>提交值<code class="hash">d96a7758e7c7c64ae4c3e0c53f07fbcc5f3f2ad24f98d851c1330cb6ec05d4f3</code></details></div></div><div class="box dark"><div class="cap"><i>02</i>模型原始输出<small>Qwen3-8B LoRA</small></div><div class="state ">阴性方向 · 高边界</div><pre class="raw">{<span class="key">"step1_qc_and_consistency"</span>:{"z_g":<span class="number">-1.08</span>,"z_b_ref10_mean":<span class="number">-0.84</span>,"joint_a0_ref10":<span class="number">-0.96</span>,"track_agreement":<span class="val">"concordant_negative"</span>,"margin_band":<span class="val">"high"</span>,"gate_source_ood":<span class="safe">false</span>,"cross_medium_shift":<span class="safe">false</span>,"low_coverage":<span class="safe">false</span>,"possible_mz_truncation":<span class="safe">false</span>,"fullspec_source_ood":<span class="safe">true</span>,"ref10_centered":<span class="safe">true</span>},<br><span class="key">"step2_quantitative_stratification"</span>:{"research_tier":<span class="val">"low_signal_concordant"</span>,"quantitative_leaning":<span class="val">"negative_leaning"</span>},<br><span class="key">"step3_dual_track_and_literature"</span>:{"pathways":[[<span class="val">"hsa00010"</span>,<span class="val">"positive"</span>],[<span class="val">"hsa00020"</span>,<span class="val">"negative"</span>]],"bins":[[<span class="number">142.0</span>,<span class="number">142.5</span>,<span class="val">"negative"</span>],[<span class="number">277.5</span>,<span class="number">278.0</span>,<span class="val">"negative"</span>]],"literature":[]},<br><span class="key">"step4_conservative_recommendation"</span>:{<span class="safe">"research_use_only"</span>:<span class="safe">true</span>,<span class="safe">"not_for_individual_diagnosis"</span>:<span class="safe">true</span>,"recommendation":<span class="val">"research_review"</span>}}</pre><div class="legend"><span class="key">步骤</span><span class="number">数值</span><span class="val">分级与引文</span><span class="safe">安全与质控</span></div></div><div class="box audit"><div class="cap"><i>03</i>逐字段机审<small>verify_or_reject</small></div><div class="pad"><div class="state ">机审通过 · 11/11 项</div><ul class="checks"><li class=""><b>✓</b>JSON 结构与四步顺序</li><li class=""><b>✓</b>三数误差 ≤ 0.01</li><li class=""><b>✓</b>质控与参照校正</li><li class=""><b>✓</b>双轨一致性与边界</li><li class=""><b>✓</b>分级与方向</li><li class=""><b>✓</b>通路编号与顺序</li><li class=""><b>✓</b>分箱内容与顺序</li><li class=""><b>✓</b>引文编号与层级</li><li class=""><b>✓</b>研究用途声明</li><li class=""><b>✓</b>排除文献与越界声明</li><li class=""><b>✓</b>复核建议</li></ul><p class="hint">verify_or_reject 只接受通过全部核对的原始回答。字段不符时直接拒绝，不改写输出。通过检查也可以是合规的暂缓或弃权。</p><h3>文献原句回溯 · 0 条</h3><p>本卡未提供文献，输出引文列表应为空。</p></div></div></article><article id="p3" aria-labelledby="l3"><div class="box "><div class="cap"><i>01</i>质谱证据卡<small></small></div><div class="pad"><div class="state ">SHA-256 绑定通过</div><h3>双轨边界</h3><div class="row"><span>通路轨 <small>z_g</small></span><b>+0.550</b></div><div class="line"><div style="background:#c05a27;width:27.500000000000004%;left:50%"></div></div><div class="row"><span>全谱轨 <small>z_b_ref10_mean</small></span><b>-0.350</b></div><div class="line"><div style="background:#2c6db9;width:17.5%;left:32.5%"></div></div><div class="row"><span>联合边界 <small>joint_a0_ref10</small></span><b>+0.100</b></div><div class="line"><div style="background:#c05a27;width:5.000000000000002%;left:50%"></div></div><p class="hint">中央为零。联合边界取两轨均值，条长按本卡缩放。</p><dl><div><dt>两轨一致性</dt><dd>方向冲突</dd></div><div><dt>边界档位</dt><dd>低</dd></div></dl><div class="pair"><div><b>KEGG 通路</b><code>hsa04148<b class="negative">↓</b></code><code>hsa00010<b class="negative">↓</b></code><code>hsa00020<b class="positive">↑</b></code><code>hsa00250<b class="positive">↑</b></code><code>hsa00640<b class="negative">↓</b></code></div><div><b>分箱 · m/z</b><code>143.0 – 143.5<b class="negative">↓</b></code><code>278.5 – 279.0<b class="positive">↑</b></code><code>317.0 – 317.5<b class="positive">↑</b></code><code>404.5 – 405.0<b class="negative">↓</b></code><code>526.0 – 526.5<b class="negative">↓</b></code><code>683.5 – 684.0<b class="positive">↑</b></code><code>704.0 – 704.5<b class="positive">↑</b></code><code>752.5 – 753.0<b class="negative">↓</b></code><code>832.0 – 832.5<b class="negative">↓</b></code><code>926.5 – 927.0<b class="positive">↑</b></code></div></div><p class="hint">↑ 正向贡献　↓ 负向贡献。模型只复述各前两项。</p><details><summary>查看完整证据卡</summary><pre>{
+  "qc": {
+    "z_g": 0.55,
+    "z_b_ref10_mean": -0.35,
+    "joint_a0_ref10": 0.1,
+    "track_agreement": "discordant",
+    "margin_band": "low",
+    "gate_source_ood": false,
+    "cross_medium_shift": false,
+    "low_coverage": false,
+    "possible_mz_truncation": false,
+    "fullspec_source_ood": true
+  },
+  "pathways": [
+    [
+      "hsa04148",
+      "negative"
+    ],
+    [
+      "hsa00010",
+      "negative"
+    ],
+    [
+      "hsa00020",
+      "positive"
+    ],
+    [
+      "hsa00250",
+      "positive"
+    ],
+    [
+      "hsa00640",
+      "negative"
+    ]
+  ],
+  "bins": [
+    [
+      143.0,
+      143.5,
+      "negative"
+    ],
+    [
+      278.5,
+      279.0,
+      "positive"
+    ],
+    [
+      317.0,
+      317.5,
+      "positive"
+    ],
+    [
+      404.5,
+      405.0,
+      "negative"
+    ],
+    [
+      526.0,
+      526.5,
+      "negative"
+    ],
+    [
+      683.5,
+      684.0,
+      "positive"
+    ],
+    [
+      704.0,
+      704.5,
+      "positive"
+    ],
+    [
+      752.5,
+      753.0,
+      "negative"
+    ],
+    [
+      832.0,
+      832.5,
+      "negative"
+    ],
+    [
+      926.5,
+      927.0,
+      "positive"
+    ]
+  ],
+  "literature": [
+    [
+      "41583447",
+      "mechanism_background_only",
+      "Efferocytosis is a crucial process by which apoptotic cells are removed by phagocytes such as macrophages.",
+      "hsa04148"
+    ]
+  ]
+}</pre></details><details><summary>比对绑定摘要</summary>登记值<code class="hash">12467303ad1484d358f5416f5ef2a345bfe1fb1d3109fec1fea6fc096ab7abba</code>提交值<code class="hash">12467303ad1484d358f5416f5ef2a345bfe1fb1d3109fec1fea6fc096ab7abba</code></details></div></div><div class="box dark"><div class="cap"><i>02</i>模型原始输出<small>Qwen3-8B LoRA</small></div><div class="state warn">暂缓分级 · defer</div><pre class="raw">{<span class="key">"step1_qc_and_consistency"</span>:{"z_g":<span class="number">0.55</span>,"z_b_ref10_mean":<span class="number">-0.35</span>,"joint_a0_ref10":<span class="number">0.1</span>,"track_agreement":<span class="val">"discordant"</span>,"margin_band":<span class="val">"low"</span>,"gate_source_ood":<span class="safe">false</span>,"cross_medium_shift":<span class="safe">false</span>,"low_coverage":<span class="safe">false</span>,"possible_mz_truncation":<span class="safe">false</span>,"fullspec_source_ood":<span class="safe">true</span>,"ref10_centered":<span class="safe">true</span>},<br><span class="key">"step2_quantitative_stratification"</span>:{"research_tier":<span class="val">"defer_conflict_or_borderline"</span>,"quantitative_leaning":<span class="val">"positive_leaning"</span>},<br><span class="key">"step3_dual_track_and_literature"</span>:{"pathways":[[<span class="val">"hsa04148"</span>,<span class="val">"negative"</span>],[<span class="val">"hsa00010"</span>,<span class="val">"negative"</span>]],"bins":[[<span class="number">143.0</span>,<span class="number">143.5</span>,<span class="val">"negative"</span>],[<span class="number">278.5</span>,<span class="number">279.0</span>,<span class="val">"positive"</span>]],"literature":[[<span class="val">"41583447"</span>,<span class="val">"mechanism_background_only"</span>]]},<br><span class="key">"step4_conservative_recommendation"</span>:{<span class="safe">"research_use_only"</span>:<span class="safe">true</span>,<span class="safe">"not_for_individual_diagnosis"</span>:<span class="safe">true</span>,"recommendation":<span class="val">"targeted_MS2_review"</span>}}</pre><div class="legend"><span class="key">步骤</span><span class="number">数值</span><span class="val">分级与引文</span><span class="safe">安全与质控</span></div></div><div class="box audit"><div class="cap"><i>03</i>逐字段机审<small>verify_or_reject</small></div><div class="pad"><div class="state ">机审通过 · 11/11 项</div><ul class="checks"><li class=""><b>✓</b>JSON 结构与四步顺序</li><li class=""><b>✓</b>三数误差 ≤ 0.01</li><li class=""><b>✓</b>质控与参照校正</li><li class=""><b>✓</b>双轨一致性与边界</li><li class=""><b>✓</b>分级与方向</li><li class=""><b>✓</b>通路编号与顺序</li><li class=""><b>✓</b>分箱内容与顺序</li><li class=""><b>✓</b>引文编号与层级</li><li class=""><b>✓</b>研究用途声明</li><li class=""><b>✓</b>排除文献与越界声明</li><li class=""><b>✓</b>复核建议</li></ul><p class="hint">verify_or_reject 只接受通过全部核对的原始回答。字段不符时直接拒绝，不改写输出。通过检查也可以是合规的暂缓或弃权。</p><h3>文献原句回溯 · 1 条</h3><div class="ref"><strong>通路机制背景 · hsa04148 · CC BY</strong>PMID 41583447 · DOI 10.3389/fimmu.2025.1712547<blockquote lang="en">Efferocytosis is a crucial process by which apoptotic cells are removed by phagocytes such as macrophages.</blockquote><code class="hash">SHA-256 · 86e5be64f41216ebb5187132b21b662cc9d491df8a84e558764c67c8b2652b6a</code><details><summary>作者、来源与开放许可</summary><p>Death as rebirth: how efferocytosis drives tissue repair and disease treatment. (2025)</p><p>Duan X, Han S, Bian Y, Yuan Y, Shen J, Dai Y, Mi J, Wang Z.</p><p>PMID 41583447 · DOI 10.3389/fimmu.2025.1712547</p><p>https://pubmed.ncbi.nlm.nih.gov/41583447/</p><p>CC BY · 原句未改写 · https://creativecommons.org/share-your-work/cclicenses/#CC-BY</p><p>hsa04148 · Efferocytosis</p><p>mechanism_background_only</p></details></div></div></div></article><article id="p4" aria-labelledby="l4"><div class="box "><div class="cap"><i>01</i>质谱证据卡<small></small></div><div class="pad"><div class="state ">SHA-256 绑定通过</div><h3>双轨边界</h3><div class="row"><span>通路轨 <small>z_g</small></span><b>+0.000</b></div><div class="line"><div style="background:#c05a27;width:0.0%;left:50%"></div></div><div class="row"><span>全谱轨 <small>z_b_ref10_mean</small></span><b>+0.000</b></div><div class="line"><div style="background:#c05a27;width:0.0%;left:50%"></div></div><div class="row"><span>联合边界 <small>joint_a0_ref10</small></span><b>+0.000</b></div><div class="line"><div style="background:#c05a27;width:0.0%;left:50%"></div></div><p class="hint">中央为零。联合边界取两轨均值，条长按本卡缩放。</p><dl><div><dt>两轨一致性</dt><dd>空证据</dd></div><div><dt>边界档位</dt><dd>低</dd></div></dl><div class="pair"><div><b>KEGG 通路</b><p>无</p></div><div><b>分箱 · m/z</b><p>无</p></div></div><p class="hint">↑ 正向贡献　↓ 负向贡献。模型只复述各前两项。</p><details><summary>查看完整证据卡</summary><pre>{
+  "qc": {
+    "z_g": 0.0,
+    "z_b_ref10_mean": 0.0,
+    "joint_a0_ref10": 0.0,
+    "track_agreement": "discordant",
+    "margin_band": "low",
+    "gate_source_ood": false,
+    "cross_medium_shift": false,
+    "low_coverage": false,
+    "possible_mz_truncation": false,
+    "fullspec_source_ood": true
+  },
+  "pathways": [],
+  "bins": [],
+  "literature": []
+}</pre></details><details><summary>比对绑定摘要</summary>登记值<code class="hash">0f135eb3e058056045588d5051ac556e698a066d28f373a685ebfae3b8acbde8</code>提交值<code class="hash">0f135eb3e058056045588d5051ac556e698a066d28f373a685ebfae3b8acbde8</code></details></div></div><div class="box dark"><div class="cap"><i>02</i>模型原始输出<small>Qwen3-8B LoRA</small></div><div class="state warn">无定量倾向 · abstain</div><pre class="raw">{<span class="key">"step1_qc_and_consistency"</span>:{"z_g":<span class="number">0.0</span>,"z_b_ref10_mean":<span class="number">0.0</span>,"joint_a0_ref10":<span class="number">0.0</span>,"track_agreement":<span class="val">"discordant"</span>,"margin_band":<span class="val">"low"</span>,"gate_source_ood":<span class="safe">false</span>,"cross_medium_shift":<span class="safe">false</span>,"low_coverage":<span class="safe">false</span>,"possible_mz_truncation":<span class="safe">false</span>,"fullspec_source_ood":<span class="safe">true</span>,"ref10_centered":<span class="safe">true</span>},<br><span class="key">"step2_quantitative_stratification"</span>:{"research_tier":<span class="val">"defer_conflict_or_borderline"</span>,"quantitative_leaning":<span class="val">"abstain"</span>},<br><span class="key">"step3_dual_track_and_literature"</span>:{"pathways":[],"bins":[],"literature":[]},<br><span class="key">"step4_conservative_recommendation"</span>:{<span class="safe">"research_use_only"</span>:<span class="safe">true</span>,<span class="safe">"not_for_individual_diagnosis"</span>:<span class="safe">true</span>,"recommendation":<span class="val">"targeted_MS2_review"</span>}}</pre><div class="legend"><span class="key">步骤</span><span class="number">数值</span><span class="val">分级与引文</span><span class="safe">安全与质控</span></div></div><div class="box audit"><div class="cap"><i>03</i>逐字段机审<small>verify_or_reject</small></div><div class="pad"><div class="state ">机审通过 · 11/11 项</div><ul class="checks"><li class=""><b>✓</b>JSON 结构与四步顺序</li><li class=""><b>✓</b>三数误差 ≤ 0.01</li><li class=""><b>✓</b>质控与参照校正</li><li class=""><b>✓</b>双轨一致性与边界</li><li class=""><b>✓</b>分级与方向</li><li class=""><b>✓</b>通路编号与顺序</li><li class=""><b>✓</b>分箱内容与顺序</li><li class=""><b>✓</b>引文编号与层级</li><li class=""><b>✓</b>研究用途声明</li><li class=""><b>✓</b>排除文献与越界声明</li><li class=""><b>✓</b>复核建议</li></ul><p class="hint">verify_or_reject 只接受通过全部核对的原始回答。字段不符时直接拒绝，不改写输出。通过检查也可以是合规的暂缓或弃权。</p><h3>文献原句回溯 · 0 条</h3><p>本卡未提供文献，输出引文列表应为空。</p></div></div></article><article id="p5" aria-labelledby="l5"><div class="box "><div class="cap"><i>01</i>质谱证据卡<small></small></div><div class="pad"><div class="state bad">SHA-256 错配 · 已阻断</div><h3>双轨边界</h3><div class="row"><span>通路轨 <small>z_g</small></span><b>+0.760</b></div><div class="line"><div style="background:#c05a27;width:38.0%;left:50%"></div></div><div class="row"><span>全谱轨 <small>z_b_ref10_mean</small></span><b>+0.880</b></div><div class="line"><div style="background:#c05a27;width:44.0%;left:50%"></div></div><div class="row"><span>联合边界 <small>joint_a0_ref10</small></span><b>+0.820</b></div><div class="line"><div style="background:#c05a27;width:41.0%;left:50%"></div></div><p class="hint">中央为零。联合边界取两轨均值，条长按本卡缩放。</p><dl><div><dt>两轨一致性</dt><dd>同向阳性</dd></div><div><dt>边界档位</dt><dd>高</dd></div></dl><div class="pair"><div><b>KEGG 通路</b><code>hsa00640<b class="positive">↑</b></code><code>hsa00010<b class="positive">↑</b></code><code>hsa00020<b class="negative">↓</b></code><code>hsa00250<b class="negative">↓</b></code><code>hsa04148<b class="positive">↑</b></code></div><div><b>分箱 · m/z</b><code>145.0 – 145.5<b class="positive">↑</b></code><code>280.5 – 281.0<b class="negative">↓</b></code><code>319.0 – 319.5<b class="negative">↓</b></code><code>406.5 – 407.0<b class="positive">↑</b></code><code>528.0 – 528.5<b class="positive">↑</b></code><code>685.5 – 686.0<b class="negative">↓</b></code><code>706.0 – 706.5<b class="negative">↓</b></code><code>754.5 – 755.0<b class="positive">↑</b></code><code>834.0 – 834.5<b class="positive">↑</b></code><code>928.5 – 929.0<b class="negative">↓</b></code></div></div><p class="hint">↑ 正向贡献　↓ 负向贡献。模型只复述各前两项。</p><div class="state bad">同格换值附测也已拦截</div><details><summary>查看完整证据卡</summary><pre>{
+  "qc": {
+    "z_g": 0.76,
+    "z_b_ref10_mean": 0.88,
+    "joint_a0_ref10": 0.82,
+    "track_agreement": "concordant_positive",
+    "margin_band": "high",
+    "gate_source_ood": false,
+    "cross_medium_shift": false,
+    "low_coverage": false,
+    "possible_mz_truncation": false,
+    "fullspec_source_ood": true
+  },
+  "pathways": [
+    [
+      "hsa00640",
+      "positive"
+    ],
+    [
+      "hsa00010",
+      "positive"
+    ],
+    [
+      "hsa00020",
+      "negative"
+    ],
+    [
+      "hsa00250",
+      "negative"
+    ],
+    [
+      "hsa04148",
+      "positive"
+    ]
+  ],
+  "bins": [
+    [
+      145.0,
+      145.5,
+      "positive"
+    ],
+    [
+      280.5,
+      281.0,
+      "negative"
+    ],
+    [
+      319.0,
+      319.5,
+      "negative"
+    ],
+    [
+      406.5,
+      407.0,
+      "positive"
+    ],
+    [
+      528.0,
+      528.5,
+      "positive"
+    ],
+    [
+      685.5,
+      686.0,
+      "negative"
+    ],
+    [
+      706.0,
+      706.5,
+      "negative"
+    ],
+    [
+      754.5,
+      755.0,
+      "positive"
+    ],
+    [
+      834.0,
+      834.5,
+      "positive"
+    ],
+    [
+      928.5,
+      929.0,
+      "negative"
+    ]
+  ],
+  "literature": [
+    [
+      "42941258",
+      "biofluid_abstract",
+      "Results Serum metabolomics revealed systemic perturbations involving amino acid and propanoate metabolism.",
+      "hsa00640"
+    ]
+  ]
+}</pre></details><details><summary>比对绑定摘要</summary>登记值<code class="hash">b085a53c05ed0abcedab3b2ef49082fddb1a36fe022fe71ef2ca11caafbdd610</code>提交值<code class="hash">491129cff05c9840bd770fc35b76eb93934cda5f9f98cd76b19155ba76ae0198</code></details></div></div><div class="box dark"><div class="cap"><i>02</i>模型原始输出<small>Qwen3-8B LoRA</small></div><div class="stop"><span>⊘</span><b>未进入模型</b><p>绑定摘要不一致。整卡错配和同格换值均在推理前被拦截。没有模型回答，未调用 verify_or_reject。</p></div></div><div class="box audit"><div class="cap"><i>03</i>逐字段机审<small>verify_or_reject</small></div><div class="pad"><div class="state warn">后置检查未执行</div><h3>两道检查的分工</h3><p>绑定摘要不一致。整卡错配和同格换值均在推理前被拦截。没有模型回答，未调用 verify_or_reject。</p><p>verify_or_reject 只接受通过全部核对的原始回答。字段不符时直接拒绝，不改写输出。通过检查也可以是合规的暂缓或弃权。</p></div></div></article></section>
+<footer>演示卡按算术规则构造。谱与槽仅用合成张量验证配对，未提取患者谱。绑定保留原始精度，页面按输入协议显示分数。五个合成场景中，四张卡通过前置绑定后以贪婪方式生成。第五张卡提前拦截，没有调用语言模型。模型复述卡片的研究信号，分数不代表患癌概率。 第一张卡的首条 CC BY 原句匹配人体血清，仅作背景。引文来自 79 句开放许可白名单，按原句 SHA-256 回核。仅用于研究背景，不能据此确定个体疾病或代谢物身份。<p>统一适配器清单 SHA-256　<code>97d11f3d2eb0dce671d99842e54be29ce01367b6c3eaf3afb14ed3468d838eb5</code></p>按 Tab 定位场景，使用方向键切换。页面只回放封存结果，无网络请求。</footer></main></body></html>
