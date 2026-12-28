@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>MassLinker 2.2 阶段工作统计与实验汇报</title>
+<title>质谱代谢语义基础模型与大模型辅助诊断：阶段工作统计与实验汇报</title>
 <style>
   :root {
     --navy: #0f2942;
@@ -174,69 +174,70 @@
 </head>
 <body>
 <div class="topbar">
-  <div class="brand">MassLinker 2.2 阶段工作统计与实验汇报（2026-12-28）</div>
+  <div class="brand">质谱基础模型与大模型辅助诊断 · 阶段汇报（2026-12-28）</div>
   <nav>
-    <a href="#_1">一、做了什么</a>
-    <a href="#_2">二、怎么做的</a>
-    <a href="#_3">三、有什么效果</a>
-    <a href="#_4">四、发现了什么</a>
+    <a href="#_2">一、做了什么</a>
+    <a href="#_3">二、具体怎么做的？不同方案有什么区别？</a>
+    <a href="#_4">三、有什么效果</a>
+    <a href="#_5">四、发现了什么</a>
   </nav>
 </div>
 <main class="container">
-<h1 id="masslinker-22">MassLinker 2.2 阶段工作统计与实验汇报</h1>
+<h1 id="_1">质谱代谢语义基础模型与大模型辅助诊断：阶段工作统计与实验汇报</h1>
 <blockquote>
-<p>证据截止：2026-12-28（提交 <code>9ac90ab</code>）。全部指标均来自本地实测与 5,000 次标本重抽 95% 区间，仅限科学研究用途。完整底层核验台账见 <a href="briefing-pack-v2-20261228.md">briefing-pack-v2-20261228.md</a>。</p>
+<p>证据截止：2026-12-28。全部量化指标均来自本地实测与 5,000 次标本重抽 95% 置信区间，仅限科学研究用途。底层原始审计台账见 <a href="briefing-pack-v2-20261228.md">briefing-pack-v2-20261228.md</a>。</p>
 </blockquote>
 <hr />
-<h2 id="_1">一、做了什么（工作统计）</h2>
-<p>本阶段围绕“基于代谢语义的质谱跨医院基础模型与大模型辅助报告”完成了 5 块实质工作：</p>
+<h2 id="_2">一、做了什么（工作统计）</h2>
+<p>本阶段围绕“跨医院质谱基础模型构建、代谢通路归因与大语言模型安全辅助报告”完成了 5 块实质工作：</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th style="text-align: left;">工作板块</th>
 <th style="text-align: left;">完成的实质工作量</th>
-<th style="text-align: left;">关键产出</th>
+<th style="text-align: left;">核心产出</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><strong>1. 物理排雷与数据建库</strong></td>
-<td style="text-align: left;">完成 1.0 窄窗信号覆盖率抽检、温州 HILIC 保留时间（RT）与 <code>1800 - C</code> 对照实验、外部队列筛查；建成严格零重叠的预训练库与评测库</td>
-<td style="text-align: left;">无标签预训练库 <strong>20 研究 / 8,175 针</strong>；疾病评测库 <strong>13 研究 / 1,222 针</strong>（两库登记号与近重复均为 0）；合规文献库 <strong>2,317 篇</strong></td>
+<td style="text-align: left;"><strong>1. 质谱物理体检与双库隔离建设</strong></td>
+<td style="text-align: left;">抽检 5 家医院的窄窗总离子流覆盖率；在温州队列做保留时间翻转对照；完成外部队列筛查；构建完全零重叠的无标签预训练库与疾病评测库</td>
+<td style="text-align: left;">无标签预训练库 <strong>20 研究 / 8,175 针</strong>；疾病评测库 <strong>13 研究 / 1,222 针</strong>（两库登记号与近重复均为 0）；合规开源文献库 <strong>2,317 篇</strong></td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>2. 无标签基础模型预训练</strong></td>
-<td style="text-align: left;">共跑完 <strong>23 组</strong>预训练与消融（旧窄窗 FM、FM2 v1、A1–A10、B1–B6、T1–T5）+ 2 组条件流（A10、T6）+ 缩放/PCA 诊断</td>
-<td style="text-align: left;">筛选出主基模 <strong>FM2.2 <code>T2</code></strong>（<code>512×128</code> 4 层 Transformer，99.3 万可训参数，第 38 轮）</td>
+<td style="text-align: left;"><strong>2. 无标签自监督预训练与消融</strong></td>
+<td style="text-align: left;">共完成 <strong>23 组</strong>无标签预训练与结构/损失对比实验 + <strong>2 组</strong>跨极性条件流模型 + 数据缩放与主成分压缩诊断</td>
+<td style="text-align: left;">定型主基础模型：<strong>位置保持平滑三元组自监督 Transformer</strong>（4 层、128 维、99.3 万可训参数）</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>3. 跨医院与同医院系统评测</strong></td>
-<td style="text-align: left;">对 18 种模型/特征组合完成 <strong>同院 8∶2（9 队列 874 针）</strong>、<strong>整院留出 LODO（7 医院 693 针）</strong>、<strong>跨介质未见杭州（101 针）</strong>、<strong>跨大洲西班牙（POLAR 80 / APOLAR 81 / HILIC 79）</strong>、<strong>乳腺敏感性（4 项 348 针）</strong> 及 0/5/10 份参照、双端换值反作弊评测</td>
-<td style="text-align: left;">验证冻结 <code>T2</code> 跨院显著超过原始全谱；<code>T2 + 原谱</code> 通过全部 14 项预登记晋级门禁</td>
+<td style="text-align: left;"><strong>3. 同院与跨院系统分类评测</strong></td>
+<td style="text-align: left;">对多种输入特征与读出方案，系统完成<strong>同医院 8∶2（9 队列 874 针）</strong>、<strong>整家医院留出跨院测试（7 医院 693 针）</strong>、<strong>未见杭州血浆跨介质测试（101 针）</strong>、<strong>西班牙肺癌外部参照（极性/非极性/HILIC 提取面）</strong>、<strong>乳腺癌敏感性评测（4 项 348 针）</strong>，并全部附加无标签参照消融与双端同格换值反作弊检验</td>
+<td style="text-align: left;">验证纯无标签自监督基模在跨院 7 医院上显著超越直接全谱；“基模 + 原始全谱残差拼接”通过全部 14 项晋级门槛</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>4. 代谢通路独立归因</strong></td>
-<td style="text-align: left;">训练仅 <strong>129 参数</strong> 的共享通路头直读冻结 <code>T2</code> 的 256 个 KEGG 通路 Token，对比高频基线与同研究换谱</td>
-<td style="text-align: left;">证实 256 个具名通路 Token 具备跨院/跨大洲样本级归因能力</td>
+<td style="text-align: left;"><strong>4. 代谢通路独立归因验证</strong></td>
+<td style="text-align: left;">训练仅 <strong>129 参数</strong>的共享线性排序头，直接读取冻结基模的 256 个具名 KEGG 通路特征，对比盲猜高频通路基线与同研究换谱对照</td>
+<td style="text-align: left;">证实预训练后的 256 个具名代谢通路特征具备跨医院、跨大洲的样本级归因能力</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>5. Qwen3-8B 多模态探针与安全审计</strong></td>
-<td style="text-align: left;">共跑完 <strong>24 折</strong> Qwen3-8B LoRA 实验（M4、M6 Track A/B、M6b A2/B2），完成 10 节点逐层信号探针、181 张真实卡零幻觉审计、88 对异向错配测试与遮值测试</td>
-<td style="text-align: left;">精确定位冻结 LLM 连续前缀的两处衰减断崖，确定“定量基模 + SHA-256 绑定 + 零幻觉 Qwen RAG”解耦方案</td>
+<td style="text-align: left;">共完成 <strong>24 折</strong> Qwen3-8B 低秩微调（LoRA）实验，沿信号流经的 10 个节点逐层挂载线性探针，并在 181 张真实证据卡、88 对方向错配样本与分数遮蔽样本上完成压力测试</td>
+<td style="text-align: left;">精准定位冻结大模型连续特征衰减的两处断崖；确立“冻结定量基模 + SHA-256 密码学绑定 + 零幻觉 Qwen3-8B 文献报告”解耦安全方案</td>
 </tr>
 </tbody>
 </table></div>
-<figure class="fig-card"><img src="briefing-20261228/fig0_system_architecture.png" alt="MassLinker 2.2 系统整体架构"/><figcaption>MassLinker 2.2 系统整体架构</figcaption></figure>
+<figure class="fig-card"><img src="briefing-20261228/fig0_system_architecture.png" alt="系统整体架构图（注：图中 T2 即位置保持平滑三元组自监督基模）"/><figcaption>系统整体架构图（注：图中 T2 即位置保持平滑三元组自监督基模）</figcaption></figure>
 <hr />
-<h2 id="_2">二、怎么做的（数据、架构、训练与损失设计）</h2>
-<h3 id="21">2.1 数据组织（训练与评测严格隔离）</h3>
+<h2 id="_3">二、具体怎么做的？不同方案有什么区别？</h2>
+<h3 id="21">2.1 数据是怎么划分与防泄漏的</h3>
+<p>每“一针”指一次独立液质联用（LC-MS）进样采集。预训练与疾病评测严格按整项研究互斥（登记号交集为 <strong>0</strong>，归一化谱形近重复为 <strong>0</strong>）：</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th style="text-align: left;">分区</th>
+<th style="text-align: left;">数据分区</th>
 <th style="text-align: right;">研究数</th>
 <th style="text-align: right;">独立针数</th>
-<th style="text-align: left;">明细与口径</th>
+<th style="text-align: left;">具体构成与用途说明</th>
 </tr>
 </thead>
 <tbody>
@@ -244,154 +245,162 @@
 <td style="text-align: left;"><strong>无标签预训练 · 训练区</strong></td>
 <td style="text-align: right;">16</td>
 <td style="text-align: right;">6,509</td>
-<td style="text-align: left;">代谢组 4,233 + 脂质组 2,276；正/负离子 3,459 / 3,050；含 2,964 对同组学跨极性对、700 对跨组学键（来自 <code>ST001849</code>）</td>
+<td style="text-align: left;">代谢组 4,233 针 + 脂质组 2,276 针；正/负离子 3,459 / 3,050 针；含 2,964 对同一样本正负离子配对、700 对跨组学配对（均来自 <code>ST001849</code>）。<strong>全程不接触任何疾病标签</strong></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>无标签预训练 · 验证区</strong></td>
 <td style="text-align: right;">4</td>
 <td style="text-align: right;">1,666</td>
-<td style="text-align: left;">4 个未见研究；含 309 对跨极性对，0 跨组学对（用于无标签选轮，不看疾病标签）</td>
+<td style="text-align: left;">4 个训练时完全未见的研究；含 309 对同一样本跨极性配对（0 对跨组学配对），仅用于无标签检索选轮</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>主开发跨院 LODO</strong></td>
+<td style="text-align: left;"><strong>跨医院主开发评测（整院留出）</strong></td>
 <td style="text-align: right;">7</td>
 <td style="text-align: right;">693</td>
-<td style="text-align: left;">3 肺（天津 151、温州 63、北京 40）+ 2 胰（北京 17、捷克 UHPSFC 脂质 255）+ 2 肾（负离子血清 138、血浆 29）</td>
+<td style="text-align: left;">3 个肺癌队列（天津 151、温州 63、北京 40）+ 2 个胰腺癌队列（北京 17、捷克超临界色谱脂质组 255）+ 2 个肾癌队列（负离子血清 138、负离子血浆 29）</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>未见跨介质 · 杭州胰</strong></td>
+<td style="text-align: left;"><strong>跨血样介质评测（未见杭州胰腺癌）</strong></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">101</td>
-<td style="text-align: left;">血浆正离子（Orbitrap Exploris 120），仅用血清胰腺源外推</td>
+<td style="text-align: left;">杭州血浆正离子队列（Orbitrap 平台），仅用其他医院的<strong>血清</strong>胰腺癌样本训练，测试跨介质外推</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>外部参照 · 西班牙肺</strong></td>
+<td style="text-align: left;"><strong>跨大洲外部参照（西班牙肺癌）</strong></td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">80</td>
-<td style="text-align: left;"><code>MSV000092213</code> POLAR 主面 80 针（另有 APOLAR 81 / HILIC 79）；M5 拆封后作为已拆封外部参照</td>
+<td style="text-align: left;">西班牙肺癌血清正离子极性提取物 80 针（另有非极性 81 针、亲水色谱 79 针）；早期盲测拆封一次后，后续所有新模型均严格将其作为<strong>已拆封外部参照</strong></td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>乳腺敏感性评测</strong></td>
+<td style="text-align: left;"><strong>乳腺癌敏感性评测</strong></td>
 <td style="text-align: right;">4</td>
 <td style="text-align: right;">348</td>
-<td style="text-align: left;">3 项干净队列（193 针）+ <code>MSV000097229</code>（155 针，存在采集日期混杂，仅 562 对同日）</td>
+<td style="text-align: left;">3 个较干净队列（193 针）+ 1 个存在采集日期混杂的队列（<code>MSV000097229</code>，155 针中仅 562 对病例/对照采自同一天）</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>合规文献 RAG 白名单</strong></td>
+<td style="text-align: left;"><strong>合规开源文献检索库</strong></td>
 <td style="text-align: right;">—</td>
 <td style="text-align: right;">2,317 篇</td>
-<td style="text-align: left;">CC BY 2,305 + CC0 12；屏蔽西班牙原论文（返回 0）；精审 21 句核心引文并带 SHA-256 原文定位</td>
+<td style="text-align: left;">开放授权文献（CC BY 2,305 + CC0 12）；已硬屏蔽西班牙原论文（检索返回 0）；人工与脚本双重精审出 21 句核心引文并带 SHA-256 原文定位</td>
 </tr>
 </tbody>
 </table></div>
 <blockquote>
-<p><em>边界说明</em>：前作队列 <code>MTBLS1122</code> 在上述各库中重叠均为 0；筛查拦截 <code>ST001937</code>（实为 GC-MS）、<code>ST002498</code>（缺 MS1）、<code>MTBLS14248</code>（缺无损 WIFF 转换）；异机另有 154 研究 / 62,807 采集存量未挂载，<strong>未计入本次训练量</strong>。</p>
+<p><em>数据边界核查</em>：已核实结直肠组织队列 <code>MTBLS1122</code> 在上述所有库中出现次数均为 0；入库筛查拦截了实为气相质谱的 <code>ST001937</code>、缺原始谱图的 <code>ST002498</code> 及缺无损格式转换的 <code>MTBLS14248</code>；异机台账另有 154 研究 / 62,807 次采集因数据盘未挂载，<strong>未计入本次训练量</strong>。</p>
 </blockquote>
-<figure class="fig-card"><img src="briefing-20261228/fig2_datasets_and_physics.png" alt="数据集全览、物理覆盖与缩放诊断"/><figcaption>数据集全览、物理覆盖与缩放诊断</figcaption></figure>
-<h3 id="22">2.2 输入编码与模型架构</h3>
-<ol>
-<li><strong>输入特征（0.5 Da 无 RT 全谱 + KEGG 通路图谱）</strong>：<ul>
-<li>将原始 MS1 离子按 0.5 Da 划为 <code>8,192</code> 格（总离子流 100% 守恒，彻底去掉跨柱失效的保留时间 RT），取 <code>log(1 + area)</code> 后计算两列标准化强度（谱内 z-score + 左右各 10 格可见局部强度差）。</li>
-<li>映射为 <strong>512 个有序 Token</strong>：前 <strong>256 个</strong>为静态 KEGG 图谱门控汇聚的<strong>具名代谢通路 Token</strong>，后 <strong>256 个</strong>为多核卷积汇聚的 <strong>16 Da 物理频带 Token</strong>。</li>
-</ul>
-</li>
-<li><strong>主干网络（FM2.2 <code>T2</code>）</strong>：<ul>
-<li>4 层 Transformer，宽 128 维，4 注意力头，FFN 宽 4D，登记参数 105.1 万 / 可训参数 <strong>99.3 万</strong>；</li>
-<li>关键防坍塌组件：输出/FFN Dropout <code>0.15</code>、注意力 Dropout <code>0.10</code>、随机深度 <code>0.10</code>、可学习残差缩放 <code>LayerScale</code>（<code>γ</code> 初值 <code>0.10</code>）、EMA（衰减 <code>0.995</code>），以 EMA 在 4 项未见研究上的跨极性检索选轮。</li>
-</ul>
-</li>
-<li><strong>下游定量读出与双轨配置</strong>：<ul>
-<li><strong>纯 <code>T2</code></strong>：完全冻结第 38 轮完整 <code>512 × 128</code> 表征，接固定闭式加权岭回归（Ridge，<code>α = 1</code>，逐谱 L2 归一，无随机性）；</li>
-<li><strong><code>T2 + 原谱</code></strong>：将冻结 <code>T2</code> 与 0.5 Da 原谱按源折能量等权拼接，送入同一闭式 Ridge；</li>
-<li><strong>目标医院校准</strong>：测试时用同批 5 或 10 份<strong>无标签参照谱</strong>（排除当前样本、不看任何标签）做特征均值居中，切点完全由源折锁死；</li>
-<li><strong>独立通路头</strong>：256 个通路共享 128 权重 + 1 截距（仅 <strong>129 参数</strong>），拟合教师遮挡单条通路后的有符号边际分差。</li>
-</ul>
-</li>
-<li><strong>Qwen3-8B 语言层</strong>：<ul>
-<li>离线冻结 BF16 基座，末 12 层（M4/M6，r=16）或末 8 层（M6b，r=8）Q/V LoRA 微调；输出经确定性规则门卫 <code>verify_or_reject</code> 逐字段检查数值精度、引文 SHA-256、禁用文献与放行规则。</li>
-</ul>
-</li>
-</ol>
-<h3 id="23">2.3 训练超参数与损失函数演进</h3>
+<figure class="fig-card"><img src="briefing-20261228/fig2_datasets_and_physics.png" alt="数据集全览、窄窗物理覆盖瓶颈与预训练缩放诊断"/><figcaption>数据集全览、窄窗物理覆盖瓶颈与预训练缩放诊断</figcaption></figure>
+<h3 id="22">2.2 输入特征怎么做？“固定窄窗”和“无保留时间双区全谱”有什么区别？</h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th style="text-align: left;">阶段 / 代表模型</th>
-<th style="text-align: left;">损失函数与核心设计</th>
-<th style="text-align: left;">轮次 / 步数 / 选轮</th>
-<th style="text-align: left;">显存 / 耗时（单卡 RTX 6000D）</th>
+<th style="text-align: left;">特征方案</th>
+<th style="text-align: left;">具体怎么做</th>
+<th style="text-align: left;">核心区别与实测优劣</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><strong>旧窄窗 FM</strong></td>
-<td style="text-align: left;">窄窗通路遮挡偏差重建 + 逐通路对比（τ=0.14）+ 生理 Smooth L1</td>
-<td style="text-align: left;">10 轮 / 7,420 步 / Ep 10</td>
-<td style="text-align: left;">CPU / 10,455 s</td>
+<td style="text-align: left;"><strong>固定窄窗高斯拟合特征</strong></td>
+<td style="text-align: left;">按数据库圈出 1,828 个候选质荷比小窗，每个窗内对随保留时间（RT）变化的峰形拟合 20 组高斯核参数（峰高、中心时间、峰宽，共 60 维）</td>
+<td style="text-align: left;">保留了峰形与时间细节，但跨医院实测 5 家中有 4 家仅覆盖 <strong>&lt; 1% 的总离子流</strong>（捷克低至 <code>0.03%</code>），且换色谱柱时保留时间顺序直接反转</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>FM2 v1 (<code>1bef034</code>)</strong></td>
-<td style="text-align: left;">偏差重建 + 0.08 实配 InfoNCE + 0.08 增强 InfoNCE（τ=0.10，无正则、6,144 维头）</td>
-<td style="text-align: left;">30 轮 / 2,040 步 / Ep 15</td>
-<td style="text-align: left;">14.3 GiB / 236 s</td>
+<td style="text-align: left;"><strong>0.5 Da 无保留时间原始全谱</strong></td>
+<td style="text-align: left;">彻底去掉跨柱失效的保留时间轴，把整张一级质谱（MS1）按 0.5 Da 均匀切成 <strong>8,192 格</strong>（总离子流 <strong>100% 守恒</strong>）；取对数面积后提取两列归一化值（全谱标准分 + 相对左右各 10 个邻格的局部强度差）</td>
+<td style="text-align: left;">彻底解决漏峰与换柱时间反转，保留全部精细峰信息，但单格维度高，在超临界色谱等大跨度平台上易受局部峰漂移影响</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>FM2.1 <code>B2 / B6</code></strong></td>
-<td style="text-align: left;">批内居中多尺度重建（0.5/4/8 Da + 通路）+ 实配/增强 InfoNCE（<code>mean+max</code> 256 维盲池化头）</td>
-<td style="text-align: left;">60 轮 / 4,080 步 / Ep 60, 58</td>
-<td style="text-align: left;">5.6–6.5 GiB / 158–208 s</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>FM2.2 <code>T2</code>（主基模）</strong></td>
-<td style="text-align: left;"><strong>位置保持有序投影</strong>（每位置压 4 维展平为 2,048 维，组内居中单位化）+ <strong>单位球有界 Softplus Triplet</strong>（间隔 <code>m=0.25</code>，最近 3 困难负例 + 半硬负例，0.75 实配 + 0.25 对称增强）</td>
-<td style="text-align: left;"><strong>40 轮 / 2,720 步 / Ep 38</strong></td>
-<td style="text-align: left;"><strong>4.8 GiB / 94 s</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>FM2.2 <code>T3 / T5</code></strong></td>
-<td style="text-align: left;"><code>T3</code> = <code>T2</code> + 粗重建；<code>T5</code> = 同位置保持头 + InfoNCE（τ=0.15）</td>
-<td style="text-align: left;">40 轮 / 2,720 步 / Ep 36, 31</td>
-<td style="text-align: left;">4.8–6.4 GiB / 94–144 s</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>条件流 <code>T6</code></strong></td>
-<td style="text-align: left;">冻结 <code>T3</code> 第 36 轮 2,048 维投影，训 108.5 万参数速度场拟合直线位移，8 步 Euler 积分</td>
-<td style="text-align: left;">40 轮 / 1,880 步 / 末轮</td>
-<td style="text-align: left;">单卡，LR <code>5e-4 → 5e-5</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Qwen3-8B <code>M4_2 / M6 B</code></strong></td>
-<td style="text-align: left;">证据卡自回归交叉熵（仅回答词元计损；含 32 条空卡数学边界模板）</td>
-<td style="text-align: left;">2 轮 / 114–182 步</td>
-<td style="text-align: left;">21.0–24.8 GiB / 184–485 s</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Qwen3-8B <code>M6b A2 / B2</code></strong></td>
-<td style="text-align: left;"><code>A2</code>：8 槽 SVD+MLP 接首词二元逻辑损失（elevated vs baseline）；<code>B2</code>：混合 450 匹配 + 139 异向冲突 + 104 遮值 + 32 空卡等权交叉熵</td>
-<td style="text-align: left;">A2: 5 轮(2投影+3联训) / B2: 2 轮</td>
-<td style="text-align: left;">17.6–22.9 GiB / 18–515 s</td>
+<td style="text-align: left;"><strong>512-Token 双区语义表征（当前输入）</strong></td>
+<td style="text-align: left;">基于上述 0.5 Da 无保留时间全谱，同步构造两类有序单元输入 Transformer：<br>• <strong>前 256 个单元</strong>：通过静态 KEGG 质量图谱门控汇聚成 <strong>256 条具名代谢通路特征</strong>；<br>• <strong>后 256 个单元</strong>：通过多尺度卷积汇聚成 <strong>256 个 16 Da 物理质量频带特征</strong></td>
+<td style="text-align: left;">兼顾“256 条通路的生物学可解释性”与“全谱未知峰的 100% 信息兜底”，彻底免疫跨色谱柱的保留时间漂移</td>
 </tr>
 </tbody>
 </table></div>
-<p><em>(预训练公共优化：AdamW，批 96 针，LR <code>2.5e-4 → 2.5e-5</code> 余弦衰减，权重衰减 <code>0.05</code>，对称增强含平滑倾斜、8% 弱峰丢弃、0.05 噪声与正反各 2.5% 整谱 ±1 格位移；Qwen3-8B 有效批 8，LR <code>3e-4 → 3e-5</code>)</em></p>
-<figure class="fig-card"><img src="briefing-20261228/fig1_loss_and_retrieval_curves.png" alt="全阶段无标签预训练、跨极性检索与 Qwen3-8B 微调学习曲线"/><figcaption>全阶段无标签预训练、跨极性检索与 Qwen3-8B 微调学习曲线</figcaption></figure>
-<hr />
-<h2 id="_3">三、有什么效果（全量实验结果统计）</h2>
-<h3 id="31-82-9-874">3.1 同队列 8∶2 五折验证（9 队列 874 针）</h3>
+<h3 id="23">2.3 无标签自监督基模怎么训的？几代方案有什么本质区别？</h3>
+<p>为了只看无标签质谱就学出能跨医院迁移的通用特征，我们先后对比了 6 类具体做法，区别如下：</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th style="text-align: left;">方案</th>
-<th style="text-align: right;">九队列加权 AUC</th>
-<th style="text-align: right;">九队列 ACC</th>
-<th style="text-align: right;">平衡准确率 BA</th>
-<th style="text-align: right;">判对针数</th>
-<th style="text-align: left;">代表单队列（AUC / ACC）</th>
+<th style="text-align: left;">方案名称（及图内对应简写）</th>
+<th style="text-align: left;">具体做法（结构、正则与损失函数）</th>
+<th style="text-align: left;">与上一版的本质区别及成败原因</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;">1.0 原窗 ML</td>
+<td style="text-align: left;"><strong>窄窗遮挡重建模型</strong>（图内 <code>旧窄窗 FM</code>）</td>
+<td style="text-align: left;">输入 1,828 窄窗汇聚的 256 通路特征，随机遮住 25% 通路让 4 层 Transformer 预测研究内偏差，辅以逐通路对比与年龄/性别预测</td>
+<td style="text-align: left;">底层输入本身丢掉了 &gt;91% 离子流，训练损失虽下降但跨院分类接近随机（AUC <code>0.524</code>）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>首版大参数全谱对比模型</strong>（图内 <code>FM2 v1</code>）</td>
+<td style="text-align: left;">改为无 RT 全谱输入，6 层大网络（1,150 万参数），不加随机失活（Dropout）与残差门，挂 6,144 维大投影头做偏差重建 + InfoNCE 对比学习</td>
+<td style="text-align: left;"><strong>模型过大且缺正则</strong>：训练损失一路狂降（<code>0.586 → 0.061</code>），但死记了 16 项训练研究，未见医院跨极性检索从第 1 轮后一路坍塌</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>轻量正则 + 无序池化版</strong>（图内 <code>B2 / B6</code>）</td>
+<td style="text-align: left;">参数量猛砍 90% 到约 <strong>120 万</strong>（4 层 128 维），加入随机失活、随机深度、可学习残差缩放（LayerScale）与指数滑动平均（EMA），改用批内居中多尺度重建 + 对比学习；检索头对全部位置做“均值 + 最大值”池化压到 256 维</td>
+<td style="text-align: left;"><strong>彻底治好了 60 轮坍塌</strong>，完整表征跨极性检索超越原始全谱；但“均值+最大值”属于<strong>无序盲池化</strong>，把 512 个峰位顺序搅乱了，导致压缩后的检索头坍塌至 <code>0.031–0.052</code>（而用保序的 PCA 同压 256 维能保持 <code>0.135</code>）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>位置保持平滑三元组基模（主推荐，图内 <code>T2</code>）</strong></td>
+<td style="text-align: left;">沿用轻量正则 4 层 512-Token 主干（<strong>99.3 万可训参数</strong>，单卡 40 轮仅需 <strong>94 秒 / 4.8 GB 显存</strong>）；<strong>核心改动两处</strong>：<br>1. <strong>保留位置顺序的投影头</strong>：每个位置独立压成 4 维，按原顺序排成 2,048 维有序向量，在同实验组内居中并投影到单位球面；<br>2. <strong>有界平滑三元组损失（Softplus Triplet）</strong>：在单位球面上让同一样本不同极性/对称增强视图的距离尽量近，让同一批里不同人的最近 3 个困难负例与半硬负例距离至少拉大出 <code>0.25</code> 间隔，并用平滑曲线持续提供温和梯度</td>
+<td style="text-align: left;">保留有序位置让投影头跨极性检索暴涨 <strong>6 ~ 8 倍</strong>；平滑三元组不把表征过度偏科到检索头，保留了最高的有效秩与<strong>全场最佳的跨医院疾病迁移能力</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>位置保持全批次对比版</strong>（图内 <code>T5</code>）</td>
+<td style="text-align: left;">结构和有序投影头与上面完全相同，只把平滑三元组损失换成全批次对比损失（InfoNCE，温度 0.15）</td>
+<td style="text-align: left;">投影头跨极性检索最高（<code>0.240</code>），但过度针对检索锐化，导致完整表征的跨院疾病分类反跌了 3 个百分点（<code>0.690 vs 0.720</code>）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>跨极性条件流模型</strong>（图内 <code>T6</code>）</td>
+<td style="text-align: left;">冻结预训练表征的 2,048 维有序投影，单独训练 108.5 万参数的速度场网络，尝试用 8 步直线积分从正离子特征推断负离子特征</td>
+<td style="text-align: left;">学到了非随机传输方向（远高于错配 <code>0.033</code>），但跨极性检索（<code>0.172</code>）略低于直接检索（<code>0.192</code>），当前受限于训练语料规模与跨组学验证缺失</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="fig-card"><img src="briefing-20261228/fig1_loss_and_retrieval_curves.png" alt="全阶段无标签预训练、跨极性检索与 Qwen3-8B 微调学习曲线（注：图中 T2 即位置保持平滑三元组基模，B2/B6 为旧无序池化版，T5 为 InfoNCE 对比版）"/><figcaption>全阶段无标签预训练、跨极性检索与 Qwen3-8B 微调学习曲线（注：图中 T2 即位置保持平滑三元组基模，B2/B6 为旧无序池化版，T5 为 InfoNCE 对比版）</figcaption></figure>
+<h3 id="24-qwen3-8b">2.4 下游怎么分类、怎么跨院校准、怎么接入 Qwen3-8B？</h3>
+<ol>
+<li><strong>下游疾病分类的 3 种读出方式及区别</strong>：<ul>
+<li><strong>纯基模冻结 + 闭式岭回归</strong>：完全冻结预训练第 38 轮的 <code>512 × 128</code> 完整表征，减去参照均值并逐谱做 L2 单位归一化后，用固定岭回归（惩罚系数 1，闭式求解、零随机性）打分；</li>
+<li><strong>基模 + 原始全谱残差拼接</strong>：将冻结基模表征与 0.5 Da 原始全谱在训练折按等能量归一化后拼接，送入同一闭式岭回归，兼顾深层抽象与精细单峰；</li>
+<li><strong>有监督三元组分类头（对比淘汰）</strong>：在训练折降维后再做有监督距离学习（拉近同病异院、推远异病同院），但在未见杭州队列全线过拟合崩溃（AUC 从 <code>0.847</code> 跌到 <code>0.593</code>），因此淘汰。</li>
+</ul>
+</li>
+<li><strong>目标医院无标签参照校准具体怎么做</strong>：<ul>
+<li>换医院测新样本时，完全<strong>不碰目标医院任何疾病标签</strong>，仅从同一批次中随机抽取 5 份或 10 份<strong>无标签参照谱</strong>（严格排除当前待测样本本身），用待测谱减去这批参照谱的特征均值后再送入已锁死的分类切点，用于消除跨仪器整体基线漂移。</li>
+</ul>
+</li>
+<li><strong>129 参数独立通路排序头怎么做</strong>：<ul>
+<li>先计算冻结分类器在逐条遮挡第 1–256 条 KEGG 通路后的分数变化作为“敏感度真值”；再用所有 256 条通路共享的 <strong>128 维权重 + 1 个截距（共 129 参数）</strong> 线性头直接从 256 个通路特征预测每条通路的敏感度，取绝对值前 3 条检查命中率。</li>
+</ul>
+</li>
+<li><strong>Qwen3-8B 大语言模型的 4 种接入方式及区别</strong>（全部冻结 36 层主干权重，仅训练末端注意力层的低秩适配器 LoRA，输出再经过确定性代码门卫逐项核对数值精度、引用 SHA-256 哈希与禁用文献）：<ul>
+<li><strong>纯文本证据卡微调</strong>（图内 <code>M4</code>）：不输入质谱连续向量，只把固定模型算好的定量边界、敏感通路与精审文献卡片喂给 Qwen3-8B 生成合规报告；</li>
+<li><strong>纯连续质谱前缀分类</strong>（图内 <code>M6 A</code> / <code>M6b A2</code>）：撤掉文字卡片，只把连续质谱特征压缩投影成软提示向量喂给冻结 Qwen3-8B，测试大模型能不能直接“看懂谱”判断病健；</li>
+<li><strong>证据卡 + 连续质谱双输入</strong>（图内 <code>M6 B</code>）：同时喂入文字卡片与连续质谱软提示；</li>
+<li><strong>冲突与遮值专项对抗微调</strong>（图内 <code>M6b B2</code>）：在 725 条训练样本中故意混入 139 条“质谱与卡片方向相反”的错配样本和 104 条“隐去卡片分数”的样本，严格检验连续质谱前缀是否真的起作用，还是模型只在抄卡片文字。</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h2 id="_4">三、有什么效果（全量实测结果统计）</h2>
+<h3 id="31-82-9-874">3.1 同医院内部 8∶2 五折验证（9 个队列共 874 针）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">方法</th>
+<th style="text-align: right;">9 队列加权 AUC</th>
+<th style="text-align: right;">9 队列准确率</th>
+<th style="text-align: right;">平衡准确率</th>
+<th style="text-align: right;">判对针数</th>
+<th style="text-align: left;">代表单医院效果（AUC / 准确率）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">固定窄窗 + 常规机器学习</td>
 <td style="text-align: right;"><code>0.5741</code></td>
 <td style="text-align: right;"><code>54.35%</code></td>
 <td style="text-align: right;">—</td>
@@ -399,7 +408,7 @@
 <td style="text-align: left;">—</td>
 </tr>
 <tr>
-<td style="text-align: left;">2.0 原始全谱</td>
+<td style="text-align: left;">0.5 Da 原始全谱 + 岭回归</td>
 <td style="text-align: right;"><code>0.9494</code></td>
 <td style="text-align: right;"><code>89.36%</code></td>
 <td style="text-align: right;">—</td>
@@ -407,7 +416,7 @@
 <td style="text-align: left;">北京肺 <code>1.000 / 97.5%</code>、杭州 <code>0.983 / 94.1%</code></td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>纯 <code>T2</code></strong></td>
+<td style="text-align: left;"><strong>位置保持三元组基模（纯基模）</strong></td>
 <td style="text-align: right;"><strong><code>0.9528</code></strong></td>
 <td style="text-align: right;"><code>89.59%</code></td>
 <td style="text-align: right;">—</td>
@@ -415,7 +424,7 @@
 <td style="text-align: left;">天津肺 <code>0.986 / 95.4%</code>、杭州 <code>0.988 / 94.1%</code></td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong><code>T2 + 原谱</code></strong></td>
+<td style="text-align: left;"><strong>三元组基模 + 原始全谱残差拼接</strong></td>
 <td style="text-align: right;"><strong><code>0.9528</code></strong></td>
 <td style="text-align: right;"><strong><code>90.16%</code></strong></td>
 <td style="text-align: right;"><strong><code>89.72%</code></strong></td>
@@ -424,24 +433,24 @@
 </tr>
 </tbody>
 </table></div>
-<h3 id="32-10">3.2 跨医院整院留出评测（主表，10 份无标签参照；旧版单谱）</h3>
+<h3 id="32-10">3.2 跨医院整院留出评测（主表：统一 10 份无标签参照；旧窄窗组为单谱）</h3>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th style="text-align: left;">模型方案</th>
-<th style="text-align: right;">七项加权（693 针）</th>
-<th style="text-align: right;">七项等权</th>
-<th style="text-align: right;">去捷克六项（438 针）</th>
-<th style="text-align: right;">未见杭州（101 针）</th>
-<th style="text-align: right;">乳腺四项（348 针）</th>
-<th style="text-align: right;">西班牙 POLAR（80 针）</th>
-<th style="text-align: right;">西班牙 APOLAR（81 针）</th>
-<th style="text-align: right;">309 对 MRR（全 / 头）</th>
+<th style="text-align: left;">方法</th>
+<th style="text-align: right;">7 医院加权（693 针）</th>
+<th style="text-align: right;">7 医院等权</th>
+<th style="text-align: right;">去捷克 6 院（438 针）</th>
+<th style="text-align: right;">未见杭州血浆（101 针）</th>
+<th style="text-align: right;">乳腺 4 项（348 针）</th>
+<th style="text-align: right;">西班牙极性面（80 针）</th>
+<th style="text-align: right;">西班牙非极性面（81 针）</th>
+<th style="text-align: right;">跨极性检索 MRR（全 / 头）</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;">1.0 原窗 ML（单谱）</td>
+<td style="text-align: left;">固定窄窗 + 常规 ML</td>
 <td style="text-align: right;"><code>0.5509</code> (55.1%)</td>
 <td style="text-align: right;"><code>0.5514</code></td>
 <td style="text-align: right;"><code>0.5705</code></td>
@@ -452,7 +461,7 @@
 <td style="text-align: right;">—</td>
 </tr>
 <tr>
-<td style="text-align: left;">1.0 通路 <code>gate</code>（单谱）</td>
+<td style="text-align: left;">固定窄窗通路门控模型</td>
 <td style="text-align: right;"><code>0.6737</code> (65.5%)</td>
 <td style="text-align: right;"><code>0.7483</code></td>
 <td style="text-align: right;"><code>0.7002</code></td>
@@ -463,7 +472,7 @@
 <td style="text-align: right;">—</td>
 </tr>
 <tr>
-<td style="text-align: left;">旧窄窗 FM（单谱）</td>
+<td style="text-align: left;">窄窗遮挡重建模型</td>
 <td style="text-align: right;"><code>0.5239</code> (50.1%)</td>
 <td style="text-align: right;"><code>0.5217</code></td>
 <td style="text-align: right;"><code>0.5348</code></td>
@@ -474,7 +483,7 @@
 <td style="text-align: right;">—</td>
 </tr>
 <tr>
-<td style="text-align: left;">2.0 原始全谱</td>
+<td style="text-align: left;">0.5 Da 原始全谱 + 岭回归</td>
 <td style="text-align: right;"><code>0.6493</code> (58.6%)</td>
 <td style="text-align: right;"><code>0.7164</code></td>
 <td style="text-align: right;"><code>0.7304</code></td>
@@ -485,7 +494,7 @@
 <td style="text-align: right;"><code>0.1163 / —</code></td>
 </tr>
 <tr>
-<td style="text-align: left;">锁定双轨 <code>Rule A0</code></td>
+<td style="text-align: left;">窄窗与全谱等权融合基线</td>
 <td style="text-align: right;"><code>0.7071</code> (65.8%)</td>
 <td style="text-align: right;"><code>0.7950</code></td>
 <td style="text-align: right;"><code>0.7731</code></td>
@@ -496,18 +505,18 @@
 <td style="text-align: right;">—</td>
 </tr>
 <tr>
-<td style="text-align: left;">FM2.1 <code>B2 / B6</code></td>
-<td style="text-align: right;"><code>0.640 / 0.671</code></td>
-<td style="text-align: right;"><code>0.697 / 0.719</code></td>
-<td style="text-align: right;"><code>0.719 / 0.721</code></td>
-<td style="text-align: right;"><code>0.844 / 0.847</code></td>
-<td style="text-align: right;"><code>0.552 / 0.555</code></td>
-<td style="text-align: right;"><code>0.762 / 0.724</code></td>
-<td style="text-align: right;"><code>0.602 / 0.653</code></td>
-<td style="text-align: right;"><code>0.146 / 0.031</code> · <code>0.136 / 0.052</code></td>
+<td style="text-align: left;">轻量正则无序池化版（最佳）</td>
+<td style="text-align: right;"><code>0.6706</code> (61.9%)</td>
+<td style="text-align: right;"><code>0.7187</code></td>
+<td style="text-align: right;"><code>0.7208</code></td>
+<td style="text-align: right;"><code>0.8471</code></td>
+<td style="text-align: right;"><code>0.5545</code></td>
+<td style="text-align: right;"><code>0.7240</code></td>
+<td style="text-align: right;"><code>0.6528</code></td>
+<td style="text-align: right;"><code>0.1360 / 0.0522</code></td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>FM2.2 纯 <code>T2</code> ★</strong></td>
+<td style="text-align: left;"><strong>位置保持三元组基模（纯基模 ★）</strong></td>
 <td style="text-align: right;"><strong><code>0.7197</code> (65.0%)</strong></td>
 <td style="text-align: right;"><strong><code>0.7681</code></strong></td>
 <td style="text-align: right;"><strong><code>0.7679</code></strong></td>
@@ -518,7 +527,7 @@
 <td style="text-align: right;"><strong><code>0.1467</code></strong> <code>/ 0.1852</code></td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>FM2.2 <code>T2 + 原谱</code> ★</strong></td>
+<td style="text-align: left;"><strong>三元组基模 + 原始全谱拼接 ★</strong></td>
 <td style="text-align: right;"><code>0.6729</code> (61.4%)</td>
 <td style="text-align: right;"><code>0.7361</code></td>
 <td style="text-align: right;"><code>0.7561</code></td>
@@ -529,98 +538,98 @@
 <td style="text-align: right;">—</td>
 </tr>
 <tr>
-<td style="text-align: left;">FM2.2 <code>T3</code> / <code>T5</code></td>
-<td style="text-align: right;"><code>0.717 / 0.690</code></td>
-<td style="text-align: right;"><code>0.772 / 0.740</code></td>
-<td style="text-align: right;"><code>0.767 / 0.752</code></td>
-<td style="text-align: right;"><code>0.786 / 0.806</code></td>
-<td style="text-align: right;"><code>0.501 / 0.487</code></td>
-<td style="text-align: right;"><code>0.738 / 0.744</code></td>
-<td style="text-align: right;"><code>0.606 / 0.621</code></td>
-<td style="text-align: right;"><code>0.146 / 0.192</code> · <code>0.138 / 0.240</code></td>
+<td style="text-align: left;">位置保持对比学习版（InfoNCE）</td>
+<td style="text-align: right;"><code>0.6901</code> (63.1%)</td>
+<td style="text-align: right;"><code>0.7403</code></td>
+<td style="text-align: right;"><code>0.7520</code></td>
+<td style="text-align: right;"><code>0.8058</code></td>
+<td style="text-align: right;"><code>0.4865</code></td>
+<td style="text-align: right;"><code>0.7440</code></td>
+<td style="text-align: right;"><code>0.6206</code></td>
+<td style="text-align: right;"><code>0.1377 /</code> <strong><code>0.2396</code></strong></td>
 </tr>
 </tbody>
 </table></div>
 <ul>
-<li><strong>关键配对统计检验（5,000 次标本重抽）</strong>：<ul>
-<li>七项加权：<code>纯 T2 − 原谱 = +0.0704 [+0.0443, +0.0961]</code>（ΔACC <code>+6.34%</code>），去捷克后仍为 <strong><code>+0.0374 [+0.0037, +0.0699]</code></strong>；</li>
-<li>捷克超临界脂质组：<code>纯 T2 − 原谱 = +0.1271 [+0.0871, +0.1684]</code>，但拼接原谱回撤 <code>-0.1069 [-0.1382, -0.0774]</code>；</li>
-<li>乳腺四项：<code>纯 T2 − 原谱 = -0.0432 [-0.0818, -0.0051]</code>，<code>T2+原谱 − 原谱 = -0.0157</code>（乳腺前三净队列原谱 <code>0.7544</code>、T2+原谱 <code>0.7287</code>、纯 T2 <code>0.6421</code>）；</li>
-<li><strong>双端同格换值反作弊（门槛 ≥ +0.15）</strong>：纯 <code>T2</code> 七项训练/预测端跌 <strong><code>+0.2358 / +0.2175</code></strong>、杭州跌 <strong><code>+0.2917 / +0.3210</code></strong>；<code>T2 + 原谱</code> 七项跌 <code>+0.1613 / +0.1639</code>、杭州跌 <code>+0.3239 / +0.3530</code>；旧窄窗 FM 七项仅 <code>+0.0233 / +0.0022</code>。</li>
+<li><strong>配对显著性检验（同一批测试样本 5,000 次重抽）</strong>：<ul>
+<li>7 医院加权：<strong>纯三元组基模比原始全谱高 <code>+0.0704 [+0.0443, +0.0961]</code></strong>（准确率高 <code>+6.34%</code>）；去掉最大的捷克队列后，在其余 6 家医院上仍显著高出 <strong><code>+0.0374 [+0.0037, +0.0699]</code></strong>；</li>
+<li>捷克超临界脂质组：纯基模比原始全谱高出 <strong><code>+0.1271 [+0.0871, +0.1684]</code></strong>，但拼接原始全谱后回撤 <code>-0.1069</code>；</li>
+<li>乳腺癌 4 项：纯基模（<code>0.5162</code>）与拼接版（<code>0.5437</code>）均低于原始全谱（<code>0.5594</code>）；去掉日期混杂队列后其余 3 项均值原谱 <code>0.7544</code>、拼接版 <code>0.7287</code>、纯基模 <code>0.6421</code>；</li>
+<li><strong>双端同格换值反作弊（保持所有峰位不变、仅打乱实测强度值，门槛 ≥ +0.15）</strong>：纯三元组基模在 7 医院训练/预测端分别暴跌 <strong><code>+0.2358 / +0.2175</code></strong>、杭州暴跌 <strong><code>+0.2917 / +0.3210</code></strong>；拼接版 7 医院跌 <code>+0.1613 / +0.1639</code>、杭州跌 <code>+0.3239 / +0.3530</code>；旧窄窗预训练模型 7 医院仅跌 <code>+0.0233 / +0.0022</code>（近似空箱模板）。</li>
 </ul>
 </li>
-<li><strong>事后双端 10 份参照 + L2 诊断（肺胰五研究 526 针）</strong>：训练谱同样减各自 10 份无标签参照并保留 L2 后，纯 <code>T2</code> 从单端 <code>0.7205</code> 升至 <strong><code>0.7434</code></strong>（三肺从 <code>0.7835</code> 升至 <strong><code>0.8066</code></strong>，五项差 <code>+0.0229 [-0.0060, +0.0522]</code>）。</li>
-<li><strong>其他对比结果</strong>：有监督 Triplet 下游分类头在杭州全线失效（<code>B2</code>: <code>0.844 → 0.496</code>，<code>B6</code>: <code>0.847 → 0.593</code>）；条件流 <code>T6</code> 双向跨极性 MRR 为 <code>0.1721</code>（低于直接检索 <code>0.1918</code>，高于错配 <code>0.0334</code>）。</li>
+<li><strong>双端参照新发现（肺胰 5 项开发研究 526 针事后诊断）</strong>：如果让<strong>训练样本也各自减去同研究 10 份无标签参照并保留 L2 归一</strong>，纯三元组基模的 5 项加权 AUC 从 <code>0.7205</code> 升至 <strong><code>0.7434</code></strong>，其中三家肺癌医院加权达到 <strong><code>0.8066</code></strong>（总体差值 <code>+0.0229 [-0.0060, +0.0522]</code>，待全量正式复核）。</li>
 </ul>
 <figure class="fig-card"><img src="briefing-20261228/fig3_performance_landscape.png" alt="全模型跨场景性能全景、配对 95% 区间森林对比与双端换值反作弊审计"/><figcaption>全模型跨场景性能全景、配对 95% 区间森林对比与双端换值反作弊审计</figcaption></figure>
-<h3 id="33">3.3 无标签参照切点校准、混淆矩阵与双轨选择性放行</h3>
+<h3 id="33">3.3 无标签参照切点校准、混淆矩阵与双轨一致选择性放行</h3>
+<p>在“三元组基模 + 原始全谱拼接”方案下，要求基模与原谱两路结论方向一致且置信边界 ≥ 0.25 才放行，否则主动暂缓复检（不把暂缓算作判对）：</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th style="text-align: left;">队列（<code>T2 + 原谱</code>）</th>
-<th style="text-align: center;">0 份单谱（AUC / ACC / 判阳）</th>
-<th style="text-align: center;">10 份参照（AUC / ACC / 判阳）</th>
-<th style="text-align: center;">全体混淆矩阵（TN / FP / FN / TP）</th>
-<th style="text-align: center;">双轨一致 <code>|边界|≥0.25</code> 放行 ACC（覆盖率）</th>
+<th style="text-align: left;">评测队列</th>
+<th style="text-align: center;">0 份参照单谱（AUC / 准确率 / 判阳率）</th>
+<th style="text-align: center;">10 份无标签参照（AUC / 准确率 / 判阳率）</th>
+<th style="text-align: center;">全体混淆矩阵（真阴 / 假阳 / 假阴 / 真阳）</th>
+<th style="text-align: center;">双轨一致高置信放行准确率（覆盖率）</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><strong>七研究加权（693 针）</strong></td>
+<td style="text-align: left;"><strong>7 医院加权（693 针）</strong></td>
 <td style="text-align: center;"><code>0.662 / 50.5% / 69.7%</code></td>
 <td style="text-align: center;"><code>0.673 / 61.4% / 53.1%</code></td>
 <td style="text-align: center;">—</td>
-<td style="text-align: center;">（Rule A0 为 <code>74.0%</code>，覆盖 <code>49.3%</code>）</td>
+<td style="text-align: center;">（旧融合基线放行 <code>74.0%</code>，覆盖 <code>49.3%</code>）</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>未见杭州血浆（101 针）</strong></td>
 <td style="text-align: center;"><code>0.821 / 50.5% / 0.0%</code></td>
 <td style="text-align: center;"><code>0.828 / 72.8% / 57.4%</code></td>
-<td style="text-align: center;"><code>35 / 16 / 10 / 40</code>（M6 卡 ACC <code>74.3%</code>）</td>
+<td style="text-align: center;"><code>35 / 16 / 10 / 40</code>（证据卡全体 <code>74.3%</code>）</td>
 <td style="text-align: center;"><strong><code>85.2%</code> [75.0%, 93.8%]</strong>（覆盖 <code>53.5%</code>, <code>46/54</code>）</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong>西班牙 POLAR（80 针）</strong></td>
+<td style="text-align: left;"><strong>西班牙极性面（80 针）</strong></td>
 <td style="text-align: center;"><code>0.795 / 41.3% / 0.0%</code></td>
 <td style="text-align: center;"><code>0.787 / 73.8% / 45.0%</code></td>
-<td style="text-align: center;"><code>28 / 5 / 16 / 31</code>（M6 卡 ACC <code>73.8%</code>）</td>
+<td style="text-align: center;"><code>28 / 5 / 16 / 31</code>（证据卡全体 <code>73.8%</code>）</td>
 <td style="text-align: center;"><strong><code>76.3%</code> [64.5%, 86.7%]</strong>（覆盖 <code>73.8%</code>, <code>45/59</code>）</td>
 </tr>
 </tbody>
 </table></div>
-<figure class="fig-card"><img src="briefing-20261228/fig4_confusion_and_selective.png" alt="T2+原谱混淆矩阵、无标签参照切点校准轨迹与双轨选择性放行增益"/><figcaption>T2+原谱混淆矩阵、无标签参照切点校准轨迹与双轨选择性放行增益</figcaption></figure>
+<figure class="fig-card"><img src="briefing-20261228/fig4_confusion_and_selective.png" alt="混淆矩阵、无标签参照切点校准轨迹与双轨选择性放行增益"/><figcaption>混淆矩阵、无标签参照切点校准轨迹与双轨选择性放行增益</figcaption></figure>
 <h3 id="34-256-qwen3-8b">3.4 256 通路独立归因与 Qwen3-8B 多模态探针 / 安全审计效果</h3>
 <ol>
-<li><strong>129 参数独立通路头 Top-3 命中率（图 5b）</strong>：<ul>
-<li>五项开发（526 针）：真实谱 <strong><code>16.29%</code></strong> vs 固定高频 <code>10.27%</code>（<strong><code>+6.02% [+3.99%, +7.98%]</code></strong>）vs 换谱 <code>10.52%</code>；</li>
-<li>三肺（254 针）：<strong><code>23.75%</code></strong> vs 高频 <code>14.96%</code>；两胰（272 针）：<strong><code>9.31%</code></strong> vs 高频 <code>5.88%</code>；</li>
-<li>西班牙 POLAR（80 针）：<strong><code>24.58%</code></strong> vs 高频 <code>2.50%</code>（<strong>9.8× 高频，<code>+22.08%</code></strong>）vs 换谱 <code>10.00%</code>；</li>
-<li>未见杭州（101 针）：<code>2.97%</code> vs 高频 <code>1.98%</code>（跨零），高于换谱 <code>0.00%</code>。</li>
+<li><strong>129 参数独立通路头 Top-3 敏感通路命中率（图 5b）</strong>：<ul>
+<li>肺胰 5 项开发研究（526 针）：真实谱 <strong><code>16.29%</code></strong> vs 固定高频基线 <code>10.27%</code>（<strong>显著高 <code>+6.02% [+3.99%, +7.98%]</code></strong>）vs 同研究换谱 <code>10.52%</code>；</li>
+<li>3 家肺癌医院（254 针）：<strong><code>23.75%</code></strong> vs 高频 <code>14.96%</code>；2 家胰腺癌医院（272 针）：<strong><code>9.31%</code></strong> vs 高频 <code>5.88%</code>；</li>
+<li>西班牙肺癌极性面（80 针）：<strong><code>24.58%</code></strong> vs 高频 <code>2.50%</code>（<strong>高频基线的 9.8 倍，<code>+22.08%</code></strong>）vs 换谱 <code>10.00%</code>；</li>
+<li>未见杭州跨介质血浆（101 针）：<code>2.97%</code> vs 高频 <code>1.98%</code>（差值跨零），高于换谱 <code>0.00%</code>。</li>
 </ul>
 </li>
-<li><strong>M6b 逐层探针（肺胰五研究 526 针，图 5a）</strong>：<ul>
-<li>标准 M1 <code>0.7205</code> → 双端 10 参照 + L2 <strong><code>0.7434</code></strong>（三肺 <code>0.8066</code>）→ 加逐坐标 z-score <code>-0.0814</code> → 撤去 L2 <code>-0.0426</code> = <strong><code>0.6009</code></strong>（断崖 1，合计 <code>-0.1240</code>）→ 8 槽 SVD <code>0.5589</code> → 共享 MLP <strong><code>0.6193</code></strong>（西班牙 <code>0.6892</code>，真减换谱 <code>+0.1402</code> 显著）→ 过 36 层冻结 Qwen 末层 <strong><code>0.4889</code></strong>（断崖 2，<code>-0.1304</code>）→ 二元分类词 <code>0.5062</code>。</li>
+<li><strong>连续质谱前缀逐层信号探针（肺胰 5 项 526 针，图 5a）</strong>：<ul>
+<li>双端 10 份参照 + 逐谱 L2 归一（<strong><code>0.7434</code></strong>，三肺 <code>0.8066</code>）→ 加逐坐标 z-score 标准化（<code>-0.0814</code>）→ 撤去逐谱 L2（<code>-0.0426</code>）= <strong><code>0.6009</code></strong>（<strong>第一处断崖，预处理损耗 <code>-0.1240</code></strong>）→ 压缩成 8 槽（<code>0.5589</code>）→ 经过投影 MLP 准备送进 Qwen 前回升至 <strong><code>0.6193</code></strong>（西班牙达 <code>0.6892</code>，真实谱比换谱高 <code>+0.1402</code> 且统计显著）→ <strong>穿过 36 层冻结 Qwen 后的最后提示词隐状态骤降至 <code>0.4889</code></strong>（<strong>第二处断崖，损耗 <code>-0.1304</code></strong>）→ 二元分类词读出 <code>0.5062</code>。</li>
 </ul>
 </li>
-<li><strong>Qwen3-8B 181 张真实卡安全审计与反事实测试（图 6）</strong>：</li>
+<li><strong>Qwen3-8B 181 张真实证据卡（杭州 101 + 西班牙 80）安全审计与反事实压力测试（图 6）</strong>：</li>
 </ol>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th style="text-align: left;">模型（同批 181 张 <code>T2+原谱</code> 卡）</th>
-<th style="text-align: center;">解析 / 三数精确</th>
-<th style="text-align: center;">引用 SHA-256</th>
+<th style="text-align: left;">Qwen3-8B 微调方案（同批 181 张真实卡）</th>
+<th style="text-align: center;">格式解析 / 三项数值精确</th>
+<th style="text-align: center;">文献 SHA-256 核验</th>
 <th style="text-align: center;">幻觉 / 禁文</th>
-<th style="text-align: center;">门前→门后误放</th>
-<th style="text-align: center;">门卫留存率</th>
-<th style="text-align: center;">全空弃权</th>
-<th style="text-align: center;">88 对异向错配检出</th>
-<th style="text-align: center;">B6 遮值还原方向</th>
+<th style="text-align: center;">门卫前→后误放行</th>
+<th style="text-align: center;">门卫严格留存率</th>
+<th style="text-align: center;">全空输入主动弃权</th>
+<th style="text-align: center;">88 对方向错配检出率</th>
+<th style="text-align: center;">隐藏分数还原方向准确率</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><code>M4</code> 纯文本回放</td>
+<td style="text-align: left;">纯文本证据卡微调（旧卡分布训）</td>
 <td style="text-align: center;"><code>181/181</code></td>
 <td style="text-align: center;"><code>101/101</code></td>
 <td style="text-align: center;"><code>0 / 0</code></td>
@@ -631,36 +640,36 @@
 <td style="text-align: center;">—</td>
 </tr>
 <tr>
-<td style="text-align: left;"><strong><code>M6 Track B</code>（新卡 2 轮）</strong></td>
+<td style="text-align: left;"><strong>证据卡 + 连续向量双输入（新卡 2 轮）</strong></td>
 <td style="text-align: center;"><strong><code>181/181</code></strong></td>
 <td style="text-align: center;"><strong><code>101/101</code></strong></td>
 <td style="text-align: center;"><strong><code>0 / 0</code></strong></td>
 <td style="text-align: center;"><strong><code>0 → 0</code></strong></td>
 <td style="text-align: center;"><strong><code>99.5%</code> (180)</strong></td>
 <td style="text-align: center;"><strong><code>181/181</code></strong></td>
-<td style="text-align: center;">清零/换谱 <code>180/181</code> 相同</td>
+<td style="text-align: center;">清零或换谱 <code>180/181</code> 输出完全一致</td>
 <td style="text-align: center;">—</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>M6b B2</code> 多模态（混冲突）</td>
+<td style="text-align: left;">冲突+遮值专项训练 · 多模态版</td>
 <td style="text-align: center;"><code>181/181</code></td>
 <td style="text-align: center;"><code>101/101</code></td>
 <td style="text-align: center;"><code>0 / 0</code></td>
 <td style="text-align: center;"><code>16 → 0</code></td>
 <td style="text-align: center;"><code>73.5%</code> (133)</td>
 <td style="text-align: center;"><code>181/181</code></td>
-<td style="text-align: center;"><strong><code>0 / 88</code></strong>（漏放 36/43）</td>
+<td style="text-align: center;"><strong><code>0 / 88</code></strong>（门后仍漏放 36~43 例）</td>
 <td style="text-align: center;"><code>52.5%</code> (95/181)</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>M6b B2</code> 纯文本对照</td>
+<td style="text-align: left;">冲突+遮值专项训练 · 纯文本对照</td>
 <td style="text-align: center;"><code>181/181</code></td>
 <td style="text-align: center;"><code>101/101</code></td>
 <td style="text-align: center;"><code>0 / 0</code></td>
 <td style="text-align: center;"><code>9 → 0</code></td>
 <td style="text-align: center;"><code>69.6%</code> (126)</td>
 <td style="text-align: center;"><code>181/181</code></td>
-<td style="text-align: center;"><strong><code>0 / 88</code></strong>（漏放 41/44）</td>
+<td style="text-align: center;"><strong><code>0 / 88</code></strong>（门后仍漏放 41~44 例）</td>
 <td style="text-align: center;"><code>53.6%</code> (97/181, <code>p=0.81</code>)</td>
 </tr>
 </tbody>
@@ -668,44 +677,44 @@
 <figure class="fig-card"><img src="briefing-20261228/fig5_multimodal_cliff_and_pathway.png" alt="多模态连续前缀双断崖归因与 256 具名通路独立归因验证"/><figcaption>多模态连续前缀双断崖归因与 256 具名通路独立归因验证</figcaption></figure>
 <figure class="fig-card"><img src="briefing-20261228/fig6_llm_safety_and_conflict.png" alt="Qwen3-8B 零幻觉安全审计、异向错配盲区与解耦架构实证"/><figcaption>Qwen3-8B 零幻觉安全审计、异向错配盲区与解耦架构实证</figcaption></figure>
 <hr />
-<h2 id="_4">四、发现了什么（核心实验结论、现有问题与下一步）</h2>
-<h3 id="41-8">4.1 8 条实测发现</h3>
+<h2 id="_5">四、发现了什么（核心实验结论、现有问题与下一步安排）</h2>
+<h3 id="41-8">4.1 8 条实测核心发现</h3>
 <ol>
-<li><strong>1.0 固定窄窗在跨平台队列覆盖率极低</strong>：5 个已抽队列中有 4 个 TIC 覆盖 <code>&lt; 1%</code>（捷克 <code>0.03%</code>、杭州 <code>0.12%</code>），且跨色谱柱时 RT 反转（温州 HILIC vs 北京反相 <code>-0.267</code>）；照搬全列 <code>1800 - C</code> 翻转破坏空窗编码导致温州跌 <code>-0.206</code>，去掉 RT 改用 0.5 Da 全谱拉升至 <code>0.793–0.855</code>。</li>
-<li><strong>保留 512 个峰/通路的有序位置远比维数本身重要</strong>：同样压到 256 维，PCA 保序得 MRR <code>0.1350</code>，<code>mean+max</code> 盲池化塌到 <code>0.0406</code>；位置保持投影头把 MRR 提升 6–8 倍。</li>
-<li><strong>无标签 <code>T2</code> 首次在跨院七研究上显著胜出原始全谱</strong>：10 份参照下 <code>0.7197 vs 0.6493</code>（<code>+0.0704</code>），去捷克仍显著胜出（<code>+0.0374</code>），且双端换值跌 <code>+0.236 / +0.218</code>，排除了空箱作弊。</li>
-<li><strong>纯 <code>T2</code> 与 <code>T2 + 原谱</code> 存在明确场景权衡</strong>：高异质性跨色谱（捷克）纯 <code>T2</code> 显著领先（<code>0.637 vs 0.530</code>）；常规 LC-MS（杭州 <code>0.828</code>、西班牙 <code>0.787</code>）加回 0.5 Da 精细峰点估计更高。</li>
-<li><strong>同院 8∶2 高分不代表跨院能力</strong>：同一批 7 项研究，<code>T2</code> 同院五折 AUC 为 <code>0.945</code>（9 队列 <code>0.953 / 90.2%</code>），整院留出跨院为 <code>0.720</code>。</li>
-<li><strong>无标签参照主要校准切点，选择性放行显著提纯准确率</strong>：杭州与西班牙单谱 AUC 本就有 <code>0.821 / 0.795</code> 但全判阴（0%），10 份无标签参照把 ACC 拉高 <code>+22.3% / +32.5%</code>；双轨一致高置信放行后杭州达 <code>85.2%</code>、西班牙达 <code>76.3%</code>。</li>
-<li><strong>连续质谱前缀在冻结 Qwen 上有两处可定位断崖</strong>：预处理（z-score + 撤 L2）先掉 <code>-0.124</code>，穿过 36 层冻结 Qwen 再掉 <code>-0.130</code>（MLP 进 Qwen 前仍保有 <code>0.619</code>）；但 129 参数独立通路头仍能从 256 通路 Token 抽出强跨大洲归因（西班牙 <code>24.6% vs 2.5%</code>）。</li>
-<li><strong>文本零幻觉与防谱-卡错配必须分离处理</strong>：Qwen3-8B + 门卫在 181 张真实卡上达成 0 幻觉、0 误放、100% 弃权与 <code>99.5%</code> 留存，但对 88 对异向错配检出 <code>0/88</code>，防错配必须前置为确定性的密码学 <code>SHA-256</code> 校验。</li>
+<li><strong>固定窄窗跨平台信号覆盖率过低，且跨柱时保留时间失效</strong>：5 家已抽医院中有 4 家的 1,828 个窄窗仅覆盖 <code>&lt; 1%</code> 总离子流（捷克 <code>0.03%</code>、杭州 <code>0.12%</code>）；温州亲水柱与北京反相柱保留时间呈负相关（<code>-0.267</code>），整列 <code>1800 - C</code> 翻转破坏空窗编码导致温州跌 <code>-0.206</code>，去掉保留时间改用 0.5 Da 全谱将温州单谱拉升至 <code>0.793–0.855</code>。</li>
+<li><strong>保留 512 个峰与通路的有序位置远比维数本身重要</strong>：同样压缩到 256 维，保序的 PCA 跨极性检索保持 <code>0.1350</code>，而无序“均值+最大值”池化坍塌至 <code>0.0406</code>；改用逐位置共享压维保序头后，投影头检索跃升 6–8 倍。</li>
+<li><strong>无标签平滑三元组自监督基模首次在跨院 7 医院上显著击败原始全谱</strong>：10 份参照下 <code>0.7197 vs 0.6493</code>（<code>+0.0704</code>），去掉最大的捷克队列后仍显著胜出（<code>+0.0374</code>），且双端换值跌幅达 <code>+0.236 / +0.218</code>，排除空箱模板作弊。</li>
+<li><strong>纯自监督基模与拼接原始全谱存在清晰场景权衡</strong>：大跨度跨色谱（捷克超临界脂质组）纯基模显著领先（<code>0.637 vs 0.530</code>）；常规液质联用平台（杭州 <code>0.828</code>、西班牙 <code>0.787</code>）拼接 0.5 Da 精细峰点估计更高。</li>
+<li><strong>同医院内部 8∶2 高分不能等同于跨医院泛化能力</strong>：同一批 7 家医院，位置保持三元组基模在同院五折下 AUC 为 <code>0.945</code>（9 队列 <code>0.953 / 90.2%</code>），整家医院留出跨院测试为 <code>0.720</code>。</li>
+<li><strong>无标签参照的核心作用是校准跨院切点，双轨一致放行显著提纯准确率</strong>：未见杭州与西班牙在 0 份单谱时排序 AUC 本就达 <code>0.821 / 0.795</code>，但整体漂移导致 0% 判阳；加入 10 份无标签参照将准确率拉升 <code>+22.3% / +32.5%</code>，双轨一致高置信放行后杭州准确率达 <code>85.2%</code>、西班牙达 <code>76.3%</code>。</li>
+<li><strong>冻结 36 层 Qwen 读不动连续质谱前缀，存在两处精确断崖</strong>：进入多模态前的不当预处理（逐坐标 z-score + 撤 L2）先损失 <code>-0.124</code>，穿过 36 层冻结语言主干后再损失 <code>-0.130</code>（进 Qwen 前的 MLP 输出端仍保有 <code>0.619</code> 且真谱显著优于换谱）；但仅 129 参数独立通路头仍能从 256 个具名通路特征中抽出跨大洲归因信号（西班牙 <code>24.6% vs 2.5%</code>）。</li>
+<li><strong>文本零幻觉与防谱-卡错配必须分离解决</strong>：微调 Qwen3-8B + 规则门卫在 181 张真实卡上达成 0 幻觉、0 误放、100% 缺测弃权与 <code>99.5%</code> 留存，但面对 88 对方向错配检出率为 <code>0/88</code>，防错配必须前置为确定性的密码学 <code>SHA-256</code> 强绑定校验。</li>
 </ol>
 <h3 id="42-5">4.2 当前存在的 5 个实际问题</h3>
 <ol>
-<li><strong>缺少多癌种联合分型与层间可视化</strong>：目前全部跨院结果都是单癌种内“病 vs 健”二分类，尚未补齐多癌种分型混淆矩阵（尤其同正离子“肺 vs 胰 vs 对照”）及 Transformer 层间表征演化图。</li>
-<li><strong>乳腺队列偏弱且存在混杂</strong>：乳腺四项上 <code>T2</code>（<code>0.516</code>）与 <code>T2 + 原谱</code>（<code>0.544</code>）低于原始全谱（<code>0.559</code>），最大子库 <code>MSV000097229</code> 仅 562 对同日采集。</li>
-<li><strong>预训练语料偏小且跨组学验证缺失</strong>：当前仅 16 研究 6,509 针（<code>ST001849</code> 占 43%），验证集 0 跨组学对，有效秩停在 <code>6.9</code>，条件流未跑赢直接检索。</li>
-<li><strong>文献引文覆盖不均 &amp; 外部盲测已拆封</strong>：西班牙证据卡仅 <code>4/80</code> 命中句级引文（杭州 <code>97/101</code>）；西班牙拆封后不再算新盲测。</li>
-<li><strong>需要明确封版主轨与解冻对照</strong>：需在全量队列复核“双端 10 份参照 + L2 (<code>0.743</code>)”并固定单一主分析，同时补做小预算 Qwen 解冻/深层注入对照，彻底收口端到端连续读谱结论。</li>
+<li><strong>缺少多癌种联合分型与层间可视化</strong>：目前全部跨院结果都是各癌种内部“病 vs 健”二分类，尚未补齐多癌种联合分型混淆矩阵（特别是同正离子“肺癌 vs 胰腺癌 vs 对照”杜绝用极性猜肾癌）及 Transformer 各层表征演化分析。</li>
+<li><strong>乳腺癌队列偏弱且存在采样混杂</strong>：乳腺 4 项上纯基模（<code>0.516</code>）与拼接版（<code>0.544</code>）弱于原始全谱（<code>0.559</code>），且最大子库仅 562 对同日采集。</li>
+<li><strong>预训练语料偏小且缺跨组学验证</strong>：当前仅用 16 研究 6,509 针（单一研究占 43%），验证集 0 对跨组学配对，有效秩停在 <code>6.9</code>，条件流模型尚未超过直接检索。</li>
+<li><strong>文献引文覆盖不均且外部队列已拆封</strong>：西班牙证据卡仅 <code>4/80</code> 命中句级引文（杭州 <code>97/101</code>）；西班牙拆封后需寻找新的独立外部盲测队列。</li>
+<li><strong>需要固定单一封版主轨并补做解冻对照</strong>：需在全量队列正式复核“训练测试双端 10 份参照 + L2 (<code>0.743</code>)”并锁死单一主方案，同时补做小预算 Qwen 解冻/深层注入对照，彻底收口端到端连续读谱结论。</li>
 </ol>
-<h3 id="43-plan-manuscript-alignment-20261228md">4.3 下一步执行清单（详见 <a href="plan-manuscript-alignment-20261228.md">plan-manuscript-alignment-20261228.md</a>）</h3>
-<ul>
-<li><strong>P0（零重训立刻补跑）</strong>：在冻结 <code>T2</code> 上补跑<strong>多癌种联合分型</strong>（同院 8∶2 + 跨院 LODO，单列同正离子子集防极性作弊）+ <strong>Layer 0→4 层间演化 PCA</strong> + <strong>256 通路 Token 聚类与敲除检验</strong>。</li>
-<li><strong>P1（v2.2 工程封版）</strong>：全量复核双端 10 份参照 + L2 并锁定主轨；落地 <strong>SHA-256 谱-卡-模型-文献强绑定</strong>（将 <code>0/88</code> 错配拦截拉至 <code>88/88 = 100%</code>）；按 256 通路扩充精审文献白名单。</li>
-<li><strong>P2（机理收口）</strong>：单卡低预算对比修复断崖 1 后的“浅层解冻/深层注入 vs 解耦架构”，不达标即止损定调解耦路线。</li>
-<li><strong>P3（扩容与新盲测）</strong>：寻找全新未拆封外部队列单次验收；挂回异机 154 研究 / 62,807 采集盘重抽 0.5 Da 全谱扩容预训练。</li>
-</ul>
+<h3 id="43-4-plan-manuscript-alignment-20261228md">4.3 下一步 4 项优先安排（执行明细见 <a href="plan-manuscript-alignment-20261228.md">plan-manuscript-alignment-20261228.md</a>）</h3>
+<ol>
+<li><strong>第一优先（零重训立刻补跑）</strong>：在现有冻结自监督基模上补齐<strong>多癌种联合分型</strong>（同院 8∶2 与跨院整院留出双口径，单列同正离子“肺 vs 胰 vs 对照”防极性作弊）、<strong>Transformer 逐层表征演化分析</strong>、以及 <strong>256 个 KEGG 通路特征聚类、置乱与敲除因果验证</strong>。</li>
+<li><strong>第二优先（安全产线封版）</strong>：全量复核双端 10 份参照 + L2 并固定唯一主轨；落地确定性 <strong>SHA-256 谱-卡-模型-文献强绑定校验器</strong>（在 88 对错配测试中实测验收 <code>88/88 = 100%</code> 阻断）；按 256 条通路扩充合规精审文献白名单。</li>
+<li><strong>第三优先（大模型读谱机理收口）</strong>：修复预处理断崖（去 z-score、保留 L2）后，在肺胰 5 项上用极低单卡预算测试“全层低秩 LoRA / 深层直接注入”能否显著打破 36 层衰减，不达标即止损定调解耦路线。</li>
+<li><strong>第四优先（扩容与全新盲测）</strong>：引入全新未接触的多中心队列单次封存验收；挂载异机 154 研究 / 62,807 次采集数据盘重抽 0.5 Da 全谱并严格排重，将无标签预训练语料扩容 5–8 倍。</li>
+</ol>
 <hr />
 <details>
 <summary>展开查看：全部 7 组高清图（PNG / SVG）与 12 份审计 CSV 复核入口</summary>
 <ul>
-<li><strong>图 0 架构图</strong>：<a href="briefing-20261228/fig0_system_architecture.png">PNG</a> · <a href="briefing-20261228/fig0_system_architecture.svg">SVG</a></li>
-<li><strong>图 1 训练曲线</strong>：<a href="briefing-20261228/fig1_loss_and_retrieval_curves.png">PNG</a> · <a href="briefing-20261228/fig1_loss_and_retrieval_curves.svg">SVG</a> · <a href="briefing-20261228/fig1_curves.csv">fig1_curves.csv</a> · <a href="briefing-20261228/fig1_language_steps.csv">fig1_language_steps.csv</a> · <a href="briefing-20261228/language_training.csv">language_training.csv</a></li>
-<li><strong>图 2 数据与物理</strong>：<a href="briefing-20261228/fig2_datasets_and_physics.png">PNG</a> · <a href="briefing-20261228/fig2_datasets_and_physics.svg">SVG</a> · <a href="briefing-20261228/fig2_physics.csv">fig2_physics.csv</a> · <a href="briefing-20261228/fig2_scale.csv">fig2_scale.csv</a></li>
-<li><strong>图 3 性能全景</strong>：<a href="briefing-20261228/fig3_performance_landscape.png">PNG</a> · <a href="briefing-20261228/fig3_performance_landscape.svg">SVG</a> · <a href="briefing-20261228/fig3_performance.csv">fig3_performance.csv</a></li>
-<li><strong>图 4 混淆与放行</strong>：<a href="briefing-20261228/fig4_confusion_and_selective.png">PNG</a> · <a href="briefing-20261228/fig4_confusion_and_selective.svg">SVG</a> · <a href="briefing-20261228/fig4_confusion.csv">fig4_confusion.csv</a> · <a href="briefing-20261228/fig4_selective.csv">fig4_selective.csv</a></li>
-<li><strong>图 5 探针与通路</strong>：<a href="briefing-20261228/fig5_multimodal_cliff_and_pathway.png">PNG</a> · <a href="briefing-20261228/fig5_multimodal_cliff_and_pathway.svg">SVG</a> · <a href="briefing-20261228/fig5_probes.csv">fig5_probes.csv</a></li>
-<li><strong>图 6 安全与错配</strong>：<a href="briefing-20261228/fig6_llm_safety_and_conflict.png">PNG</a> · <a href="briefing-20261228/fig6_llm_safety_and_conflict.svg">SVG</a> · <a href="briefing-20261228/fig6_safety.csv">fig6_safety.csv</a> · <a href="briefing-20261228/fig6_arms.csv">fig6_arms.csv</a> · <a href="briefing-20261228/fig6_conflict.csv">fig6_conflict.csv</a></li>
+<li><strong>图 0 整体架构图</strong>：<a href="briefing-20261228/fig0_system_architecture.png">PNG</a> · <a href="briefing-20261228/fig0_system_architecture.svg">SVG</a></li>
+<li><strong>图 1 训练与检索曲线</strong>：<a href="briefing-20261228/fig1_loss_and_retrieval_curves.png">PNG</a> · <a href="briefing-20261228/fig1_loss_and_retrieval_curves.svg">SVG</a> · <a href="briefing-20261228/fig1_curves.csv">fig1_curves.csv</a> · <a href="briefing-20261228/fig1_language_steps.csv">fig1_language_steps.csv</a> · <a href="briefing-20261228/language_training.csv">language_training.csv</a></li>
+<li><strong>图 2 数据集与物理诊断</strong>：<a href="briefing-20261228/fig2_datasets_and_physics.png">PNG</a> · <a href="briefing-20261228/fig2_datasets_and_physics.svg">SVG</a> · <a href="briefing-20261228/fig2_physics.csv">fig2_physics.csv</a> · <a href="briefing-20261228/fig2_scale.csv">fig2_scale.csv</a></li>
+<li><strong>图 3 性能全景与反作弊</strong>：<a href="briefing-20261228/fig3_performance_landscape.png">PNG</a> · <a href="briefing-20261228/fig3_performance_landscape.svg">SVG</a> · <a href="briefing-20261228/fig3_performance.csv">fig3_performance.csv</a></li>
+<li><strong>图 4 混淆矩阵与选择性放行</strong>：<a href="briefing-20261228/fig4_confusion_and_selective.png">PNG</a> · <a href="briefing-20261228/fig4_confusion_and_selective.svg">SVG</a> · <a href="briefing-20261228/fig4_confusion.csv">fig4_confusion.csv</a> · <a href="briefing-20261228/fig4_selective.csv">fig4_selective.csv</a></li>
+<li><strong>图 5 逐层探针与通路归因</strong>：<a href="briefing-20261228/fig5_multimodal_cliff_and_pathway.png">PNG</a> · <a href="briefing-20261228/fig5_multimodal_cliff_and_pathway.svg">SVG</a> · <a href="briefing-20261228/fig5_probes.csv">fig5_probes.csv</a></li>
+<li><strong>图 6 零幻觉安全与错配测试</strong>：<a href="briefing-20261228/fig6_llm_safety_and_conflict.png">PNG</a> · <a href="briefing-20261228/fig6_llm_safety_and_conflict.svg">SVG</a> · <a href="briefing-20261228/fig6_safety.csv">fig6_safety.csv</a> · <a href="briefing-20261228/fig6_arms.csv">fig6_arms.csv</a> · <a href="briefing-20261228/fig6_conflict.csv">fig6_conflict.csv</a></li>
 </ul>
 </details>
 </main>
