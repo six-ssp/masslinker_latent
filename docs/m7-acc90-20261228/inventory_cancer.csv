@@ -1,0 +1,11 @@
+cancer_scope,study_topics,registered_runs,positive_runs,negative_runs,old_train_runs,old_validation_runs,prior_verified_binary_representatives,new_historically_unseen_studies,new_historically_unseen_runs,serum_runs,plasma_runs,blood_unknown_runs
+肺癌,1,327,163,164,0,327,0,0,0,327,0,0
+胰腺癌,0,0,0,0,0,0,0,0,0,0,0,0
+肾癌,0,0,0,0,0,0,0,0,0,0,0,0
+乳腺癌,1,88,88,0,0,88,0,0,0,0,88,0
+肝细胞癌,3,8817,4405,4412,8817,0,173,0,0,2447,6361,9
+子宫内膜癌,1,522,522,0,522,0,285,0,0,522,0,0
+结肠癌,1,18,7,11,18,0,0,0,0,0,18,0
+黑色素瘤,1,155,77,78,155,0,0,0,0,0,155,0
+急性白血病,2,436,189,247,54,382,0,0,0,54,382,0
+神经母细胞瘤,0,0,0,0,0,0,0,0,0,0,0,0

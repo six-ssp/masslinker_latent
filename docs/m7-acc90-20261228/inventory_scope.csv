@@ -1,0 +1,14 @@
+scope,registrations,runs
+legacy,154,62807
+t2_overlap_with_aliases,4,1901
+reserved_or_eval_overlap,7,1034
+current_accession_disjoint,143,59872
+malignancy_topics,10,10363
+historical_binary_subset,2,458
+confirmed_new_unseen_in_legacy,0,0
+xlsx_primary_rows,1574,
+xlsx_in_legacy,100,
+xlsx_oncology_blood_broad_mentions,75,
+xlsx_mentions_in_legacy,13,
+xlsx_mentions_outside_legacy,62,
+xlsx_mentions_outside_legacy_and_current,59,
