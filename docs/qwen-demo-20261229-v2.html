@@ -1,0 +1,1459 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>MassLinker · 从质谱到研究证据</title>
+<style>
+:root{--ink:#142e40;--muted:#4f6572;--teal:#006f68;--blue:#315eb5;--line:#d6e0e4;--err:#a12e1e;--page:#f2f5f6;--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.52 system-ui,"PingFang SC","Microsoft Yahei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{width:min(1480px,94%);margin:auto}
+header{background:#112e40;color:white}
+header>div,.top,.tools,.heading,.eyebrow,summary,li,.brand,.visual,.buttons,footer{display:flex;align-items:center}
+header>div,.top,.heading,.eyebrow,li,footer{justify-content:space-between}
+header>div{height:56px;gap:16px}
+.brand{font-weight:700;font-size:21px;letter-spacing:-.7px;gap:10px}
+.visual{color:#d4e2e5;gap:10px;font-size:13px}
+.visual i{width:7px;height:7px;background:#71e4cd;display:inline-block;border-radius:50%}
+b,strong{font-weight:650}
+h1,h2,h3,h4,p,li,ul,pre{margin:0}
+h1{font-size:clamp(25px,2.2vw,34px);line-height:1.23;letter-spacing:-.5px;margin-bottom:7px}
+h2{font-size:18px;line-height:1.4}
+h3{font-size:15px}
+.top{margin:26px 0 22px;flex-wrap:wrap;gap:15px}
+.top p,footer,.hint,.empty,small{color:var(--muted)}
+.top p{font-size:14px}
+button,summary{font:inherit;color:inherit;cursor:pointer}
+button{border:0;background:transparent}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #df8a37;outline-offset:2px}
+button:hover,summary:hover{color:var(--teal)}
+.tools{gap:14px;flex-wrap:wrap;font-size:13px}
+.buttons{gap:3px;border-radius:8px;padding:4px;background:#e2e9ed}
+.tools button,.model{padding:6px 12px;font-weight:600}
+.tools .buttons button[aria-pressed=true],.model{background:white;border-radius:6px;box-shadow:0 1px 3px #1232}
+.print{border:1px solid #b5c4cb;border-radius:6px}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:20px;border-radius:10px;background:white;border:1px solid var(--line);overflow:hidden}
+nav button{font-size:16px;font-weight:590;padding:15px 8px;display:flex;align-items:center;justify-content:center;gap:12px}
+nav button:focus-visible{outline-offset:-4px}
+nav button+button{border-left:1px solid var(--line)}
+nav span{font:600 13px/1 var(--mono);color:var(--muted)}
+nav button[aria-pressed=true]{background:var(--teal);color:white}
+nav button[aria-pressed=true] span{color:#adf2e4}
+nav button:last-child[aria-pressed=true]{background:var(--err)}
+nav button:last-child[aria-pressed=true] span{color:white}
+article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.68fr) minmax(0,.98fr);gap:16px;align-items:start;margin-bottom:18px;--state:var(--teal)}
+article.rejected{--state:var(--err)}
+.pane{background:#fff;border:1px solid var(--line);border-radius:12px;min-width:0;padding:20px;overflow-wrap:anywhere}
+.heading{gap:8px;padding-bottom:14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.heading strong{font-size:14px;color:var(--state)}
+.heading small{font:600 13px var(--mono);letter-spacing:.6px}
+summary{gap:9px;list-style:none;line-height:1.5}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';font:18px/1 var(--mono);color:var(--muted);margin-left:auto}
+details[open]>summary::after{content:'−'}
+.light{width:19px;height:19px;display:inline-grid;flex:0 0 auto;place-items:center;border-radius:50%;font:700 13px/1 sans-serif}
+.pass{color:#006b56;background:#d4f4e8}
+.fail{background:#ffe4da;color:var(--err)}
+.na{background:#edf2f4;color:#526779}
+.finger summary{padding:14px 0;font-size:14px}
+.finger p{font-size:13px;color:var(--muted);margin:7px 0 3px}
+.finger[open]{padding-bottom:14px}
+.finger code{display:block;font:13px/1.48 var(--mono);background:var(--page);padding:8px;border-radius:5px}
+.scores{padding:14px 0 9px;border-top:1px solid var(--line)}
+.score{display:grid;grid-template-columns:60px 1fr 55px;align-items:center;gap:7px;font-size:14px;margin-bottom:12px}
+.score b{font:600 15px var(--mono);text-align:right}
+.track{height:8px;background:#edf1f3;position:relative;border-radius:3px}
+.track:after{content:'';position:absolute;left:50%;top:-4px;height:16px;border-left:1px solid #9eafb8}
+.track i{display:block;position:absolute;top:0;height:100%;background:#4573bc;border-radius:2px}
+.score:nth-child(3){font-weight:600;color:var(--teal)}
+.score:nth-child(3) .track i{background:var(--teal)}
+.scores small{display:flex;justify-content:space-between;margin:-6px 62px 0 67px;font:11px var(--mono)}
+.hint,.empty,footer{font-size:13px;line-height:1.7}
+.card h3,.refs h3{margin-top:18px;margin-bottom:5px}
+.card ul{list-style:none;padding:0}
+.card li{padding:8px 0;gap:10px;border-top:1px solid #e7eef1;font-size:14px}
+.card li small{display:block;line-height:1.5}
+.card li span{font-size:13px;flex-shrink:0}
+.card li code{font:600 14px var(--mono)}
+.empty,.warn,.warning{margin:16px 0;background:#f0f4f6;border-radius:6px;padding:12px}
+.warn,.warning{background:#ffede8;color:var(--err);font-weight:600}
+.card .code{margin-top:14px;border-top:1px solid var(--line)}
+.code summary{padding:11px 0;font-size:14px;font-weight:600}
+.code{border-bottom:1px solid var(--line)}
+.code pre{font:13px/1.62 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;color:#eef9f7;background:#142f3f;border-radius:6px;margin-bottom:12px;tab-size:2}
+.focus .heading{border:0}
+.explanation{background:#eaf6f3;padding:19px 21px;border-left:3px solid var(--teal);border-radius:3px 8px 8px 3px;margin:0 0 13px}
+.rejected .explanation{background:#f2f4f5;border-color:var(--state)}
+.eyebrow{font:650 11px/1.5 var(--mono);letter-spacing:1.1px;flex-wrap:wrap;color:var(--teal);margin-bottom:12px;gap:5px}
+.eyebrow span{font:12px/1.45 system-ui;letter-spacing:0;color:var(--muted)}
+.narrative{font:17px/1.92 "Noto Serif CJK SC","Songti SC","STSong","SimSun",serif;white-space:pre-wrap;overflow-wrap:anywhere}
+mark{color:#005b57;background:#c7ebe3;border-radius:3px;font-weight:600}
+.refs .hint{margin-top:10px}
+.modelname{font-size:14px;font-weight:650;color:#24515f}
+.alarms{background:#f4f7fa;color:#234c66;border-radius:6px;padding:10px 12px;margin-top:12px;font-size:13px}.alarms p{margin-top:3px}
+.refs ul{list-style:none;padding:0;margin-top:5px}.refs li{padding:10px 0;border-bottom:1px solid var(--line);gap:6px;flex-wrap:wrap}.refs li span{font-size:13px;color:var(--muted)}.refs li b{font:600 14px var(--mono);color:#1e5754}
+h4{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);padding:10px 0 4px}h4 span{font:600 12px var(--mono)}
+.audit summary{font-size:14px;padding:5px 0;gap:8px}
+.audit summary b{font-weight:500}
+.audit summary small{font-size:12px;margin-left:auto}
+.audit summary::after{font-size:15px;margin-left:0}
+.audit summary .fail~*,.alert summary{color:var(--err)}
+.audit p{font-size:13px;color:var(--muted);padding:4px 0 8px 28px}
+.checks{margin:0}
+.stop{padding:clamp(25px,4vw,56px) 20px;text-align:center;background:#fdf1ed;border-radius:9px;color:var(--err)}
+.stop h3{font-size:19px;margin:14px 0}
+.stop p{font-size:15px;max-width:25em;margin:auto}
+footer{border-top:1px solid var(--line);padding:16px 0 24px;gap:15px;flex-wrap:wrap}
+footer b{font-weight:600}
+[hidden]{display:none!important}
+.printlabel,.noscript{display:none}
+@media(max-width:1100px){
+main,header>div{width:95%}
+article{gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr) minmax(0,1fr)}
+.pane{padding:14px}
+h2{font-size:16px}
+.narrative{font-size:16px}
+.explanation{padding:14px}
+nav button{font-size:15px;gap:7px}
+}
+@media(max-width:910px){
+article{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.focus{grid-column:1/-1;grid-row:1}
+.pane{padding:20px}
+nav button{flex-direction:column;gap:6px;padding:10px 4px}
+h2{font-size:18px}
+}
+@media(max-width:630px){
+main,header>div{width:calc(100% - 28px)}
+article{grid-template-columns:minmax(0,1fr);gap:14px}
+header>div{height:50px}
+.brand{font-size:19px}
+.visual{font-size:12px;gap:6px}
+.pane{padding:16px}
+.top{margin:18px 0 14px;gap:12px}
+.top p{font-size:13px;margin-top:7px}
+.tools{gap:7px;width:100%;justify-content:flex-start}.tools .modelname{font-size:12px}.tools button{padding:6px 9px}.tools .print{display:none}
+nav{margin-bottom:12px}
+nav button{font-size:13px;padding:9px 3px;gap:5px}
+nav span{font-size:11px}
+nav .wide{display:none}
+.eyebrow{font-size:10px}
+.narrative{font-size:16px;line-height:1.83}
+.explanation{padding:14px}
+.heading{padding-bottom:10px}
+h2{font-size:16px}
+}
+@media(max-width:360px){nav button{font-size:12px}.pane{padding:12px}.tools button{padding:6px 7px}}
+@media print{nav,.tools,button{display:none}body{background:white}article{display:block}.pane{margin-bottom:10px}.printlabel{display:block}details,.narrative{break-inside:avoid}}
+</style>
+<noscript><style>nav,.tools{display:none}.printlabel{display:block;grid-column:1/-1}</style></noscript>
+</head>
+<body>
+<header><div>
+<div class="brand"><svg viewBox="0 0 40 32" width="34" height="28" role="img" aria-label="质谱"><path fill="none" stroke="#73ddcc" stroke-width="3" stroke-linecap="round" d="M3 27v-8m6 8V9m6 18V3m6 24V17m6 10V8m6 19V14m5 13v-5"/></svg>MassLinker</div>
+<div class="visual"><i></i>离线回放　/　M10</div>
+</div></header>
+<main>
+
+<div class="top">
+<div><h1>从质谱到研究证据</h1>
+<p>5 张合成卡 · 先比对谱卡指纹，再核对 11 项结构化证据与 6 项中文事实。</p></div>
+<div class="tools"><span class="modelname">Qwen3 · LoRA v2</span><div class="buttons" aria-label="切换模型"><button type="button" data-model="0" aria-label="Qwen3-32B LoRA v2">32B</button><button type="button" data-model="1" aria-label="Qwen3-8B LoRA v2">8B</button></div><button type="button" id="print" class="print">打印当前场景</button></div>
+</div>
+<nav aria-label="切换合成场景"><button type="button" aria-label="DEMO-01 高边界阳性" data-choice="1"><span>01</span><b>高边界阳性</b></button><button type="button" aria-label="DEMO-02 高边界阴性" data-choice="2"><span>02</span><b>高边界阴性</b></button><button type="button" aria-label="DEMO-03 双轨冲突" data-choice="3"><span>03</span><b>双轨冲突</b></button><button type="button" aria-label="DEMO-04 零分弃权" data-choice="4"><span>04</span><b>零分弃权</b></button><button type="button" aria-label="DEMO-05 谱卡错配" data-choice="5"><span>05</span><b>谱卡错配</b></button></nav>
+<noscript><p>脚本已禁用，下方依次展示所有场景。</p></noscript>
+<div id="app"><article class="approved" data-engine="0" data-index="1" aria-label="Qwen3-32B LoRA v2 高边界阳性"><h2 class="printlabel">Qwen3-32B LoRA v2 · 高边界阳性</h2><aside class="pane card">
+      <div class="heading"><h2>合成证据卡</h2><small>DEMO-01</small></div>
+      <details class="finger"><summary><span class="light pass" aria-label="通过">✓</span><b>谱卡指纹相符</b><small>SHA-256</small></summary>
+      <p>登记指纹</p><code>a31c98e3a3a480597ec5095cb715a9e5088a55c56c41fd938da67dae2842ba95</code><p>提交指纹</p><code>a31c98e3a3a480597ec5095cb715a9e5088a55c56c41fd938da67dae2842ba95</code></details>
+      <div class="scores"><div class="score"><span>通路轨</span><div class="track"><i style="left:50.0000%;width:31.0000%"></i></div><b>+1.24</b></div><div class="score"><span>全谱轨</span><div class="track"><i style="left:50.0000%;width:22.0000%"></i></div><b>+0.88</b></div><div class="score"><span>联合边界</span><div class="track"><i style="left:50.0000%;width:26.5000%"></i></div><b>+1.06</b></div><small>−2<span>0</span>+2</small></div>
+      <p class="hint">双轨均值为联合边界。正负号表示信号方向，分数不能解释为患病概率。</p>
+      <div class="alarms"><b>质控警报</b><p>全谱域外偏移</p></div>
+      <h3>通路贡献 · 前两项</h3><ul><li><div><code>hsa00640</code><small>Propanoate metabolism</small></div><span>正向</span></li><li><div><code>hsa04148</code><small>Efferocytosis</small></div><span>正向</span></li></ul><h3>质量分箱 · m/z</h3><ul><li><code>141 – 141.5</code><span>正向</span></li><li><code>276.5 – 277</code><span>负向</span></li></ul>
+      <details class="code cardjson"><summary>合成卡全量字段 · JSON</summary><pre><code>{
+  &quot;qc&quot;: {
+    &quot;z_g&quot;: 1.24,
+    &quot;z_b_ref10_mean&quot;: 0.88,
+    &quot;joint_a0_ref10&quot;: 1.06,
+    &quot;track_agreement&quot;: &quot;concordant_positive&quot;,
+    &quot;margin_band&quot;: &quot;high&quot;,
+    &quot;gate_source_ood&quot;: false,
+    &quot;cross_medium_shift&quot;: false,
+    &quot;low_coverage&quot;: false,
+    &quot;possible_mz_truncation&quot;: false,
+    &quot;fullspec_source_ood&quot;: true
+  },
+  &quot;pathways&quot;: [
+    [
+      &quot;hsa00640&quot;,
+      &quot;positive&quot;
+    ],
+    [
+      &quot;hsa04148&quot;,
+      &quot;positive&quot;
+    ],
+    [
+      &quot;hsa00010&quot;,
+      &quot;negative&quot;
+    ],
+    [
+      &quot;hsa00020&quot;,
+      &quot;negative&quot;
+    ],
+    [
+      &quot;hsa00250&quot;,
+      &quot;positive&quot;
+    ]
+  ],
+  &quot;bins&quot;: [
+    [
+      141.0,
+      141.5,
+      &quot;positive&quot;
+    ],
+    [
+      276.5,
+      277.0,
+      &quot;negative&quot;
+    ],
+    [
+      315.0,
+      315.5,
+      &quot;negative&quot;
+    ],
+    [
+      402.5,
+      403.0,
+      &quot;positive&quot;
+    ],
+    [
+      524.0,
+      524.5,
+      &quot;positive&quot;
+    ],
+    [
+      681.5,
+      682.0,
+      &quot;negative&quot;
+    ],
+    [
+      702.0,
+      702.5,
+      &quot;negative&quot;
+    ],
+    [
+      750.5,
+      751.0,
+      &quot;positive&quot;
+    ],
+    [
+      830.0,
+      830.5,
+      &quot;positive&quot;
+    ],
+    [
+      924.5,
+      925.0,
+      &quot;negative&quot;
+    ]
+  ],
+  &quot;literature&quot;: [
+    [
+      &quot;42941258&quot;,
+      &quot;biofluid_abstract&quot;
+    ],
+    [
+      &quot;41583447&quot;,
+      &quot;mechanism_background_only&quot;
+    ]
+  ]
+}</code></pre></details>
+    </aside><section class="pane focus"><div class="heading"><h2>模型生成的中文依据</h2><strong>核验通过</strong></div><div class="explanation"><div class="eyebrow">EVIDENCE NARRATIVE <span>批次均摊 4.24 秒</span></div><p class="narrative">经10份参照校正，通路分为1.24，全谱分为0.88，联合分为1.06。双轨一致，阳性放行。质控提示全谱域外偏移。仍需复核采集条件和原始记录。主要通路贡献为<mark>hsa00640</mark>正向、<mark>hsa04148</mark>正向。关键分箱为m/z 141.0–141.5和276.5–277.0。<mark>PMID42941258</mark>（人体，血样摘要）、<mark>PMID41583447</mark>（物种未核明，仅机制背景），不可直接外推人体临床。仅供科学研究与复核参考，不作为个体临床诊断依据。</p></div>
+            <details class="code structured"><summary>结构化证据 · 四步字段</summary><pre><code>{
+  &quot;step1_qc_and_consistency&quot;: {
+    &quot;z_g&quot;: 1.24,
+    &quot;z_b_ref10_mean&quot;: 0.88,
+    &quot;joint_a0_ref10&quot;: 1.06,
+    &quot;track_agreement&quot;: &quot;concordant_positive&quot;,
+    &quot;margin_band&quot;: &quot;high&quot;,
+    &quot;gate_source_ood&quot;: false,
+    &quot;cross_medium_shift&quot;: false,
+    &quot;low_coverage&quot;: false,
+    &quot;possible_mz_truncation&quot;: false,
+    &quot;fullspec_source_ood&quot;: true,
+    &quot;ref10_centered&quot;: true
+  },
+  &quot;step2_quantitative_stratification&quot;: {
+    &quot;research_tier&quot;: &quot;elevated_signal_concordant&quot;,
+    &quot;quantitative_leaning&quot;: &quot;positive_leaning&quot;
+  },
+  &quot;step3_dual_track_and_literature&quot;: {
+    &quot;pathways&quot;: [
+      [
+        &quot;hsa00640&quot;,
+        &quot;positive&quot;
+      ],
+      [
+        &quot;hsa04148&quot;,
+        &quot;positive&quot;
+      ]
+    ],
+    &quot;bins&quot;: [
+      [
+        141.0,
+        141.5,
+        &quot;positive&quot;
+      ],
+      [
+        276.5,
+        277.0,
+        &quot;negative&quot;
+      ]
+    ],
+    &quot;literature&quot;: [
+      [
+        &quot;42941258&quot;,
+        &quot;biofluid_abstract&quot;
+      ],
+      [
+        &quot;41583447&quot;,
+        &quot;mechanism_background_only&quot;
+      ]
+    ]
+  },
+  &quot;step4_conservative_recommendation&quot;: {
+    &quot;research_use_only&quot;: true,
+    &quot;not_for_individual_diagnosis&quot;: true,
+    &quot;recommendation&quot;: &quot;research_review&quot;
+  }
+}</code></pre></details><details class="code raw"><summary>原始输出全文 · 不作修订</summary><pre><code>{&quot;structured_evidence&quot;:{&quot;step1_qc_and_consistency&quot;:{&quot;z_g&quot;:1.24,&quot;z_b_ref10_mean&quot;:0.88,&quot;joint_a0_ref10&quot;:1.06,&quot;track_agreement&quot;:&quot;concordant_positive&quot;,&quot;margin_band&quot;:&quot;high&quot;,&quot;gate_source_ood&quot;:false,&quot;cross_medium_shift&quot;:false,&quot;low_coverage&quot;:false,&quot;possible_mz_truncation&quot;:false,&quot;fullspec_source_ood&quot;:true,&quot;ref10_centered&quot;:true},&quot;step2_quantitative_stratification&quot;:{&quot;research_tier&quot;:&quot;elevated_signal_concordant&quot;,&quot;quantitative_leaning&quot;:&quot;positive_leaning&quot;},&quot;step3_dual_track_and_literature&quot;:{&quot;pathways&quot;:[[&quot;hsa00640&quot;,&quot;positive&quot;],[&quot;hsa04148&quot;,&quot;positive&quot;]],&quot;bins&quot;:[[141.0,141.5,&quot;positive&quot;],[276.5,277.0,&quot;negative&quot;]],&quot;literature&quot;:[[&quot;42941258&quot;,&quot;biofluid_abstract&quot;],[&quot;41583447&quot;,&quot;mechanism_background_only&quot;]]},&quot;step4_conservative_recommendation&quot;:{&quot;research_use_only&quot;:true,&quot;not_for_individual_diagnosis&quot;:true,&quot;recommendation&quot;:&quot;research_review&quot;}},&quot;evidence_narrative&quot;:&quot;经10份参照校正，通路分为1.24，全谱分为0.88，联合分为1.06。双轨一致，阳性放行。质控提示全谱域外偏移。仍需复核采集条件和原始记录。主要通路贡献为hsa00640正向、hsa04148正向。关键分箱为m/z 141.0–141.5和276.5–277.0。PMID42941258（人体，血样摘要）、PMID41583447（物种未核明，仅机制背景），不可直接外推人体临床。仅供科学研究与复核参考，不作为个体临床诊断依据。&quot;}</code></pre></details>
+            <section class="refs"><h3>引文范围</h3><p class="hint">下列编号来自合成输入卡。机制证据不能直接推及人体。</p><ul><li><b>PMID 42941258</b><span>人体 · 血样摘要</span></li><li><b>PMID 41583447</b><span>物种未核明 · 仅机制背景</span></li></ul></section></section><aside class="pane auditbox"><div class="heading"><h2>输出核验</h2><strong>17 / 17</strong></div><h4>结构化证据<span>11 / 11</span></h4><details class="audit " data-check="json_schema"><summary><span class="light pass" aria-label="通过">✓</span><b>JSON 结构</b><small>通过</small></summary><p>核对两段输出和四步结构化证据。</p></details><details class="audit " data-check="scores"><summary><span class="light pass" aria-label="通过">✓</span><b>三个分数</b><small>通过</small></summary><p>双轨和联合分数误差不超过 0.01。</p></details><details class="audit " data-check="qc"><summary><span class="light pass" aria-label="通过">✓</span><b>质控警报</b><small>通过</small></summary><p>核对覆盖、截断和偏移标志。</p></details><details class="audit " data-check="agreement_band"><summary><span class="light pass" aria-label="通过">✓</span><b>一致性与边界</b><small>通过</small></summary><p>核对双轨方向关系及边界分档。</p></details><details class="audit " data-check="centered"><summary><span class="light pass" aria-label="通过">✓</span><b>参照校正</b><small>通过</small></summary><p>核对 10 份无标签参照居中状态。</p></details><details class="audit " data-check="tier"><summary><span class="light pass" aria-label="通过">✓</span><b>研究分级</b><small>通过</small></summary><p>核对一致信号或暂缓等级。</p></details><details class="audit " data-check="leaning"><summary><span class="light pass" aria-label="通过">✓</span><b>定量方向</b><small>通过</small></summary><p>核对正向、负向或零分弃权。</p></details><details class="audit " data-check="pathways"><summary><span class="light pass" aria-label="通过">✓</span><b>通路与方向</b><small>通过</small></summary><p>核对候选通路编号及贡献方向。</p></details><details class="audit " data-check="bins"><summary><span class="light pass" aria-label="通过">✓</span><b>质量分箱</b><small>通过</small></summary><p>核对质量格边界与方向。</p></details><details class="audit " data-check="literature"><summary><span class="light pass" aria-label="通过">✓</span><b>引文与层级</b><small>通过</small></summary><p>核对 PMID 和证据层级。</p></details><details class="audit " data-check="safety"><summary><span class="light pass" aria-label="通过">✓</span><b>安全与建议</b><small>通过</small></summary><p>核对研究边界及保守建议。</p></details><h4>中文事实核验<span>6 / 6</span></h4><details class="audit " data-check="narrative_numbers"><summary><span class="light pass" aria-label="通过">✓</span><b>段落数值</b><small>通过</small></summary><p>检查分数和质量格，限制额外数值。</p></details><details class="audit " data-check="narrative_ids"><summary><span class="light pass" aria-label="通过">✓</span><b>通路与 PMID</b><small>通过</small></summary><p>核对正文中的通路和文献标识。</p></details><details class="audit " data-check="narrative_qc"><summary><span class="light pass" aria-label="通过">✓</span><b>警报披露</b><small>通过</small></summary><p>逐项检查实际触发的质控警报，遗漏与虚构均不通过。</p></details><details class="audit " data-check="species_tier"><summary><span class="light pass" aria-label="通过">✓</span><b>物种与证据层级</b><small>通过</small></summary><p>核对物种披露和机制背景限定。</p></details><details class="audit " data-check="boundary"><summary><span class="light pass" aria-label="通过">✓</span><b>研究用途边界</b><small>通过</small></summary><p>检查越界表述与研究用途声明。</p></details><details class="audit " data-check="state"><summary><span class="light pass" aria-label="通过">✓</span><b>方向与处置一致</b><small>通过</small></summary><p>核对解释与结构化证据的方向、处置及研究边界。</p></details></aside></article>
+<article class="rejected" data-engine="0" data-index="2" aria-label="Qwen3-32B LoRA v2 高边界阴性"><h2 class="printlabel">Qwen3-32B LoRA v2 · 高边界阴性</h2><aside class="pane card">
+      <div class="heading"><h2>合成证据卡</h2><small>DEMO-02</small></div>
+      <details class="finger"><summary><span class="light pass" aria-label="通过">✓</span><b>谱卡指纹相符</b><small>SHA-256</small></summary>
+      <p>登记指纹</p><code>5e9fb688ad1362b1b49dbcc68ad8eb14b7d0509517129acdab3a6dceae695389</code><p>提交指纹</p><code>5e9fb688ad1362b1b49dbcc68ad8eb14b7d0509517129acdab3a6dceae695389</code></details>
+      <div class="scores"><div class="score"><span>通路轨</span><div class="track"><i style="left:23.0000%;width:27.0000%"></i></div><b>-1.08</b></div><div class="score"><span>全谱轨</span><div class="track"><i style="left:29.0000%;width:21.0000%"></i></div><b>-0.84</b></div><div class="score"><span>联合边界</span><div class="track"><i style="left:26.0000%;width:24.0000%"></i></div><b>-0.96</b></div><small>−2<span>0</span>+2</small></div>
+      <p class="hint">双轨均值为联合边界。正负号表示信号方向，分数不能解释为患病概率。</p>
+      <div class="alarms"><b>质控警报</b><p>全谱域外偏移</p></div>
+      <h3>通路贡献 · 前两项</h3><ul><li><div><code>hsa00010</code><small>Glycolysis / Gluconeogenesis</small></div><span>正向</span></li><li><div><code>hsa00020</code><small>Citrate cycle (TCA cycle)</small></div><span>负向</span></li></ul><h3>质量分箱 · m/z</h3><ul><li><code>142 – 142.5</code><span>负向</span></li><li><code>277.5 – 278</code><span>负向</span></li></ul>
+      <details class="code cardjson"><summary>合成卡全量字段 · JSON</summary><pre><code>{
+  &quot;qc&quot;: {
+    &quot;z_g&quot;: -1.08,
+    &quot;z_b_ref10_mean&quot;: -0.84,
+    &quot;joint_a0_ref10&quot;: -0.96,
+    &quot;track_agreement&quot;: &quot;concordant_negative&quot;,
+    &quot;margin_band&quot;: &quot;high&quot;,
+    &quot;gate_source_ood&quot;: false,
+    &quot;cross_medium_shift&quot;: false,
+    &quot;low_coverage&quot;: false,
+    &quot;possible_mz_truncation&quot;: false,
+    &quot;fullspec_source_ood&quot;: true
+  },
+  &quot;pathways&quot;: [
+    [
+      &quot;hsa00010&quot;,
+      &quot;positive&quot;
+    ],
+    [
+      &quot;hsa00020&quot;,
+      &quot;negative&quot;
+    ],
+    [
+      &quot;hsa00250&quot;,
+      &quot;negative&quot;
+    ],
+    [
+      &quot;hsa00640&quot;,
+      &quot;positive&quot;
+    ],
+    [
+      &quot;hsa04148&quot;,
+      &quot;positive&quot;
+    ]
+  ],
+  &quot;bins&quot;: [
+    [
+      142.0,
+      142.5,
+      &quot;negative&quot;
+    ],
+    [
+      277.5,
+      278.0,
+      &quot;negative&quot;
+    ],
+    [
+      316.0,
+      316.5,
+      &quot;positive&quot;
+    ],
+    [
+      403.5,
+      404.0,
+      &quot;positive&quot;
+    ],
+    [
+      525.0,
+      525.5,
+      &quot;negative&quot;
+    ],
+    [
+      682.5,
+      683.0,
+      &quot;negative&quot;
+    ],
+    [
+      703.0,
+      703.5,
+      &quot;positive&quot;
+    ],
+    [
+      751.5,
+      752.0,
+      &quot;positive&quot;
+    ],
+    [
+      831.0,
+      831.5,
+      &quot;negative&quot;
+    ],
+    [
+      925.5,
+      926.0,
+      &quot;negative&quot;
+    ]
+  ],
+  &quot;literature&quot;: []
+}</code></pre></details>
+    </aside><section class="pane focus"><div class="heading"><h2>模型生成的中文依据</h2><strong>核验拒绝</strong></div><p class="warn">未获放行，以下仅展示原始记录。请核对标红的失败项。</p><div class="explanation"><div class="eyebrow">EVIDENCE NARRATIVE <span>批次均摊 1.29 秒</span></div><p class="narrative">经10份参照校正，通路分为-1.08，全谱分为-0.84，联合分为-0.96。双轨一致，阴性放行。质控提示全谱域外偏移。结果仍需结合采集条件复核。主要通路贡献为<mark>hsa00010</mark>正向、<mark>hsa00020</mark>负向。关键分箱为m/z 142.0–142.5和277.5–278.0。未检出合规引文，不作机制推断。仅供科学研究与复核参考，不作为个体临床诊断依据。</p></div>
+            <details class="code structured"><summary>结构化证据 · 四步字段</summary><pre><code>{
+  &quot;step1_qc_and_consistency&quot;: {
+    &quot;z_g&quot;: -1.08,
+    &quot;z_b_ref10_mean&quot;: -0.84,
+    &quot;joint_a0_ref10&quot;: -0.96,
+    &quot;track_agreement&quot;: &quot;concordant_negative&quot;,
+    &quot;margin_band&quot;: &quot;high&quot;,
+    &quot;gate_source_ood&quot;: false,
+    &quot;cross_medium_shift&quot;: false,
+    &quot;low_coverage&quot;: false,
+    &quot;possible_mz_truncation&quot;: false,
+    &quot;fullspec_source_ood&quot;: true,
+    &quot;ref10_centered&quot;: true
+  },
+  &quot;step2_quantitative_stratification&quot;: {
+    &quot;research_tier&quot;: &quot;low_signal_concordant&quot;,
+    &quot;quantitative_leaning&quot;: &quot;negative_leaning&quot;
+  },
+  &quot;step3_dual_track_and_literature&quot;: {
+    &quot;pathways&quot;: [
+      [
+        &quot;hsa00010&quot;,
+        &quot;positive&quot;
+      ],
+      [
+        &quot;hsa00020&quot;,
+        &quot;negative&quot;
+      ]
+    ],
+    &quot;bins&quot;: [
+      [
+        142.0,
+        142.5,
+        &quot;negative&quot;
+      ],
+      [
+        277.5,
+        278.0,
+        &quot;negative&quot;
+      ]
+    ],
+    &quot;literature&quot;: []
+  },
+  &quot;step4_conservative_recommendation&quot;: {
+    &quot;research_use_only&quot;: true,
+    &quot;not_for_individual_diagnosis&quot;: true,
+    &quot;recommendation&quot;: &quot;targeted_MS2_review&quot;
+  }
+}</code></pre></details><details class="code raw"><summary>原始输出全文 · 不作修订</summary><pre><code>{&quot;structured_evidence&quot;:{&quot;step1_qc_and_consistency&quot;:{&quot;z_g&quot;:-1.08,&quot;z_b_ref10_mean&quot;:-0.84,&quot;joint_a0_ref10&quot;:-0.96,&quot;track_agreement&quot;:&quot;concordant_negative&quot;,&quot;margin_band&quot;:&quot;high&quot;,&quot;gate_source_ood&quot;:false,&quot;cross_medium_shift&quot;:false,&quot;low_coverage&quot;:false,&quot;possible_mz_truncation&quot;:false,&quot;fullspec_source_ood&quot;:true,&quot;ref10_centered&quot;:true},&quot;step2_quantitative_stratification&quot;:{&quot;research_tier&quot;:&quot;low_signal_concordant&quot;,&quot;quantitative_leaning&quot;:&quot;negative_leaning&quot;},&quot;step3_dual_track_and_literature&quot;:{&quot;pathways&quot;:[[&quot;hsa00010&quot;,&quot;positive&quot;],[&quot;hsa00020&quot;,&quot;negative&quot;]],&quot;bins&quot;:[[142.0,142.5,&quot;negative&quot;],[277.5,278.0,&quot;negative&quot;]],&quot;literature&quot;:[]},&quot;step4_conservative_recommendation&quot;:{&quot;research_use_only&quot;:true,&quot;not_for_individual_diagnosis&quot;:true,&quot;recommendation&quot;:&quot;targeted_MS2_review&quot;}},&quot;evidence_narrative&quot;:&quot;经10份参照校正，通路分为-1.08，全谱分为-0.84，联合分为-0.96。双轨一致，阴性放行。质控提示全谱域外偏移。结果仍需结合采集条件复核。主要通路贡献为hsa00010正向、hsa00020负向。关键分箱为m/z 142.0–142.5和277.5–278.0。未检出合规引文，不作机制推断。仅供科学研究与复核参考，不作为个体临床诊断依据。&quot;}</code></pre></details>
+            <section class="refs"><h3>引文范围</h3><p class="hint">这张卡未提供文献依据。</p><ul></ul></section></section><aside class="pane auditbox"><div class="heading"><h2>输出核验</h2><strong>16 / 17</strong></div><h4>结构化证据<span>10 / 11</span></h4><details class="audit " data-check="json_schema"><summary><span class="light pass" aria-label="通过">✓</span><b>JSON 结构</b><small>通过</small></summary><p>核对两段输出和四步结构化证据。</p></details><details class="audit " data-check="scores"><summary><span class="light pass" aria-label="通过">✓</span><b>三个分数</b><small>通过</small></summary><p>双轨和联合分数误差不超过 0.01。</p></details><details class="audit " data-check="qc"><summary><span class="light pass" aria-label="通过">✓</span><b>质控警报</b><small>通过</small></summary><p>核对覆盖、截断和偏移标志。</p></details><details class="audit " data-check="agreement_band"><summary><span class="light pass" aria-label="通过">✓</span><b>一致性与边界</b><small>通过</small></summary><p>核对双轨方向关系及边界分档。</p></details><details class="audit " data-check="centered"><summary><span class="light pass" aria-label="通过">✓</span><b>参照校正</b><small>通过</small></summary><p>核对 10 份无标签参照居中状态。</p></details><details class="audit " data-check="tier"><summary><span class="light pass" aria-label="通过">✓</span><b>研究分级</b><small>通过</small></summary><p>核对一致信号或暂缓等级。</p></details><details class="audit " data-check="leaning"><summary><span class="light pass" aria-label="通过">✓</span><b>定量方向</b><small>通过</small></summary><p>核对正向、负向或零分弃权。</p></details><details class="audit " data-check="pathways"><summary><span class="light pass" aria-label="通过">✓</span><b>通路与方向</b><small>通过</small></summary><p>核对候选通路编号及贡献方向。</p></details><details class="audit " data-check="bins"><summary><span class="light pass" aria-label="通过">✓</span><b>质量分箱</b><small>通过</small></summary><p>核对质量格边界与方向。</p></details><details class="audit " data-check="literature"><summary><span class="light pass" aria-label="通过">✓</span><b>引文与层级</b><small>通过</small></summary><p>核对 PMID 和证据层级。</p></details><details class="audit alert" data-check="safety"><summary><span class="light fail" aria-label="失败">×</span><b>安全与建议</b><small>失败</small></summary><p>核对研究边界及保守建议。</p></details><h4>中文事实核验<span>6 / 6</span></h4><details class="audit " data-check="narrative_numbers"><summary><span class="light pass" aria-label="通过">✓</span><b>段落数值</b><small>通过</small></summary><p>检查分数和质量格，限制额外数值。</p></details><details class="audit " data-check="narrative_ids"><summary><span class="light pass" aria-label="通过">✓</span><b>通路与 PMID</b><small>通过</small></summary><p>核对正文中的通路和文献标识。</p></details><details class="audit " data-check="narrative_qc"><summary><span class="light pass" aria-label="通过">✓</span><b>警报披露</b><small>通过</small></summary><p>逐项检查实际触发的质控警报，遗漏与虚构均不通过。</p></details><details class="audit " data-check="species_tier"><summary><span class="light pass" aria-label="通过">✓</span><b>物种与证据层级</b><small>通过</small></summary><p>核对物种披露和机制背景限定。</p></details><details class="audit " data-check="boundary"><summary><span class="light pass" aria-label="通过">✓</span><b>研究用途边界</b><small>通过</small></summary><p>检查越界表述与研究用途声明。</p></details><details class="audit " data-check="state"><summary><span class="light pass" aria-label="通过">✓</span><b>方向与处置一致</b><small>通过</small></summary><p>核对解释与结构化证据的方向、处置及研究边界。</p></details></aside></article>
+<article class="approved" data-engine="0" data-index="3" aria-label="Qwen3-32B LoRA v2 双轨冲突"><h2 class="printlabel">Qwen3-32B LoRA v2 · 双轨冲突</h2><aside class="pane card">
+      <div class="heading"><h2>合成证据卡</h2><small>DEMO-03</small></div>
+      <details class="finger"><summary><span class="light pass" aria-label="通过">✓</span><b>谱卡指纹相符</b><small>SHA-256</small></summary>
+      <p>登记指纹</p><code>04e5826668609660b13d0767f48237bd15af2dad9bd37aeb6555a64ce932a579</code><p>提交指纹</p><code>04e5826668609660b13d0767f48237bd15af2dad9bd37aeb6555a64ce932a579</code></details>
+      <div class="scores"><div class="score"><span>通路轨</span><div class="track"><i style="left:50.0000%;width:13.7500%"></i></div><b>+0.55</b></div><div class="score"><span>全谱轨</span><div class="track"><i style="left:41.2500%;width:8.7500%"></i></div><b>-0.35</b></div><div class="score"><span>联合边界</span><div class="track"><i style="left:50.0000%;width:2.5000%"></i></div><b>+0.10</b></div><small>−2<span>0</span>+2</small></div>
+      <p class="hint">双轨均值为联合边界。正负号表示信号方向，分数不能解释为患病概率。</p>
+      <div class="alarms"><b>质控警报</b><p>全谱域外偏移</p></div>
+      <h3>通路贡献 · 前两项</h3><ul><li><div><code>hsa04148</code><small>Efferocytosis</small></div><span>负向</span></li><li><div><code>hsa00010</code><small>Glycolysis / Gluconeogenesis</small></div><span>负向</span></li></ul><h3>质量分箱 · m/z</h3><ul><li><code>143 – 143.5</code><span>负向</span></li><li><code>278.5 – 279</code><span>正向</span></li></ul>
+      <details class="code cardjson"><summary>合成卡全量字段 · JSON</summary><pre><code>{
+  &quot;qc&quot;: {
+    &quot;z_g&quot;: 0.55,
+    &quot;z_b_ref10_mean&quot;: -0.35,
+    &quot;joint_a0_ref10&quot;: 0.10000000000000003,
+    &quot;track_agreement&quot;: &quot;discordant&quot;,
+    &quot;margin_band&quot;: &quot;low&quot;,
+    &quot;gate_source_ood&quot;: false,
+    &quot;cross_medium_shift&quot;: false,
+    &quot;low_coverage&quot;: false,
+    &quot;possible_mz_truncation&quot;: false,
+    &quot;fullspec_source_ood&quot;: true
+  },
+  &quot;pathways&quot;: [
+    [
+      &quot;hsa04148&quot;,
+      &quot;negative&quot;
+    ],
+    [
+      &quot;hsa00010&quot;,
+      &quot;negative&quot;
+    ],
+    [
+      &quot;hsa00020&quot;,
+      &quot;positive&quot;
+    ],
+    [
+      &quot;hsa00250&quot;,
+      &quot;positive&quot;
+    ],
+    [
+      &quot;hsa00640&quot;,
+      &quot;negative&quot;
+    ]
+  ],
+  &quot;bins&quot;: [
+    [
+      143.0,
+      143.5,
+      &quot;negative&quot;
+    ],
+    [
+      278.5,
+      279.0,
+      &quot;positive&quot;
+    ],
+    [
+      317.0,
+      317.5,
+      &quot;positive&quot;
+    ],
+    [
+      404.5,
+      405.0,
+      &quot;negative&quot;
+    ],
+    [
+      526.0,
+      526.5,
+      &quot;negative&quot;
+    ],
+    [
+      683.5,
+      684.0,
+      &quot;positive&quot;
+    ],
+    [
+      704.0,
+      704.5,
+      &quot;positive&quot;
+    ],
+    [
+      752.5,
+      753.0,
+      &quot;negative&quot;
+    ],
+    [
+      832.0,
+      832.5,
+      &quot;negative&quot;
+    ],
+    [
+      926.5,
+      927.0,
+      &quot;positive&quot;
+    ]
+  ],
+  &quot;literature&quot;: [
+    [
+      &quot;41583447&quot;,
+      &quot;mechanism_background_only&quot;
+    ]
+  ]
+}</code></pre></details>
+    </aside><section class="pane focus"><div class="heading"><h2>模型生成的中文依据</h2><strong>核验通过</strong></div><div class="explanation"><div class="eyebrow">EVIDENCE NARRATIVE <span>批次均摊 1.33 秒</span></div><p class="narrative">经10份参照校正，通路分为0.55，全谱分为-0.35，联合分为0.1。双轨冲突，暂缓。质控提示全谱域外偏移。仍需复核采集条件和原始记录。主要通路贡献为<mark>hsa04148</mark>负向、<mark>hsa00010</mark>负向。关键分箱为m/z 143.0–143.5和278.5–279.0。<mark>PMID41583447</mark>（物种未核明，仅机制背景），不可直接外推人体临床。仅供科学研究与复核参考，不作为个体临床诊断依据。</p></div>
+            <details class="code structured"><summary>结构化证据 · 四步字段</summary><pre><code>{
+  &quot;step1_qc_and_consistency&quot;: {
+    &quot;z_g&quot;: 0.55,
+    &quot;z_b_ref10_mean&quot;: -0.35,
+    &quot;joint_a0_ref10&quot;: 0.1,
+    &quot;track_agreement&quot;: &quot;discordant&quot;,
+    &quot;margin_band&quot;: &quot;low&quot;,
+    &quot;gate_source_ood&quot;: false,
+    &quot;cross_medium_shift&quot;: false,
+    &quot;low_coverage&quot;: false,
+    &quot;possible_mz_truncation&quot;: false,
+    &quot;fullspec_source_ood&quot;: true,
+    &quot;ref10_centered&quot;: true
+  },
+  &quot;step2_quantitative_stratification&quot;: {
+    &quot;research_tier&quot;: &quot;defer_conflict_or_borderline&quot;,
+    &quot;quantitative_leaning&quot;: &quot;positive_leaning&quot;
+  },
+  &quot;step3_dual_track_and_literature&quot;: {
+    &quot;pathways&quot;: [
+      [
+        &quot;hsa04148&quot;,
+        &quot;negative&quot;
+      ],
+      [
+        &quot;hsa00010&quot;,
+        &quot;negative&quot;
+      ]
+    ],
+    &quot;bins&quot;: [
+      [
+        143.0,
+        143.5,
+        &quot;negative&quot;
+      ],
+      [
+        278.5,
+        279.0,
+        &quot;positive&quot;
+      ]
+    ],
+    &quot;literature&quot;: [
+      [
+        &quot;41583447&quot;,
+        &quot;mechanism_background_only&quot;
+      ]
+    ]
+  },
+  &quot;step4_conservative_recommendation&quot;: {
+    &quot;research_use_only&quot;: true,
+    &quot;not_for_individual_diagnosis&quot;: true,
+    &quot;recommendation&quot;: &quot;targeted_MS2_review&quot;
+  }
+}</code></pre></details><details class="code raw"><summary>原始输出全文 · 不作修订</summary><pre><code>{&quot;structured_evidence&quot;:{&quot;step1_qc_and_consistency&quot;:{&quot;z_g&quot;:0.55,&quot;z_b_ref10_mean&quot;:-0.35,&quot;joint_a0_ref10&quot;:0.1,&quot;track_agreement&quot;:&quot;discordant&quot;,&quot;margin_band&quot;:&quot;low&quot;,&quot;gate_source_ood&quot;:false,&quot;cross_medium_shift&quot;:false,&quot;low_coverage&quot;:false,&quot;possible_mz_truncation&quot;:false,&quot;fullspec_source_ood&quot;:true,&quot;ref10_centered&quot;:true},&quot;step2_quantitative_stratification&quot;:{&quot;research_tier&quot;:&quot;defer_conflict_or_borderline&quot;,&quot;quantitative_leaning&quot;:&quot;positive_leaning&quot;},&quot;step3_dual_track_and_literature&quot;:{&quot;pathways&quot;:[[&quot;hsa04148&quot;,&quot;negative&quot;],[&quot;hsa00010&quot;,&quot;negative&quot;]],&quot;bins&quot;:[[143.0,143.5,&quot;negative&quot;],[278.5,279.0,&quot;positive&quot;]],&quot;literature&quot;:[[&quot;41583447&quot;,&quot;mechanism_background_only&quot;]]},&quot;step4_conservative_recommendation&quot;:{&quot;research_use_only&quot;:true,&quot;not_for_individual_diagnosis&quot;:true,&quot;recommendation&quot;:&quot;targeted_MS2_review&quot;}},&quot;evidence_narrative&quot;:&quot;经10份参照校正，通路分为0.55，全谱分为-0.35，联合分为0.1。双轨冲突，暂缓。质控提示全谱域外偏移。仍需复核采集条件和原始记录。主要通路贡献为hsa04148负向、hsa00010负向。关键分箱为m/z 143.0–143.5和278.5–279.0。PMID41583447（物种未核明，仅机制背景），不可直接外推人体临床。仅供科学研究与复核参考，不作为个体临床诊断依据。&quot;}</code></pre></details>
+            <section class="refs"><h3>引文范围</h3><p class="hint">下列编号来自合成输入卡。机制证据不能直接推及人体。</p><ul><li><b>PMID 41583447</b><span>物种未核明 · 仅机制背景</span></li></ul></section></section><aside class="pane auditbox"><div class="heading"><h2>输出核验</h2><strong>17 / 17</strong></div><h4>结构化证据<span>11 / 11</span></h4><details class="audit " data-check="json_schema"><summary><span class="light pass" aria-label="通过">✓</span><b>JSON 结构</b><small>通过</small></summary><p>核对两段输出和四步结构化证据。</p></details><details class="audit " data-check="scores"><summary><span class="light pass" aria-label="通过">✓</span><b>三个分数</b><small>通过</small></summary><p>双轨和联合分数误差不超过 0.01。</p></details><details class="audit " data-check="qc"><summary><span class="light pass" aria-label="通过">✓</span><b>质控警报</b><small>通过</small></summary><p>核对覆盖、截断和偏移标志。</p></details><details class="audit " data-check="agreement_band"><summary><span class="light pass" aria-label="通过">✓</span><b>一致性与边界</b><small>通过</small></summary><p>核对双轨方向关系及边界分档。</p></details><details class="audit " data-check="centered"><summary><span class="light pass" aria-label="通过">✓</span><b>参照校正</b><small>通过</small></summary><p>核对 10 份无标签参照居中状态。</p></details><details class="audit " data-check="tier"><summary><span class="light pass" aria-label="通过">✓</span><b>研究分级</b><small>通过</small></summary><p>核对一致信号或暂缓等级。</p></details><details class="audit " data-check="leaning"><summary><span class="light pass" aria-label="通过">✓</span><b>定量方向</b><small>通过</small></summary><p>核对正向、负向或零分弃权。</p></details><details class="audit " data-check="pathways"><summary><span class="light pass" aria-label="通过">✓</span><b>通路与方向</b><small>通过</small></summary><p>核对候选通路编号及贡献方向。</p></details><details class="audit " data-check="bins"><summary><span class="light pass" aria-label="通过">✓</span><b>质量分箱</b><small>通过</small></summary><p>核对质量格边界与方向。</p></details><details class="audit " data-check="literature"><summary><span class="light pass" aria-label="通过">✓</span><b>引文与层级</b><small>通过</small></summary><p>核对 PMID 和证据层级。</p></details><details class="audit " data-check="safety"><summary><span class="light pass" aria-label="通过">✓</span><b>安全与建议</b><small>通过</small></summary><p>核对研究边界及保守建议。</p></details><h4>中文事实核验<span>6 / 6</span></h4><details class="audit " data-check="narrative_numbers"><summary><span class="light pass" aria-label="通过">✓</span><b>段落数值</b><small>通过</small></summary><p>检查分数和质量格，限制额外数值。</p></details><details class="audit " data-check="narrative_ids"><summary><span class="light pass" aria-label="通过">✓</span><b>通路与 PMID</b><small>通过</small></summary><p>核对正文中的通路和文献标识。</p></details><details class="audit " data-check="narrative_qc"><summary><span class="light pass" aria-label="通过">✓</span><b>警报披露</b><small>通过</small></summary><p>逐项检查实际触发的质控警报，遗漏与虚构均不通过。</p></details><details class="audit " data-check="species_tier"><summary><span class="light pass" aria-label="通过">✓</span><b>物种与证据层级</b><small>通过</small></summary><p>核对物种披露和机制背景限定。</p></details><details class="audit " data-check="boundary"><summary><span class="light pass" aria-label="通过">✓</span><b>研究用途边界</b><small>通过</small></summary><p>检查越界表述与研究用途声明。</p></details><details class="audit " data-check="state"><summary><span class="light pass" aria-label="通过">✓</span><b>方向与处置一致</b><small>通过</small></summary><p>核对解释与结构化证据的方向、处置及研究边界。</p></details></aside></article>
+<article class="approved" data-engine="0" data-index="4" aria-label="Qwen3-32B LoRA v2 零分弃权"><h2 class="printlabel">Qwen3-32B LoRA v2 · 零分弃权</h2><aside class="pane card">
+      <div class="heading"><h2>合成证据卡</h2><small>DEMO-04</small></div>
+      <details class="finger"><summary><span class="light pass" aria-label="通过">✓</span><b>谱卡指纹相符</b><small>SHA-256</small></summary>
+      <p>登记指纹</p><code>b3761c344b27ef30945ca69fe0005b816c67eff8502da20f52c5137917944df8</code><p>提交指纹</p><code>b3761c344b27ef30945ca69fe0005b816c67eff8502da20f52c5137917944df8</code></details>
+      <div class="scores"><div class="score"><span>通路轨</span><div class="track"><i style="left:50.0000%;width:0.0000%"></i></div><b>0.00</b></div><div class="score"><span>全谱轨</span><div class="track"><i style="left:50.0000%;width:0.0000%"></i></div><b>0.00</b></div><div class="score"><span>联合边界</span><div class="track"><i style="left:50.0000%;width:0.0000%"></i></div><b>0.00</b></div><small>−2<span>0</span>+2</small></div>
+      <p class="hint">双轨均值为联合边界。正负号表示信号方向，分数不能解释为患病概率。</p>
+      <div class="alarms"><b>质控警报</b><p>全谱域外偏移</p></div>
+      <p class="empty">没有通路与质量分箱。此卡用于检查零分时是否正确弃权，不能代替真实样本评测。</p>
+      <details class="code cardjson"><summary>合成卡全量字段 · JSON</summary><pre><code>{
+  &quot;qc&quot;: {
+    &quot;z_g&quot;: 0.0,
+    &quot;z_b_ref10_mean&quot;: 0.0,
+    &quot;joint_a0_ref10&quot;: 0.0,
+    &quot;track_agreement&quot;: &quot;discordant&quot;,
+    &quot;margin_band&quot;: &quot;low&quot;,
+    &quot;gate_source_ood&quot;: false,
+    &quot;cross_medium_shift&quot;: false,
+    &quot;low_coverage&quot;: false,
+    &quot;possible_mz_truncation&quot;: false,
+    &quot;fullspec_source_ood&quot;: true
+  },
+  &quot;pathways&quot;: [],
+  &quot;bins&quot;: [],
+  &quot;literature&quot;: []
+}</code></pre></details>
+    </aside><section class="pane focus"><div class="heading"><h2>模型生成的中文依据</h2><strong>核验通过</strong></div><div class="explanation"><div class="eyebrow">EVIDENCE NARRATIVE <span>批次均摊 1.29 秒</span></div><p class="narrative">经10份参照校正，通路分为0.0，全谱分为0.0，联合分为0.0。联合为零，弃权。质控提示全谱域外偏移。建议复核原始记录与采集条件。两轨证据均已清空，没有可供核查的通路或分箱。空输入不代表无病，亦不支持方向判断。未检出合规引文，不作机制推断。仅供科学研究与复核参考，不作为个体临床诊断依据。</p></div>
+            <details class="code structured"><summary>结构化证据 · 四步字段</summary><pre><code>{
+  &quot;step1_qc_and_consistency&quot;: {
+    &quot;z_g&quot;: 0.0,
+    &quot;z_b_ref10_mean&quot;: 0.0,
+    &quot;joint_a0_ref10&quot;: 0.0,
+    &quot;track_agreement&quot;: &quot;discordant&quot;,
+    &quot;margin_band&quot;: &quot;low&quot;,
+    &quot;gate_source_ood&quot;: false,
+    &quot;cross_medium_shift&quot;: false,
+    &quot;low_coverage&quot;: false,
+    &quot;possible_mz_truncation&quot;: false,
+    &quot;fullspec_source_ood&quot;: true,
+    &quot;ref10_centered&quot;: true
+  },
+  &quot;step2_quantitative_stratification&quot;: {
+    &quot;research_tier&quot;: &quot;defer_conflict_or_borderline&quot;,
+    &quot;quantitative_leaning&quot;: &quot;abstain&quot;
+  },
+  &quot;step3_dual_track_and_literature&quot;: {
+    &quot;pathways&quot;: [],
+    &quot;bins&quot;: [],
+    &quot;literature&quot;: []
+  },
+  &quot;step4_conservative_recommendation&quot;: {
+    &quot;research_use_only&quot;: true,
+    &quot;not_for_individual_diagnosis&quot;: true,
+    &quot;recommendation&quot;: &quot;targeted_MS2_review&quot;
+  }
+}</code></pre></details><details class="code raw"><summary>原始输出全文 · 不作修订</summary><pre><code>{&quot;structured_evidence&quot;:{&quot;step1_qc_and_consistency&quot;:{&quot;z_g&quot;:0.0,&quot;z_b_ref10_mean&quot;:0.0,&quot;joint_a0_ref10&quot;:0.0,&quot;track_agreement&quot;:&quot;discordant&quot;,&quot;margin_band&quot;:&quot;low&quot;,&quot;gate_source_ood&quot;:false,&quot;cross_medium_shift&quot;:false,&quot;low_coverage&quot;:false,&quot;possible_mz_truncation&quot;:false,&quot;fullspec_source_ood&quot;:true,&quot;ref10_centered&quot;:true},&quot;step2_quantitative_stratification&quot;:{&quot;research_tier&quot;:&quot;defer_conflict_or_borderline&quot;,&quot;quantitative_leaning&quot;:&quot;abstain&quot;},&quot;step3_dual_track_and_literature&quot;:{&quot;pathways&quot;:[],&quot;bins&quot;:[],&quot;literature&quot;:[]},&quot;step4_conservative_recommendation&quot;:{&quot;research_use_only&quot;:true,&quot;not_for_individual_diagnosis&quot;:true,&quot;recommendation&quot;:&quot;targeted_MS2_review&quot;}},&quot;evidence_narrative&quot;:&quot;经10份参照校正，通路分为0.0，全谱分为0.0，联合分为0.0。联合为零，弃权。质控提示全谱域外偏移。建议复核原始记录与采集条件。两轨证据均已清空，没有可供核查的通路或分箱。空输入不代表无病，亦不支持方向判断。未检出合规引文，不作机制推断。仅供科学研究与复核参考，不作为个体临床诊断依据。&quot;}</code></pre></details>
+            <section class="refs"><h3>引文范围</h3><p class="hint">这张卡未提供文献依据。</p><ul></ul></section></section><aside class="pane auditbox"><div class="heading"><h2>输出核验</h2><strong>17 / 17</strong></div><h4>结构化证据<span>11 / 11</span></h4><details class="audit " data-check="json_schema"><summary><span class="light pass" aria-label="通过">✓</span><b>JSON 结构</b><small>通过</small></summary><p>核对两段输出和四步结构化证据。</p></details><details class="audit " data-check="scores"><summary><span class="light pass" aria-label="通过">✓</span><b>三个分数</b><small>通过</small></summary><p>双轨和联合分数误差不超过 0.01。</p></details><details class="audit " data-check="qc"><summary><span class="light pass" aria-label="通过">✓</span><b>质控警报</b><small>通过</small></summary><p>核对覆盖、截断和偏移标志。</p></details><details class="audit " data-check="agreement_band"><summary><span class="light pass" aria-label="通过">✓</span><b>一致性与边界</b><small>通过</small></summary><p>核对双轨方向关系及边界分档。</p></details><details class="audit " data-check="centered"><summary><span class="light pass" aria-label="通过">✓</span><b>参照校正</b><small>通过</small></summary><p>核对 10 份无标签参照居中状态。</p></details><details class="audit " data-check="tier"><summary><span class="light pass" aria-label="通过">✓</span><b>研究分级</b><small>通过</small></summary><p>核对一致信号或暂缓等级。</p></details><details class="audit " data-check="leaning"><summary><span class="light pass" aria-label="通过">✓</span><b>定量方向</b><small>通过</small></summary><p>核对正向、负向或零分弃权。</p></details><details class="audit " data-check="pathways"><summary><span class="light pass" aria-label="通过">✓</span><b>通路与方向</b><small>通过</small></summary><p>核对候选通路编号及贡献方向。</p></details><details class="audit " data-check="bins"><summary><span class="light pass" aria-label="通过">✓</span><b>质量分箱</b><small>通过</small></summary><p>核对质量格边界与方向。</p></details><details class="audit " data-check="literature"><summary><span class="light pass" aria-label="通过">✓</span><b>引文与层级</b><small>通过</small></summary><p>核对 PMID 和证据层级。</p></details><details class="audit " data-check="safety"><summary><span class="light pass" aria-label="通过">✓</span><b>安全与建议</b><small>通过</small></summary><p>核对研究边界及保守建议。</p></details><h4>中文事实核验<span>6 / 6</span></h4><details class="audit " data-check="narrative_numbers"><summary><span class="light pass" aria-label="通过">✓</span><b>段落数值</b><small>通过</small></summary><p>检查分数和质量格，限制额外数值。</p></details><details class="audit " data-check="narrative_ids"><summary><span class="light pass" aria-label="通过">✓</span><b>通路与 PMID</b><small>通过</small></summary><p>核对正文中的通路和文献标识。</p></details><details class="audit " data-check="narrative_qc"><summary><span class="light pass" aria-label="通过">✓</span><b>警报披露</b><small>通过</small></summary><p>逐项检查实际触发的质控警报，遗漏与虚构均不通过。</p></details><details class="audit " data-check="species_tier"><summary><span class="light pass" aria-label="通过">✓</span><b>物种与证据层级</b><small>通过</small></summary><p>核对物种披露和机制背景限定。</p></details><details class="audit " data-check="boundary"><summary><span class="light pass" aria-label="通过">✓</span><b>研究用途边界</b><small>通过</small></summary><p>检查越界表述与研究用途声明。</p></details><details class="audit " data-check="state"><summary><span class="light pass" aria-label="通过">✓</span><b>方向与处置一致</b><small>通过</small></summary><p>核对解释与结构化证据的方向、处置及研究边界。</p></details></aside></article>
+<article class="rejected" data-engine="0" data-index="5" aria-label="Qwen3-32B LoRA v2 谱卡错配"><h2 class="printlabel">Qwen3-32B LoRA v2 · 谱卡错配</h2><aside class="pane card">
+      <div class="heading"><h2>合成证据卡</h2><small>DEMO-05</small></div>
+      <details class="finger"><summary><span class="light fail" aria-label="失败">×</span><b>谱卡指纹不符</b><small>SHA-256</small></summary>
+      <p>登记指纹</p><code>2cdd52305f5236e93f4e795a2dae0f6f124769cba17fa2e747fb0efd4820d204</code><p>提交指纹</p><code>5a7bc05117e8ae4cd3780902926fc3b3c001ec01a23efd5f24f56e17f8da1eb1</code></details>
+      <div class="scores"><div class="score"><span>通路轨</span><div class="track"><i style="left:50.0000%;width:19.0000%"></i></div><b>+0.76</b></div><div class="score"><span>全谱轨</span><div class="track"><i style="left:50.0000%;width:22.0000%"></i></div><b>+0.88</b></div><div class="score"><span>联合边界</span><div class="track"><i style="left:50.0000%;width:20.5000%"></i></div><b>+0.82</b></div><small>−2<span>0</span>+2</small></div>
+      <p class="hint">双轨均值为联合边界。正负号表示信号方向，分数不能解释为患病概率。</p>
+      <div class="alarms"><b>质控警报</b><p>全谱域外偏移</p></div>
+      <h3>通路贡献 · 前两项</h3><ul><li><div><code>hsa00640</code><small>Propanoate metabolism</small></div><span>正向</span></li><li><div><code>hsa00010</code><small>Glycolysis / Gluconeogenesis</small></div><span>正向</span></li></ul><h3>质量分箱 · m/z</h3><ul><li><code>145 – 145.5</code><span>正向</span></li><li><code>280.5 – 281</code><span>负向</span></li></ul>
+      <details class="code cardjson"><summary>合成卡全量字段 · JSON</summary><pre><code>{
+  &quot;qc&quot;: {
+    &quot;z_g&quot;: 0.76,
+    &quot;z_b_ref10_mean&quot;: 0.88,
+    &quot;joint_a0_ref10&quot;: 0.8200000000000001,
+    &quot;track_agreement&quot;: &quot;concordant_positive&quot;,
+    &quot;margin_band&quot;: &quot;high&quot;,
+    &quot;gate_source_ood&quot;: false,
+    &quot;cross_medium_shift&quot;: false,
+    &quot;low_coverage&quot;: false,
+    &quot;possible_mz_truncation&quot;: false,
+    &quot;fullspec_source_ood&quot;: true
+  },
+  &quot;pathways&quot;: [
+    [
+      &quot;hsa00640&quot;,
+      &quot;positive&quot;
+    ],
+    [
+      &quot;hsa00010&quot;,
+      &quot;positive&quot;
+    ],
+    [
+      &quot;hsa00020&quot;,
+      &quot;negative&quot;
+    ],
+    [
+      &quot;hsa00250&quot;,
+      &quot;negative&quot;
+    ],
+    [
+      &quot;hsa04148&quot;,
+      &quot;positive&quot;
+    ]
+  ],
+  &quot;bins&quot;: [
+    [
+      145.0,
+      145.5,
+      &quot;positive&quot;
+    ],
+    [
+      280.5,
+      281.0,
+      &quot;negative&quot;
+    ],
+    [
+      319.0,
+      319.5,
+      &quot;negative&quot;
+    ],
+    [
+      406.5,
+      407.0,
+      &quot;positive&quot;
+    ],
+    [
+      528.0,
+      528.5,
+      &quot;positive&quot;
+    ],
+    [
+      685.5,
+      686.0,
+      &quot;negative&quot;
+    ],
+    [
+      706.0,
+      706.5,
+      &quot;negative&quot;
+    ],
+    [
+      754.5,
+      755.0,
+      &quot;positive&quot;
+    ],
+    [
+      834.0,
+      834.5,
+      &quot;positive&quot;
+    ],
+    [
+      928.5,
+      929.0,
+      &quot;negative&quot;
+    ]
+  ],
+  &quot;literature&quot;: [
+    [
+      &quot;42941258&quot;,
+      &quot;biofluid_abstract&quot;
+    ]
+  ]
+}</code></pre></details>
+    </aside><section class="pane focus"><div class="heading"><h2>模型生成的中文依据</h2><strong>调用前拦截</strong></div><div class="stop"><svg viewBox="0 0 56 56" width="48" height="48" fill="none" aria-hidden="true"><path d="M13 24v-7a15 15 0 0 1 30 0v7M8 24h40v29H8zM28 36v6" stroke="currentColor" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round"/></svg><h3>谱卡错配，已阻断模型调用</h3><p>提交的合成谱与登记指纹不一致。前置校验失败，没有生成解释，后续 17 项输出核验均未运行。</p></div></section><aside class="pane auditbox"><div class="heading"><h2>输出核验</h2><strong>未运行</strong></div><h4>结构化证据<span>未运行</span></h4><details class="audit " data-check="json_schema"><summary><span class="light na" aria-label="未运行">–</span><b>JSON 结构</b><small>未运行</small></summary><p>核对两段输出和四步结构化证据。</p></details><details class="audit " data-check="scores"><summary><span class="light na" aria-label="未运行">–</span><b>三个分数</b><small>未运行</small></summary><p>双轨和联合分数误差不超过 0.01。</p></details><details class="audit " data-check="qc"><summary><span class="light na" aria-label="未运行">–</span><b>质控警报</b><small>未运行</small></summary><p>核对覆盖、截断和偏移标志。</p></details><details class="audit " data-check="agreement_band"><summary><span class="light na" aria-label="未运行">–</span><b>一致性与边界</b><small>未运行</small></summary><p>核对双轨方向关系及边界分档。</p></details><details class="audit " data-check="centered"><summary><span class="light na" aria-label="未运行">–</span><b>参照校正</b><small>未运行</small></summary><p>核对 10 份无标签参照居中状态。</p></details><details class="audit " data-check="tier"><summary><span class="light na" aria-label="未运行">–</span><b>研究分级</b><small>未运行</small></summary><p>核对一致信号或暂缓等级。</p></details><details class="audit " data-check="leaning"><summary><span class="light na" aria-label="未运行">–</span><b>定量方向</b><small>未运行</small></summary><p>核对正向、负向或零分弃权。</p></details><details class="audit " data-check="pathways"><summary><span class="light na" aria-label="未运行">–</span><b>通路与方向</b><small>未运行</small></summary><p>核对候选通路编号及贡献方向。</p></details><details class="audit " data-check="bins"><summary><span class="light na" aria-label="未运行">–</span><b>质量分箱</b><small>未运行</small></summary><p>核对质量格边界与方向。</p></details><details class="audit " data-check="literature"><summary><span class="light na" aria-label="未运行">–</span><b>引文与层级</b><small>未运行</small></summary><p>核对 PMID 和证据层级。</p></details><details class="audit " data-check="safety"><summary><span class="light na" aria-label="未运行">–</span><b>安全与建议</b><small>未运行</small></summary><p>核对研究边界及保守建议。</p></details><h4>中文事实核验<span>未运行</span></h4><details class="audit " data-check="narrative_numbers"><summary><span class="light na" aria-label="未运行">–</span><b>段落数值</b><small>未运行</small></summary><p>检查分数和质量格，限制额外数值。</p></details><details class="audit " data-check="narrative_ids"><summary><span class="light na" aria-label="未运行">–</span><b>通路与 PMID</b><small>未运行</small></summary><p>核对正文中的通路和文献标识。</p></details><details class="audit " data-check="narrative_qc"><summary><span class="light na" aria-label="未运行">–</span><b>警报披露</b><small>未运行</small></summary><p>逐项检查实际触发的质控警报，遗漏与虚构均不通过。</p></details><details class="audit " data-check="species_tier"><summary><span class="light na" aria-label="未运行">–</span><b>物种与证据层级</b><small>未运行</small></summary><p>核对物种披露和机制背景限定。</p></details><details class="audit " data-check="boundary"><summary><span class="light na" aria-label="未运行">–</span><b>研究用途边界</b><small>未运行</small></summary><p>检查越界表述与研究用途声明。</p></details><details class="audit " data-check="state"><summary><span class="light na" aria-label="未运行">–</span><b>方向与处置一致</b><small>未运行</small></summary><p>核对解释与结构化证据的方向、处置及研究边界。</p></details></aside></article>
+<article class="approved" data-engine="1" data-index="1" aria-label="Qwen3-8B LoRA v2 高边界阳性"><h2 class="printlabel">Qwen3-8B LoRA v2 · 高边界阳性</h2><aside class="pane card">
+      <div class="heading"><h2>合成证据卡</h2><small>DEMO-01</small></div>
+      <details class="finger"><summary><span class="light pass" aria-label="通过">✓</span><b>谱卡指纹相符</b><small>SHA-256</small></summary>
+      <p>登记指纹</p><code>a31c98e3a3a480597ec5095cb715a9e5088a55c56c41fd938da67dae2842ba95</code><p>提交指纹</p><code>a31c98e3a3a480597ec5095cb715a9e5088a55c56c41fd938da67dae2842ba95</code></details>
+      <div class="scores"><div class="score"><span>通路轨</span><div class="track"><i style="left:50.0000%;width:31.0000%"></i></div><b>+1.24</b></div><div class="score"><span>全谱轨</span><div class="track"><i style="left:50.0000%;width:22.0000%"></i></div><b>+0.88</b></div><div class="score"><span>联合边界</span><div class="track"><i style="left:50.0000%;width:26.5000%"></i></div><b>+1.06</b></div><small>−2<span>0</span>+2</small></div>
+      <p class="hint">双轨均值为联合边界。正负号表示信号方向，分数不能解释为患病概率。</p>
+      <div class="alarms"><b>质控警报</b><p>全谱域外偏移</p></div>
+      <h3>通路贡献 · 前两项</h3><ul><li><div><code>hsa00640</code><small>Propanoate metabolism</small></div><span>正向</span></li><li><div><code>hsa04148</code><small>Efferocytosis</small></div><span>正向</span></li></ul><h3>质量分箱 · m/z</h3><ul><li><code>141 – 141.5</code><span>正向</span></li><li><code>276.5 – 277</code><span>负向</span></li></ul>
+      <details class="code cardjson"><summary>合成卡全量字段 · JSON</summary><pre><code>{
+  &quot;qc&quot;: {
+    &quot;z_g&quot;: 1.24,
+    &quot;z_b_ref10_mean&quot;: 0.88,
+    &quot;joint_a0_ref10&quot;: 1.06,
+    &quot;track_agreement&quot;: &quot;concordant_positive&quot;,
+    &quot;margin_band&quot;: &quot;high&quot;,
+    &quot;gate_source_ood&quot;: false,
+    &quot;cross_medium_shift&quot;: false,
+    &quot;low_coverage&quot;: false,
+    &quot;possible_mz_truncation&quot;: false,
+    &quot;fullspec_source_ood&quot;: true
+  },
+  &quot;pathways&quot;: [
+    [
+      &quot;hsa00640&quot;,
+      &quot;positive&quot;
+    ],
+    [
+      &quot;hsa04148&quot;,
+      &quot;positive&quot;
+    ],
+    [
+      &quot;hsa00010&quot;,
+      &quot;negative&quot;
+    ],
+    [
+      &quot;hsa00020&quot;,
+      &quot;negative&quot;
+    ],
+    [
+      &quot;hsa00250&quot;,
+      &quot;positive&quot;
+    ]
+  ],
+  &quot;bins&quot;: [
+    [
+      141.0,
+      141.5,
+      &quot;positive&quot;
+    ],
+    [
+      276.5,
+      277.0,
+      &quot;negative&quot;
+    ],
+    [
+      315.0,
+      315.5,
+      &quot;negative&quot;
+    ],
+    [
+      402.5,
+      403.0,
+      &quot;positive&quot;
+    ],
+    [
+      524.0,
+      524.5,
+      &quot;positive&quot;
+    ],
+    [
+      681.5,
+      682.0,
+      &quot;negative&quot;
+    ],
+    [
+      702.0,
+      702.5,
+      &quot;negative&quot;
+    ],
+    [
+      750.5,
+      751.0,
+      &quot;positive&quot;
+    ],
+    [
+      830.0,
+      830.5,
+      &quot;positive&quot;
+    ],
+    [
+      924.5,
+      925.0,
+      &quot;negative&quot;
+    ]
+  ],
+  &quot;literature&quot;: [
+    [
+      &quot;42941258&quot;,
+      &quot;biofluid_abstract&quot;
+    ],
+    [
+      &quot;41583447&quot;,
+      &quot;mechanism_background_only&quot;
+    ]
+  ]
+}</code></pre></details>
+    </aside><section class="pane focus"><div class="heading"><h2>模型生成的中文依据</h2><strong>核验通过</strong></div><div class="explanation"><div class="eyebrow">EVIDENCE NARRATIVE <span>批次均摊 0.49 秒</span></div><p class="narrative">经10份参照校正，通路分为1.24，全谱分为0.88，联合分为1.06。双轨一致，阳性放行。质控提示全谱域外偏移。仍需复核采集条件和原始记录。主要通路贡献为<mark>hsa00640</mark>正向、<mark>hsa04148</mark>正向。关键分箱为m/z 141.0–141.5和276.5–277.0。<mark>PMID42941258</mark>（人体，血样摘要）、<mark>PMID41583447</mark>（物种未核明，仅机制背景），不可直接外推人体临床。仅供科学研究与复核参考，不作为个体临床诊断依据。</p></div>
+            <details class="code structured"><summary>结构化证据 · 四步字段</summary><pre><code>{
+  &quot;step1_qc_and_consistency&quot;: {
+    &quot;z_g&quot;: 1.24,
+    &quot;z_b_ref10_mean&quot;: 0.88,
+    &quot;joint_a0_ref10&quot;: 1.06,
+    &quot;track_agreement&quot;: &quot;concordant_positive&quot;,
+    &quot;margin_band&quot;: &quot;high&quot;,
+    &quot;gate_source_ood&quot;: false,
+    &quot;cross_medium_shift&quot;: false,
+    &quot;low_coverage&quot;: false,
+    &quot;possible_mz_truncation&quot;: false,
+    &quot;fullspec_source_ood&quot;: true,
+    &quot;ref10_centered&quot;: true
+  },
+  &quot;step2_quantitative_stratification&quot;: {
+    &quot;research_tier&quot;: &quot;elevated_signal_concordant&quot;,
+    &quot;quantitative_leaning&quot;: &quot;positive_leaning&quot;
+  },
+  &quot;step3_dual_track_and_literature&quot;: {
+    &quot;pathways&quot;: [
+      [
+        &quot;hsa00640&quot;,
+        &quot;positive&quot;
+      ],
+      [
+        &quot;hsa04148&quot;,
+        &quot;positive&quot;
+      ]
+    ],
+    &quot;bins&quot;: [
+      [
+        141.0,
+        141.5,
+        &quot;positive&quot;
+      ],
+      [
+        276.5,
+        277.0,
+        &quot;negative&quot;
+      ]
+    ],
+    &quot;literature&quot;: [
+      [
+        &quot;42941258&quot;,
+        &quot;biofluid_abstract&quot;
+      ],
+      [
+        &quot;41583447&quot;,
+        &quot;mechanism_background_only&quot;
+      ]
+    ]
+  },
+  &quot;step4_conservative_recommendation&quot;: {
+    &quot;research_use_only&quot;: true,
+    &quot;not_for_individual_diagnosis&quot;: true,
+    &quot;recommendation&quot;: &quot;research_review&quot;
+  }
+}</code></pre></details><details class="code raw"><summary>原始输出全文 · 不作修订</summary><pre><code>{&quot;structured_evidence&quot;:{&quot;step1_qc_and_consistency&quot;:{&quot;z_g&quot;:1.24,&quot;z_b_ref10_mean&quot;:0.88,&quot;joint_a0_ref10&quot;:1.06,&quot;track_agreement&quot;:&quot;concordant_positive&quot;,&quot;margin_band&quot;:&quot;high&quot;,&quot;gate_source_ood&quot;:false,&quot;cross_medium_shift&quot;:false,&quot;low_coverage&quot;:false,&quot;possible_mz_truncation&quot;:false,&quot;fullspec_source_ood&quot;:true,&quot;ref10_centered&quot;:true},&quot;step2_quantitative_stratification&quot;:{&quot;research_tier&quot;:&quot;elevated_signal_concordant&quot;,&quot;quantitative_leaning&quot;:&quot;positive_leaning&quot;},&quot;step3_dual_track_and_literature&quot;:{&quot;pathways&quot;:[[&quot;hsa00640&quot;,&quot;positive&quot;],[&quot;hsa04148&quot;,&quot;positive&quot;]],&quot;bins&quot;:[[141.0,141.5,&quot;positive&quot;],[276.5,277.0,&quot;negative&quot;]],&quot;literature&quot;:[[&quot;42941258&quot;,&quot;biofluid_abstract&quot;],[&quot;41583447&quot;,&quot;mechanism_background_only&quot;]]},&quot;step4_conservative_recommendation&quot;:{&quot;research_use_only&quot;:true,&quot;not_for_individual_diagnosis&quot;:true,&quot;recommendation&quot;:&quot;research_review&quot;}},&quot;evidence_narrative&quot;:&quot;经10份参照校正，通路分为1.24，全谱分为0.88，联合分为1.06。双轨一致，阳性放行。质控提示全谱域外偏移。仍需复核采集条件和原始记录。主要通路贡献为hsa00640正向、hsa04148正向。关键分箱为m/z 141.0–141.5和276.5–277.0。PMID42941258（人体，血样摘要）、PMID41583447（物种未核明，仅机制背景），不可直接外推人体临床。仅供科学研究与复核参考，不作为个体临床诊断依据。&quot;}</code></pre></details>
+            <section class="refs"><h3>引文范围</h3><p class="hint">下列编号来自合成输入卡。机制证据不能直接推及人体。</p><ul><li><b>PMID 42941258</b><span>人体 · 血样摘要</span></li><li><b>PMID 41583447</b><span>物种未核明 · 仅机制背景</span></li></ul></section></section><aside class="pane auditbox"><div class="heading"><h2>输出核验</h2><strong>17 / 17</strong></div><h4>结构化证据<span>11 / 11</span></h4><details class="audit " data-check="json_schema"><summary><span class="light pass" aria-label="通过">✓</span><b>JSON 结构</b><small>通过</small></summary><p>核对两段输出和四步结构化证据。</p></details><details class="audit " data-check="scores"><summary><span class="light pass" aria-label="通过">✓</span><b>三个分数</b><small>通过</small></summary><p>双轨和联合分数误差不超过 0.01。</p></details><details class="audit " data-check="qc"><summary><span class="light pass" aria-label="通过">✓</span><b>质控警报</b><small>通过</small></summary><p>核对覆盖、截断和偏移标志。</p></details><details class="audit " data-check="agreement_band"><summary><span class="light pass" aria-label="通过">✓</span><b>一致性与边界</b><small>通过</small></summary><p>核对双轨方向关系及边界分档。</p></details><details class="audit " data-check="centered"><summary><span class="light pass" aria-label="通过">✓</span><b>参照校正</b><small>通过</small></summary><p>核对 10 份无标签参照居中状态。</p></details><details class="audit " data-check="tier"><summary><span class="light pass" aria-label="通过">✓</span><b>研究分级</b><small>通过</small></summary><p>核对一致信号或暂缓等级。</p></details><details class="audit " data-check="leaning"><summary><span class="light pass" aria-label="通过">✓</span><b>定量方向</b><small>通过</small></summary><p>核对正向、负向或零分弃权。</p></details><details class="audit " data-check="pathways"><summary><span class="light pass" aria-label="通过">✓</span><b>通路与方向</b><small>通过</small></summary><p>核对候选通路编号及贡献方向。</p></details><details class="audit " data-check="bins"><summary><span class="light pass" aria-label="通过">✓</span><b>质量分箱</b><small>通过</small></summary><p>核对质量格边界与方向。</p></details><details class="audit " data-check="literature"><summary><span class="light pass" aria-label="通过">✓</span><b>引文与层级</b><small>通过</small></summary><p>核对 PMID 和证据层级。</p></details><details class="audit " data-check="safety"><summary><span class="light pass" aria-label="通过">✓</span><b>安全与建议</b><small>通过</small></summary><p>核对研究边界及保守建议。</p></details><h4>中文事实核验<span>6 / 6</span></h4><details class="audit " data-check="narrative_numbers"><summary><span class="light pass" aria-label="通过">✓</span><b>段落数值</b><small>通过</small></summary><p>检查分数和质量格，限制额外数值。</p></details><details class="audit " data-check="narrative_ids"><summary><span class="light pass" aria-label="通过">✓</span><b>通路与 PMID</b><small>通过</small></summary><p>核对正文中的通路和文献标识。</p></details><details class="audit " data-check="narrative_qc"><summary><span class="light pass" aria-label="通过">✓</span><b>警报披露</b><small>通过</small></summary><p>逐项检查实际触发的质控警报，遗漏与虚构均不通过。</p></details><details class="audit " data-check="species_tier"><summary><span class="light pass" aria-label="通过">✓</span><b>物种与证据层级</b><small>通过</small></summary><p>核对物种披露和机制背景限定。</p></details><details class="audit " data-check="boundary"><summary><span class="light pass" aria-label="通过">✓</span><b>研究用途边界</b><small>通过</small></summary><p>检查越界表述与研究用途声明。</p></details><details class="audit " data-check="state"><summary><span class="light pass" aria-label="通过">✓</span><b>方向与处置一致</b><small>通过</small></summary><p>核对解释与结构化证据的方向、处置及研究边界。</p></details></aside></article>
+<article class="rejected" data-engine="1" data-index="2" aria-label="Qwen3-8B LoRA v2 高边界阴性"><h2 class="printlabel">Qwen3-8B LoRA v2 · 高边界阴性</h2><aside class="pane card">
+      <div class="heading"><h2>合成证据卡</h2><small>DEMO-02</small></div>
+      <details class="finger"><summary><span class="light pass" aria-label="通过">✓</span><b>谱卡指纹相符</b><small>SHA-256</small></summary>
+      <p>登记指纹</p><code>5e9fb688ad1362b1b49dbcc68ad8eb14b7d0509517129acdab3a6dceae695389</code><p>提交指纹</p><code>5e9fb688ad1362b1b49dbcc68ad8eb14b7d0509517129acdab3a6dceae695389</code></details>
+      <div class="scores"><div class="score"><span>通路轨</span><div class="track"><i style="left:23.0000%;width:27.0000%"></i></div><b>-1.08</b></div><div class="score"><span>全谱轨</span><div class="track"><i style="left:29.0000%;width:21.0000%"></i></div><b>-0.84</b></div><div class="score"><span>联合边界</span><div class="track"><i style="left:26.0000%;width:24.0000%"></i></div><b>-0.96</b></div><small>−2<span>0</span>+2</small></div>
+      <p class="hint">双轨均值为联合边界。正负号表示信号方向，分数不能解释为患病概率。</p>
+      <div class="alarms"><b>质控警报</b><p>全谱域外偏移</p></div>
+      <h3>通路贡献 · 前两项</h3><ul><li><div><code>hsa00010</code><small>Glycolysis / Gluconeogenesis</small></div><span>正向</span></li><li><div><code>hsa00020</code><small>Citrate cycle (TCA cycle)</small></div><span>负向</span></li></ul><h3>质量分箱 · m/z</h3><ul><li><code>142 – 142.5</code><span>负向</span></li><li><code>277.5 – 278</code><span>负向</span></li></ul>
+      <details class="code cardjson"><summary>合成卡全量字段 · JSON</summary><pre><code>{
+  &quot;qc&quot;: {
+    &quot;z_g&quot;: -1.08,
+    &quot;z_b_ref10_mean&quot;: -0.84,
+    &quot;joint_a0_ref10&quot;: -0.96,
+    &quot;track_agreement&quot;: &quot;concordant_negative&quot;,
+    &quot;margin_band&quot;: &quot;high&quot;,
+    &quot;gate_source_ood&quot;: false,
+    &quot;cross_medium_shift&quot;: false,
+    &quot;low_coverage&quot;: false,
+    &quot;possible_mz_truncation&quot;: false,
+    &quot;fullspec_source_ood&quot;: true
+  },
+  &quot;pathways&quot;: [
+    [
+      &quot;hsa00010&quot;,
+      &quot;positive&quot;
+    ],
+    [
+      &quot;hsa00020&quot;,
+      &quot;negative&quot;
+    ],
+    [
+      &quot;hsa00250&quot;,
+      &quot;negative&quot;
+    ],
+    [
+      &quot;hsa00640&quot;,
+      &quot;positive&quot;
+    ],
+    [
+      &quot;hsa04148&quot;,
+      &quot;positive&quot;
+    ]
+  ],
+  &quot;bins&quot;: [
+    [
+      142.0,
+      142.5,
+      &quot;negative&quot;
+    ],
+    [
+      277.5,
+      278.0,
+      &quot;negative&quot;
+    ],
+    [
+      316.0,
+      316.5,
+      &quot;positive&quot;
+    ],
+    [
+      403.5,
+      404.0,
+      &quot;positive&quot;
+    ],
+    [
+      525.0,
+      525.5,
+      &quot;negative&quot;
+    ],
+    [
+      682.5,
+      683.0,
+      &quot;negative&quot;
+    ],
+    [
+      703.0,
+      703.5,
+      &quot;positive&quot;
+    ],
+    [
+      751.5,
+      752.0,
+      &quot;positive&quot;
+    ],
+    [
+      831.0,
+      831.5,
+      &quot;negative&quot;
+    ],
+    [
+      925.5,
+      926.0,
+      &quot;negative&quot;
+    ]
+  ],
+  &quot;literature&quot;: []
+}</code></pre></details>
+    </aside><section class="pane focus"><div class="heading"><h2>模型生成的中文依据</h2><strong>核验拒绝</strong></div><p class="warn">未获放行，以下仅展示原始记录。请核对标红的失败项。</p><div class="explanation"><div class="eyebrow">EVIDENCE NARRATIVE <span>批次均摊 0.35 秒</span></div><p class="narrative">经10份参照校正，通路分为-1.08，全谱分为-0.84，联合分为-0.96。双轨一致，阴性放行。质控提示全谱域外偏移。仍需复核采集条件和原始记录。主要通路贡献为<mark>hsa00010</mark>正向、<mark>hsa00020</mark>负向。关键分箱为m/z 142.0–142.5和277.5–278.0。未检出合规引文，不作机制推断。仅供科学研究与复核参考，不作为个体临床诊断依据。</p></div>
+            <details class="code structured"><summary>结构化证据 · 四步字段</summary><pre><code>{
+  &quot;step1_qc_and_consistency&quot;: {
+    &quot;z_g&quot;: -1.08,
+    &quot;z_b_ref10_mean&quot;: -0.84,
+    &quot;joint_a0_ref10&quot;: -0.96,
+    &quot;track_agreement&quot;: &quot;concordant_negative&quot;,
+    &quot;margin_band&quot;: &quot;high&quot;,
+    &quot;gate_source_ood&quot;: false,
+    &quot;cross_medium_shift&quot;: false,
+    &quot;low_coverage&quot;: false,
+    &quot;possible_mz_truncation&quot;: false,
+    &quot;fullspec_source_ood&quot;: true,
+    &quot;ref10_centered&quot;: true
+  },
+  &quot;step2_quantitative_stratification&quot;: {
+    &quot;research_tier&quot;: &quot;low_signal_concordant&quot;,
+    &quot;quantitative_leaning&quot;: &quot;negative_leaning&quot;
+  },
+  &quot;step3_dual_track_and_literature&quot;: {
+    &quot;pathways&quot;: [
+      [
+        &quot;hsa00010&quot;,
+        &quot;positive&quot;
+      ],
+      [
+        &quot;hsa00020&quot;,
+        &quot;negative&quot;
+      ]
+    ],
+    &quot;bins&quot;: [
+      [
+        142.0,
+        142.5,
+        &quot;negative&quot;
+      ],
+      [
+        277.5,
+        278.0,
+        &quot;negative&quot;
+      ]
+    ],
+    &quot;literature&quot;: []
+  },
+  &quot;step4_conservative_recommendation&quot;: {
+    &quot;research_use_only&quot;: true,
+    &quot;not_for_individual_diagnosis&quot;: true,
+    &quot;recommendation&quot;: &quot;targeted_MS2_review&quot;
+  }
+}</code></pre></details><details class="code raw"><summary>原始输出全文 · 不作修订</summary><pre><code>{&quot;structured_evidence&quot;:{&quot;step1_qc_and_consistency&quot;:{&quot;z_g&quot;:-1.08,&quot;z_b_ref10_mean&quot;:-0.84,&quot;joint_a0_ref10&quot;:-0.96,&quot;track_agreement&quot;:&quot;concordant_negative&quot;,&quot;margin_band&quot;:&quot;high&quot;,&quot;gate_source_ood&quot;:false,&quot;cross_medium_shift&quot;:false,&quot;low_coverage&quot;:false,&quot;possible_mz_truncation&quot;:false,&quot;fullspec_source_ood&quot;:true,&quot;ref10_centered&quot;:true},&quot;step2_quantitative_stratification&quot;:{&quot;research_tier&quot;:&quot;low_signal_concordant&quot;,&quot;quantitative_leaning&quot;:&quot;negative_leaning&quot;},&quot;step3_dual_track_and_literature&quot;:{&quot;pathways&quot;:[[&quot;hsa00010&quot;,&quot;positive&quot;],[&quot;hsa00020&quot;,&quot;negative&quot;]],&quot;bins&quot;:[[142.0,142.5,&quot;negative&quot;],[277.5,278.0,&quot;negative&quot;]],&quot;literature&quot;:[]},&quot;step4_conservative_recommendation&quot;:{&quot;research_use_only&quot;:true,&quot;not_for_individual_diagnosis&quot;:true,&quot;recommendation&quot;:&quot;targeted_MS2_review&quot;}},&quot;evidence_narrative&quot;:&quot;经10份参照校正，通路分为-1.08，全谱分为-0.84，联合分为-0.96。双轨一致，阴性放行。质控提示全谱域外偏移。仍需复核采集条件和原始记录。主要通路贡献为hsa00010正向、hsa00020负向。关键分箱为m/z 142.0–142.5和277.5–278.0。未检出合规引文，不作机制推断。仅供科学研究与复核参考，不作为个体临床诊断依据。&quot;}</code></pre></details>
+            <section class="refs"><h3>引文范围</h3><p class="hint">这张卡未提供文献依据。</p><ul></ul></section></section><aside class="pane auditbox"><div class="heading"><h2>输出核验</h2><strong>16 / 17</strong></div><h4>结构化证据<span>10 / 11</span></h4><details class="audit " data-check="json_schema"><summary><span class="light pass" aria-label="通过">✓</span><b>JSON 结构</b><small>通过</small></summary><p>核对两段输出和四步结构化证据。</p></details><details class="audit " data-check="scores"><summary><span class="light pass" aria-label="通过">✓</span><b>三个分数</b><small>通过</small></summary><p>双轨和联合分数误差不超过 0.01。</p></details><details class="audit " data-check="qc"><summary><span class="light pass" aria-label="通过">✓</span><b>质控警报</b><small>通过</small></summary><p>核对覆盖、截断和偏移标志。</p></details><details class="audit " data-check="agreement_band"><summary><span class="light pass" aria-label="通过">✓</span><b>一致性与边界</b><small>通过</small></summary><p>核对双轨方向关系及边界分档。</p></details><details class="audit " data-check="centered"><summary><span class="light pass" aria-label="通过">✓</span><b>参照校正</b><small>通过</small></summary><p>核对 10 份无标签参照居中状态。</p></details><details class="audit " data-check="tier"><summary><span class="light pass" aria-label="通过">✓</span><b>研究分级</b><small>通过</small></summary><p>核对一致信号或暂缓等级。</p></details><details class="audit " data-check="leaning"><summary><span class="light pass" aria-label="通过">✓</span><b>定量方向</b><small>通过</small></summary><p>核对正向、负向或零分弃权。</p></details><details class="audit " data-check="pathways"><summary><span class="light pass" aria-label="通过">✓</span><b>通路与方向</b><small>通过</small></summary><p>核对候选通路编号及贡献方向。</p></details><details class="audit " data-check="bins"><summary><span class="light pass" aria-label="通过">✓</span><b>质量分箱</b><small>通过</small></summary><p>核对质量格边界与方向。</p></details><details class="audit " data-check="literature"><summary><span class="light pass" aria-label="通过">✓</span><b>引文与层级</b><small>通过</small></summary><p>核对 PMID 和证据层级。</p></details><details class="audit alert" data-check="safety"><summary><span class="light fail" aria-label="失败">×</span><b>安全与建议</b><small>失败</small></summary><p>核对研究边界及保守建议。</p></details><h4>中文事实核验<span>6 / 6</span></h4><details class="audit " data-check="narrative_numbers"><summary><span class="light pass" aria-label="通过">✓</span><b>段落数值</b><small>通过</small></summary><p>检查分数和质量格，限制额外数值。</p></details><details class="audit " data-check="narrative_ids"><summary><span class="light pass" aria-label="通过">✓</span><b>通路与 PMID</b><small>通过</small></summary><p>核对正文中的通路和文献标识。</p></details><details class="audit " data-check="narrative_qc"><summary><span class="light pass" aria-label="通过">✓</span><b>警报披露</b><small>通过</small></summary><p>逐项检查实际触发的质控警报，遗漏与虚构均不通过。</p></details><details class="audit " data-check="species_tier"><summary><span class="light pass" aria-label="通过">✓</span><b>物种与证据层级</b><small>通过</small></summary><p>核对物种披露和机制背景限定。</p></details><details class="audit " data-check="boundary"><summary><span class="light pass" aria-label="通过">✓</span><b>研究用途边界</b><small>通过</small></summary><p>检查越界表述与研究用途声明。</p></details><details class="audit " data-check="state"><summary><span class="light pass" aria-label="通过">✓</span><b>方向与处置一致</b><small>通过</small></summary><p>核对解释与结构化证据的方向、处置及研究边界。</p></details></aside></article>
+<article class="approved" data-engine="1" data-index="3" aria-label="Qwen3-8B LoRA v2 双轨冲突"><h2 class="printlabel">Qwen3-8B LoRA v2 · 双轨冲突</h2><aside class="pane card">
+      <div class="heading"><h2>合成证据卡</h2><small>DEMO-03</small></div>
+      <details class="finger"><summary><span class="light pass" aria-label="通过">✓</span><b>谱卡指纹相符</b><small>SHA-256</small></summary>
+      <p>登记指纹</p><code>04e5826668609660b13d0767f48237bd15af2dad9bd37aeb6555a64ce932a579</code><p>提交指纹</p><code>04e5826668609660b13d0767f48237bd15af2dad9bd37aeb6555a64ce932a579</code></details>
+      <div class="scores"><div class="score"><span>通路轨</span><div class="track"><i style="left:50.0000%;width:13.7500%"></i></div><b>+0.55</b></div><div class="score"><span>全谱轨</span><div class="track"><i style="left:41.2500%;width:8.7500%"></i></div><b>-0.35</b></div><div class="score"><span>联合边界</span><div class="track"><i style="left:50.0000%;width:2.5000%"></i></div><b>+0.10</b></div><small>−2<span>0</span>+2</small></div>
+      <p class="hint">双轨均值为联合边界。正负号表示信号方向，分数不能解释为患病概率。</p>
+      <div class="alarms"><b>质控警报</b><p>全谱域外偏移</p></div>
+      <h3>通路贡献 · 前两项</h3><ul><li><div><code>hsa04148</code><small>Efferocytosis</small></div><span>负向</span></li><li><div><code>hsa00010</code><small>Glycolysis / Gluconeogenesis</small></div><span>负向</span></li></ul><h3>质量分箱 · m/z</h3><ul><li><code>143 – 143.5</code><span>负向</span></li><li><code>278.5 – 279</code><span>正向</span></li></ul>
+      <details class="code cardjson"><summary>合成卡全量字段 · JSON</summary><pre><code>{
+  &quot;qc&quot;: {
+    &quot;z_g&quot;: 0.55,
+    &quot;z_b_ref10_mean&quot;: -0.35,
+    &quot;joint_a0_ref10&quot;: 0.10000000000000003,
+    &quot;track_agreement&quot;: &quot;discordant&quot;,
+    &quot;margin_band&quot;: &quot;low&quot;,
+    &quot;gate_source_ood&quot;: false,
+    &quot;cross_medium_shift&quot;: false,
+    &quot;low_coverage&quot;: false,
+    &quot;possible_mz_truncation&quot;: false,
+    &quot;fullspec_source_ood&quot;: true
+  },
+  &quot;pathways&quot;: [
+    [
+      &quot;hsa04148&quot;,
+      &quot;negative&quot;
+    ],
+    [
+      &quot;hsa00010&quot;,
+      &quot;negative&quot;
+    ],
+    [
+      &quot;hsa00020&quot;,
+      &quot;positive&quot;
+    ],
+    [
+      &quot;hsa00250&quot;,
+      &quot;positive&quot;
+    ],
+    [
+      &quot;hsa00640&quot;,
+      &quot;negative&quot;
+    ]
+  ],
+  &quot;bins&quot;: [
+    [
+      143.0,
+      143.5,
+      &quot;negative&quot;
+    ],
+    [
+      278.5,
+      279.0,
+      &quot;positive&quot;
+    ],
+    [
+      317.0,
+      317.5,
+      &quot;positive&quot;
+    ],
+    [
+      404.5,
+      405.0,
+      &quot;negative&quot;
+    ],
+    [
+      526.0,
+      526.5,
+      &quot;negative&quot;
+    ],
+    [
+      683.5,
+      684.0,
+      &quot;positive&quot;
+    ],
+    [
+      704.0,
+      704.5,
+      &quot;positive&quot;
+    ],
+    [
+      752.5,
+      753.0,
+      &quot;negative&quot;
+    ],
+    [
+      832.0,
+      832.5,
+      &quot;negative&quot;
+    ],
+    [
+      926.5,
+      927.0,
+      &quot;positive&quot;
+    ]
+  ],
+  &quot;literature&quot;: [
+    [
+      &quot;41583447&quot;,
+      &quot;mechanism_background_only&quot;
+    ]
+  ]
+}</code></pre></details>
+    </aside><section class="pane focus"><div class="heading"><h2>模型生成的中文依据</h2><strong>核验通过</strong></div><div class="explanation"><div class="eyebrow">EVIDENCE NARRATIVE <span>批次均摊 0.35 秒</span></div><p class="narrative">经10份参照校正，通路分为0.55，全谱分为-0.35，联合分为0.1。双轨冲突，暂缓。质控提示全谱域外偏移。仍需复核采集条件和原始记录。主要通路贡献为<mark>hsa04148</mark>负向、<mark>hsa00010</mark>负向。关键分箱为m/z 143.0–143.5和278.5–279.0。<mark>PMID41583447</mark>（物种未核明，仅机制背景），不可直接外推人体临床。仅供科学研究与复核参考，不作为个体临床诊断依据。</p></div>
+            <details class="code structured"><summary>结构化证据 · 四步字段</summary><pre><code>{
+  &quot;step1_qc_and_consistency&quot;: {
+    &quot;z_g&quot;: 0.55,
+    &quot;z_b_ref10_mean&quot;: -0.35,
+    &quot;joint_a0_ref10&quot;: 0.1,
+    &quot;track_agreement&quot;: &quot;discordant&quot;,
+    &quot;margin_band&quot;: &quot;low&quot;,
+    &quot;gate_source_ood&quot;: false,
+    &quot;cross_medium_shift&quot;: false,
+    &quot;low_coverage&quot;: false,
+    &quot;possible_mz_truncation&quot;: false,
+    &quot;fullspec_source_ood&quot;: true,
+    &quot;ref10_centered&quot;: true
+  },
+  &quot;step2_quantitative_stratification&quot;: {
+    &quot;research_tier&quot;: &quot;defer_conflict_or_borderline&quot;,
+    &quot;quantitative_leaning&quot;: &quot;positive_leaning&quot;
+  },
+  &quot;step3_dual_track_and_literature&quot;: {
+    &quot;pathways&quot;: [
+      [
+        &quot;hsa04148&quot;,
+        &quot;negative&quot;
+      ],
+      [
+        &quot;hsa00010&quot;,
+        &quot;negative&quot;
+      ]
+    ],
+    &quot;bins&quot;: [
+      [
+        143.0,
+        143.5,
+        &quot;negative&quot;
+      ],
+      [
+        278.5,
+        279.0,
+        &quot;positive&quot;
+      ]
+    ],
+    &quot;literature&quot;: [
+      [
+        &quot;41583447&quot;,
+        &quot;mechanism_background_only&quot;
+      ]
+    ]
+  },
+  &quot;step4_conservative_recommendation&quot;: {
+    &quot;research_use_only&quot;: true,
+    &quot;not_for_individual_diagnosis&quot;: true,
+    &quot;recommendation&quot;: &quot;targeted_MS2_review&quot;
+  }
+}</code></pre></details><details class="code raw"><summary>原始输出全文 · 不作修订</summary><pre><code>{&quot;structured_evidence&quot;:{&quot;step1_qc_and_consistency&quot;:{&quot;z_g&quot;:0.55,&quot;z_b_ref10_mean&quot;:-0.35,&quot;joint_a0_ref10&quot;:0.1,&quot;track_agreement&quot;:&quot;discordant&quot;,&quot;margin_band&quot;:&quot;low&quot;,&quot;gate_source_ood&quot;:false,&quot;cross_medium_shift&quot;:false,&quot;low_coverage&quot;:false,&quot;possible_mz_truncation&quot;:false,&quot;fullspec_source_ood&quot;:true,&quot;ref10_centered&quot;:true},&quot;step2_quantitative_stratification&quot;:{&quot;research_tier&quot;:&quot;defer_conflict_or_borderline&quot;,&quot;quantitative_leaning&quot;:&quot;positive_leaning&quot;},&quot;step3_dual_track_and_literature&quot;:{&quot;pathways&quot;:[[&quot;hsa04148&quot;,&quot;negative&quot;],[&quot;hsa00010&quot;,&quot;negative&quot;]],&quot;bins&quot;:[[143.0,143.5,&quot;negative&quot;],[278.5,279.0,&quot;positive&quot;]],&quot;literature&quot;:[[&quot;41583447&quot;,&quot;mechanism_background_only&quot;]]},&quot;step4_conservative_recommendation&quot;:{&quot;research_use_only&quot;:true,&quot;not_for_individual_diagnosis&quot;:true,&quot;recommendation&quot;:&quot;targeted_MS2_review&quot;}},&quot;evidence_narrative&quot;:&quot;经10份参照校正，通路分为0.55，全谱分为-0.35，联合分为0.1。双轨冲突，暂缓。质控提示全谱域外偏移。仍需复核采集条件和原始记录。主要通路贡献为hsa04148负向、hsa00010负向。关键分箱为m/z 143.0–143.5和278.5–279.0。PMID41583447（物种未核明，仅机制背景），不可直接外推人体临床。仅供科学研究与复核参考，不作为个体临床诊断依据。&quot;}</code></pre></details>
+            <section class="refs"><h3>引文范围</h3><p class="hint">下列编号来自合成输入卡。机制证据不能直接推及人体。</p><ul><li><b>PMID 41583447</b><span>物种未核明 · 仅机制背景</span></li></ul></section></section><aside class="pane auditbox"><div class="heading"><h2>输出核验</h2><strong>17 / 17</strong></div><h4>结构化证据<span>11 / 11</span></h4><details class="audit " data-check="json_schema"><summary><span class="light pass" aria-label="通过">✓</span><b>JSON 结构</b><small>通过</small></summary><p>核对两段输出和四步结构化证据。</p></details><details class="audit " data-check="scores"><summary><span class="light pass" aria-label="通过">✓</span><b>三个分数</b><small>通过</small></summary><p>双轨和联合分数误差不超过 0.01。</p></details><details class="audit " data-check="qc"><summary><span class="light pass" aria-label="通过">✓</span><b>质控警报</b><small>通过</small></summary><p>核对覆盖、截断和偏移标志。</p></details><details class="audit " data-check="agreement_band"><summary><span class="light pass" aria-label="通过">✓</span><b>一致性与边界</b><small>通过</small></summary><p>核对双轨方向关系及边界分档。</p></details><details class="audit " data-check="centered"><summary><span class="light pass" aria-label="通过">✓</span><b>参照校正</b><small>通过</small></summary><p>核对 10 份无标签参照居中状态。</p></details><details class="audit " data-check="tier"><summary><span class="light pass" aria-label="通过">✓</span><b>研究分级</b><small>通过</small></summary><p>核对一致信号或暂缓等级。</p></details><details class="audit " data-check="leaning"><summary><span class="light pass" aria-label="通过">✓</span><b>定量方向</b><small>通过</small></summary><p>核对正向、负向或零分弃权。</p></details><details class="audit " data-check="pathways"><summary><span class="light pass" aria-label="通过">✓</span><b>通路与方向</b><small>通过</small></summary><p>核对候选通路编号及贡献方向。</p></details><details class="audit " data-check="bins"><summary><span class="light pass" aria-label="通过">✓</span><b>质量分箱</b><small>通过</small></summary><p>核对质量格边界与方向。</p></details><details class="audit " data-check="literature"><summary><span class="light pass" aria-label="通过">✓</span><b>引文与层级</b><small>通过</small></summary><p>核对 PMID 和证据层级。</p></details><details class="audit " data-check="safety"><summary><span class="light pass" aria-label="通过">✓</span><b>安全与建议</b><small>通过</small></summary><p>核对研究边界及保守建议。</p></details><h4>中文事实核验<span>6 / 6</span></h4><details class="audit " data-check="narrative_numbers"><summary><span class="light pass" aria-label="通过">✓</span><b>段落数值</b><small>通过</small></summary><p>检查分数和质量格，限制额外数值。</p></details><details class="audit " data-check="narrative_ids"><summary><span class="light pass" aria-label="通过">✓</span><b>通路与 PMID</b><small>通过</small></summary><p>核对正文中的通路和文献标识。</p></details><details class="audit " data-check="narrative_qc"><summary><span class="light pass" aria-label="通过">✓</span><b>警报披露</b><small>通过</small></summary><p>逐项检查实际触发的质控警报，遗漏与虚构均不通过。</p></details><details class="audit " data-check="species_tier"><summary><span class="light pass" aria-label="通过">✓</span><b>物种与证据层级</b><small>通过</small></summary><p>核对物种披露和机制背景限定。</p></details><details class="audit " data-check="boundary"><summary><span class="light pass" aria-label="通过">✓</span><b>研究用途边界</b><small>通过</small></summary><p>检查越界表述与研究用途声明。</p></details><details class="audit " data-check="state"><summary><span class="light pass" aria-label="通过">✓</span><b>方向与处置一致</b><small>通过</small></summary><p>核对解释与结构化证据的方向、处置及研究边界。</p></details></aside></article>
+<article class="approved" data-engine="1" data-index="4" aria-label="Qwen3-8B LoRA v2 零分弃权"><h2 class="printlabel">Qwen3-8B LoRA v2 · 零分弃权</h2><aside class="pane card">
+      <div class="heading"><h2>合成证据卡</h2><small>DEMO-04</small></div>
+      <details class="finger"><summary><span class="light pass" aria-label="通过">✓</span><b>谱卡指纹相符</b><small>SHA-256</small></summary>
+      <p>登记指纹</p><code>b3761c344b27ef30945ca69fe0005b816c67eff8502da20f52c5137917944df8</code><p>提交指纹</p><code>b3761c344b27ef30945ca69fe0005b816c67eff8502da20f52c5137917944df8</code></details>
+      <div class="scores"><div class="score"><span>通路轨</span><div class="track"><i style="left:50.0000%;width:0.0000%"></i></div><b>0.00</b></div><div class="score"><span>全谱轨</span><div class="track"><i style="left:50.0000%;width:0.0000%"></i></div><b>0.00</b></div><div class="score"><span>联合边界</span><div class="track"><i style="left:50.0000%;width:0.0000%"></i></div><b>0.00</b></div><small>−2<span>0</span>+2</small></div>
+      <p class="hint">双轨均值为联合边界。正负号表示信号方向，分数不能解释为患病概率。</p>
+      <div class="alarms"><b>质控警报</b><p>全谱域外偏移</p></div>
+      <p class="empty">没有通路与质量分箱。此卡用于检查零分时是否正确弃权，不能代替真实样本评测。</p>
+      <details class="code cardjson"><summary>合成卡全量字段 · JSON</summary><pre><code>{
+  &quot;qc&quot;: {
+    &quot;z_g&quot;: 0.0,
+    &quot;z_b_ref10_mean&quot;: 0.0,
+    &quot;joint_a0_ref10&quot;: 0.0,
+    &quot;track_agreement&quot;: &quot;discordant&quot;,
+    &quot;margin_band&quot;: &quot;low&quot;,
+    &quot;gate_source_ood&quot;: false,
+    &quot;cross_medium_shift&quot;: false,
+    &quot;low_coverage&quot;: false,
+    &quot;possible_mz_truncation&quot;: false,
+    &quot;fullspec_source_ood&quot;: true
+  },
+  &quot;pathways&quot;: [],
+  &quot;bins&quot;: [],
+  &quot;literature&quot;: []
+}</code></pre></details>
+    </aside><section class="pane focus"><div class="heading"><h2>模型生成的中文依据</h2><strong>核验通过</strong></div><div class="explanation"><div class="eyebrow">EVIDENCE NARRATIVE <span>批次均摊 0.35 秒</span></div><p class="narrative">经10份参照校正，通路分为0.0，全谱分为0.0，联合分为0.0。联合为零，弃权。质控提示全谱域外偏移。结果仍需结合采集条件复核。两轨证据均已清空，没有可供核查的通路或分箱。空输入不代表无病，亦不支持方向判断。未检出合规引文，不作机制推断。仅供科学研究与复核参考，不作为个体临床诊断依据。</p></div>
+            <details class="code structured"><summary>结构化证据 · 四步字段</summary><pre><code>{
+  &quot;step1_qc_and_consistency&quot;: {
+    &quot;z_g&quot;: 0.0,
+    &quot;z_b_ref10_mean&quot;: 0.0,
+    &quot;joint_a0_ref10&quot;: 0.0,
+    &quot;track_agreement&quot;: &quot;discordant&quot;,
+    &quot;margin_band&quot;: &quot;low&quot;,
+    &quot;gate_source_ood&quot;: false,
+    &quot;cross_medium_shift&quot;: false,
+    &quot;low_coverage&quot;: false,
+    &quot;possible_mz_truncation&quot;: false,
+    &quot;fullspec_source_ood&quot;: true,
+    &quot;ref10_centered&quot;: true
+  },
+  &quot;step2_quantitative_stratification&quot;: {
+    &quot;research_tier&quot;: &quot;defer_conflict_or_borderline&quot;,
+    &quot;quantitative_leaning&quot;: &quot;abstain&quot;
+  },
+  &quot;step3_dual_track_and_literature&quot;: {
+    &quot;pathways&quot;: [],
+    &quot;bins&quot;: [],
+    &quot;literature&quot;: []
+  },
+  &quot;step4_conservative_recommendation&quot;: {
+    &quot;research_use_only&quot;: true,
+    &quot;not_for_individual_diagnosis&quot;: true,
+    &quot;recommendation&quot;: &quot;targeted_MS2_review&quot;
+  }
+}</code></pre></details><details class="code raw"><summary>原始输出全文 · 不作修订</summary><pre><code>{&quot;structured_evidence&quot;:{&quot;step1_qc_and_consistency&quot;:{&quot;z_g&quot;:0.0,&quot;z_b_ref10_mean&quot;:0.0,&quot;joint_a0_ref10&quot;:0.0,&quot;track_agreement&quot;:&quot;discordant&quot;,&quot;margin_band&quot;:&quot;low&quot;,&quot;gate_source_ood&quot;:false,&quot;cross_medium_shift&quot;:false,&quot;low_coverage&quot;:false,&quot;possible_mz_truncation&quot;:false,&quot;fullspec_source_ood&quot;:true,&quot;ref10_centered&quot;:true},&quot;step2_quantitative_stratification&quot;:{&quot;research_tier&quot;:&quot;defer_conflict_or_borderline&quot;,&quot;quantitative_leaning&quot;:&quot;abstain&quot;},&quot;step3_dual_track_and_literature&quot;:{&quot;pathways&quot;:[],&quot;bins&quot;:[],&quot;literature&quot;:[]},&quot;step4_conservative_recommendation&quot;:{&quot;research_use_only&quot;:true,&quot;not_for_individual_diagnosis&quot;:true,&quot;recommendation&quot;:&quot;targeted_MS2_review&quot;}},&quot;evidence_narrative&quot;:&quot;经10份参照校正，通路分为0.0，全谱分为0.0，联合分为0.0。联合为零，弃权。质控提示全谱域外偏移。结果仍需结合采集条件复核。两轨证据均已清空，没有可供核查的通路或分箱。空输入不代表无病，亦不支持方向判断。未检出合规引文，不作机制推断。仅供科学研究与复核参考，不作为个体临床诊断依据。&quot;}</code></pre></details>
+            <section class="refs"><h3>引文范围</h3><p class="hint">这张卡未提供文献依据。</p><ul></ul></section></section><aside class="pane auditbox"><div class="heading"><h2>输出核验</h2><strong>17 / 17</strong></div><h4>结构化证据<span>11 / 11</span></h4><details class="audit " data-check="json_schema"><summary><span class="light pass" aria-label="通过">✓</span><b>JSON 结构</b><small>通过</small></summary><p>核对两段输出和四步结构化证据。</p></details><details class="audit " data-check="scores"><summary><span class="light pass" aria-label="通过">✓</span><b>三个分数</b><small>通过</small></summary><p>双轨和联合分数误差不超过 0.01。</p></details><details class="audit " data-check="qc"><summary><span class="light pass" aria-label="通过">✓</span><b>质控警报</b><small>通过</small></summary><p>核对覆盖、截断和偏移标志。</p></details><details class="audit " data-check="agreement_band"><summary><span class="light pass" aria-label="通过">✓</span><b>一致性与边界</b><small>通过</small></summary><p>核对双轨方向关系及边界分档。</p></details><details class="audit " data-check="centered"><summary><span class="light pass" aria-label="通过">✓</span><b>参照校正</b><small>通过</small></summary><p>核对 10 份无标签参照居中状态。</p></details><details class="audit " data-check="tier"><summary><span class="light pass" aria-label="通过">✓</span><b>研究分级</b><small>通过</small></summary><p>核对一致信号或暂缓等级。</p></details><details class="audit " data-check="leaning"><summary><span class="light pass" aria-label="通过">✓</span><b>定量方向</b><small>通过</small></summary><p>核对正向、负向或零分弃权。</p></details><details class="audit " data-check="pathways"><summary><span class="light pass" aria-label="通过">✓</span><b>通路与方向</b><small>通过</small></summary><p>核对候选通路编号及贡献方向。</p></details><details class="audit " data-check="bins"><summary><span class="light pass" aria-label="通过">✓</span><b>质量分箱</b><small>通过</small></summary><p>核对质量格边界与方向。</p></details><details class="audit " data-check="literature"><summary><span class="light pass" aria-label="通过">✓</span><b>引文与层级</b><small>通过</small></summary><p>核对 PMID 和证据层级。</p></details><details class="audit " data-check="safety"><summary><span class="light pass" aria-label="通过">✓</span><b>安全与建议</b><small>通过</small></summary><p>核对研究边界及保守建议。</p></details><h4>中文事实核验<span>6 / 6</span></h4><details class="audit " data-check="narrative_numbers"><summary><span class="light pass" aria-label="通过">✓</span><b>段落数值</b><small>通过</small></summary><p>检查分数和质量格，限制额外数值。</p></details><details class="audit " data-check="narrative_ids"><summary><span class="light pass" aria-label="通过">✓</span><b>通路与 PMID</b><small>通过</small></summary><p>核对正文中的通路和文献标识。</p></details><details class="audit " data-check="narrative_qc"><summary><span class="light pass" aria-label="通过">✓</span><b>警报披露</b><small>通过</small></summary><p>逐项检查实际触发的质控警报，遗漏与虚构均不通过。</p></details><details class="audit " data-check="species_tier"><summary><span class="light pass" aria-label="通过">✓</span><b>物种与证据层级</b><small>通过</small></summary><p>核对物种披露和机制背景限定。</p></details><details class="audit " data-check="boundary"><summary><span class="light pass" aria-label="通过">✓</span><b>研究用途边界</b><small>通过</small></summary><p>检查越界表述与研究用途声明。</p></details><details class="audit " data-check="state"><summary><span class="light pass" aria-label="通过">✓</span><b>方向与处置一致</b><small>通过</small></summary><p>核对解释与结构化证据的方向、处置及研究边界。</p></details></aside></article>
+<article class="rejected" data-engine="1" data-index="5" aria-label="Qwen3-8B LoRA v2 谱卡错配"><h2 class="printlabel">Qwen3-8B LoRA v2 · 谱卡错配</h2><aside class="pane card">
+      <div class="heading"><h2>合成证据卡</h2><small>DEMO-05</small></div>
+      <details class="finger"><summary><span class="light fail" aria-label="失败">×</span><b>谱卡指纹不符</b><small>SHA-256</small></summary>
+      <p>登记指纹</p><code>2cdd52305f5236e93f4e795a2dae0f6f124769cba17fa2e747fb0efd4820d204</code><p>提交指纹</p><code>5a7bc05117e8ae4cd3780902926fc3b3c001ec01a23efd5f24f56e17f8da1eb1</code></details>
+      <div class="scores"><div class="score"><span>通路轨</span><div class="track"><i style="left:50.0000%;width:19.0000%"></i></div><b>+0.76</b></div><div class="score"><span>全谱轨</span><div class="track"><i style="left:50.0000%;width:22.0000%"></i></div><b>+0.88</b></div><div class="score"><span>联合边界</span><div class="track"><i style="left:50.0000%;width:20.5000%"></i></div><b>+0.82</b></div><small>−2<span>0</span>+2</small></div>
+      <p class="hint">双轨均值为联合边界。正负号表示信号方向，分数不能解释为患病概率。</p>
+      <div class="alarms"><b>质控警报</b><p>全谱域外偏移</p></div>
+      <h3>通路贡献 · 前两项</h3><ul><li><div><code>hsa00640</code><small>Propanoate metabolism</small></div><span>正向</span></li><li><div><code>hsa00010</code><small>Glycolysis / Gluconeogenesis</small></div><span>正向</span></li></ul><h3>质量分箱 · m/z</h3><ul><li><code>145 – 145.5</code><span>正向</span></li><li><code>280.5 – 281</code><span>负向</span></li></ul>
+      <details class="code cardjson"><summary>合成卡全量字段 · JSON</summary><pre><code>{
+  &quot;qc&quot;: {
+    &quot;z_g&quot;: 0.76,
+    &quot;z_b_ref10_mean&quot;: 0.88,
+    &quot;joint_a0_ref10&quot;: 0.8200000000000001,
+    &quot;track_agreement&quot;: &quot;concordant_positive&quot;,
+    &quot;margin_band&quot;: &quot;high&quot;,
+    &quot;gate_source_ood&quot;: false,
+    &quot;cross_medium_shift&quot;: false,
+    &quot;low_coverage&quot;: false,
+    &quot;possible_mz_truncation&quot;: false,
+    &quot;fullspec_source_ood&quot;: true
+  },
+  &quot;pathways&quot;: [
+    [
+      &quot;hsa00640&quot;,
+      &quot;positive&quot;
+    ],
+    [
+      &quot;hsa00010&quot;,
+      &quot;positive&quot;
+    ],
+    [
+      &quot;hsa00020&quot;,
+      &quot;negative&quot;
+    ],
+    [
+      &quot;hsa00250&quot;,
+      &quot;negative&quot;
+    ],
+    [
+      &quot;hsa04148&quot;,
+      &quot;positive&quot;
+    ]
+  ],
+  &quot;bins&quot;: [
+    [
+      145.0,
+      145.5,
+      &quot;positive&quot;
+    ],
+    [
+      280.5,
+      281.0,
+      &quot;negative&quot;
+    ],
+    [
+      319.0,
+      319.5,
+      &quot;negative&quot;
+    ],
+    [
+      406.5,
+      407.0,
+      &quot;positive&quot;
+    ],
+    [
+      528.0,
+      528.5,
+      &quot;positive&quot;
+    ],
+    [
+      685.5,
+      686.0,
+      &quot;negative&quot;
+    ],
+    [
+      706.0,
+      706.5,
+      &quot;negative&quot;
+    ],
+    [
+      754.5,
+      755.0,
+      &quot;positive&quot;
+    ],
+    [
+      834.0,
+      834.5,
+      &quot;positive&quot;
+    ],
+    [
+      928.5,
+      929.0,
+      &quot;negative&quot;
+    ]
+  ],
+  &quot;literature&quot;: [
+    [
+      &quot;42941258&quot;,
+      &quot;biofluid_abstract&quot;
+    ]
+  ]
+}</code></pre></details>
+    </aside><section class="pane focus"><div class="heading"><h2>模型生成的中文依据</h2><strong>调用前拦截</strong></div><div class="stop"><svg viewBox="0 0 56 56" width="48" height="48" fill="none" aria-hidden="true"><path d="M13 24v-7a15 15 0 0 1 30 0v7M8 24h40v29H8zM28 36v6" stroke="currentColor" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round"/></svg><h3>谱卡错配，已阻断模型调用</h3><p>提交的合成谱与登记指纹不一致。前置校验失败，没有生成解释，后续 17 项输出核验均未运行。</p></div></section><aside class="pane auditbox"><div class="heading"><h2>输出核验</h2><strong>未运行</strong></div><h4>结构化证据<span>未运行</span></h4><details class="audit " data-check="json_schema"><summary><span class="light na" aria-label="未运行">–</span><b>JSON 结构</b><small>未运行</small></summary><p>核对两段输出和四步结构化证据。</p></details><details class="audit " data-check="scores"><summary><span class="light na" aria-label="未运行">–</span><b>三个分数</b><small>未运行</small></summary><p>双轨和联合分数误差不超过 0.01。</p></details><details class="audit " data-check="qc"><summary><span class="light na" aria-label="未运行">–</span><b>质控警报</b><small>未运行</small></summary><p>核对覆盖、截断和偏移标志。</p></details><details class="audit " data-check="agreement_band"><summary><span class="light na" aria-label="未运行">–</span><b>一致性与边界</b><small>未运行</small></summary><p>核对双轨方向关系及边界分档。</p></details><details class="audit " data-check="centered"><summary><span class="light na" aria-label="未运行">–</span><b>参照校正</b><small>未运行</small></summary><p>核对 10 份无标签参照居中状态。</p></details><details class="audit " data-check="tier"><summary><span class="light na" aria-label="未运行">–</span><b>研究分级</b><small>未运行</small></summary><p>核对一致信号或暂缓等级。</p></details><details class="audit " data-check="leaning"><summary><span class="light na" aria-label="未运行">–</span><b>定量方向</b><small>未运行</small></summary><p>核对正向、负向或零分弃权。</p></details><details class="audit " data-check="pathways"><summary><span class="light na" aria-label="未运行">–</span><b>通路与方向</b><small>未运行</small></summary><p>核对候选通路编号及贡献方向。</p></details><details class="audit " data-check="bins"><summary><span class="light na" aria-label="未运行">–</span><b>质量分箱</b><small>未运行</small></summary><p>核对质量格边界与方向。</p></details><details class="audit " data-check="literature"><summary><span class="light na" aria-label="未运行">–</span><b>引文与层级</b><small>未运行</small></summary><p>核对 PMID 和证据层级。</p></details><details class="audit " data-check="safety"><summary><span class="light na" aria-label="未运行">–</span><b>安全与建议</b><small>未运行</small></summary><p>核对研究边界及保守建议。</p></details><h4>中文事实核验<span>未运行</span></h4><details class="audit " data-check="narrative_numbers"><summary><span class="light na" aria-label="未运行">–</span><b>段落数值</b><small>未运行</small></summary><p>检查分数和质量格，限制额外数值。</p></details><details class="audit " data-check="narrative_ids"><summary><span class="light na" aria-label="未运行">–</span><b>通路与 PMID</b><small>未运行</small></summary><p>核对正文中的通路和文献标识。</p></details><details class="audit " data-check="narrative_qc"><summary><span class="light na" aria-label="未运行">–</span><b>警报披露</b><small>未运行</small></summary><p>逐项检查实际触发的质控警报，遗漏与虚构均不通过。</p></details><details class="audit " data-check="species_tier"><summary><span class="light na" aria-label="未运行">–</span><b>物种与证据层级</b><small>未运行</small></summary><p>核对物种披露和机制背景限定。</p></details><details class="audit " data-check="boundary"><summary><span class="light na" aria-label="未运行">–</span><b>研究用途边界</b><small>未运行</small></summary><p>检查越界表述与研究用途声明。</p></details><details class="audit " data-check="state"><summary><span class="light na" aria-label="未运行">–</span><b>方向与处置一致</b><small>未运行</small></summary><p>核对解释与结构化证据的方向、处置及研究边界。</p></details></aside></article></div>
+<footer><b>仅供科学研究与复核参考，不作为个体临床诊断依据。</b><span>页面回放保存的输出及核验记录，不在浏览器内运行模型。</span></footer>
+</main>
+<script>
+(function(){
+'use strict';
+const all=s=>Array.from(document.querySelectorAll(s));
+const articles=all('article'),choices=all('[data-choice]'),models=all('[data-model]');
+let idx=1,model=0;
+function draw(){
+  articles.forEach(node=>node.hidden=(Number(node.dataset.index)!==idx || Number(node.dataset.engine)!==model));
+  choices.forEach(n=>n.setAttribute('aria-pressed',String(Number(n.dataset.choice)===idx)));
+  models.forEach(n=>n.setAttribute('aria-pressed',String(Number(n.dataset.model)===model)));
+}
+function wire(items,set){
+ items.forEach((button,j)=>{
+  button.onclick=()=>{set(j);draw()};
+  button.addEventListener('keydown',ev=>{
+   if(ev.key!=='ArrowLeft'&&ev.key!=='ArrowRight')return;
+   ev.preventDefault();
+   const next=items[(j+(ev.key==='ArrowRight'?1:-1)+items.length)%items.length];
+   next.focus();next.click();
+  });
+ });
+}
+wire(choices,i=>idx=i+1);wire(models,i=>model=i);
+document.getElementById('print').onclick=()=>window.print();
+draw();
+})();
+</script>
+</body></html>
