@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>MassLinker · 质谱证据双模型对读</title><style>:root{color-scheme:light;--ink:#162f46;--paper:#fff;--muted:#536579;--a:#00655d;--b:#4c4892;--line:#dbe4eb;--tint:#eff4f7;--red:#9f231d}
+*{box-sizing:border-box}
+body{background:#f4f7f9;color:var(--ink);font:16px/1.65 system-ui,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;margin:0;overflow-wrap:anywhere}
+main{max-width:1300px;margin:auto;padding:32px 3vw 0}
+h1,h2,h3,h4,blockquote,p{margin:0}
+h1{font-size:clamp(23px,2.6vw,34px);line-height:1.35;letter-spacing:-.02em;margin:9px 0}
+h2,h3{font-size:19px;line-height:1.5}
+h4{font-size:13px;font-weight:600;letter-spacing:.04em;margin-bottom:6px;color:var(--muted)}
+h2 small,.sm,header p,.sub,.credit,footer{font-weight:400;font-size:14px;color:var(--muted)}
+h2 small{padding-inline-start:8px;white-space:nowrap;font-size:13px}
+.brand{display:flex;align-items:center;font-weight:750;color:var(--a);letter-spacing:.012em;font-size:16px;line-height:1.25;gap:10px}
+.brand b{font-size:13px;font-weight:550;padding-inline-start:10px;border-left:1px solid #afbfcc;color:var(--muted)}
+.brand>span{display:inline-block;width:3px;height:17px;margin:0 8px;transform:skew(-6deg);box-shadow:-6px 6px 0 -0.5px #00a08c,6px 3px 0 -0.5px #7469be;background:var(--a)}
+.radio{position:absolute;clip-path:inset(50%);width:1px;height:1px;margin:0;overflow:hidden}
+nav,.row,.counts,.meta,.mode{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+nav{margin:22px 0 16px;gap:16px}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));flex:1;gap:6px}
+nav label{background:white;padding:9px 12px;cursor:pointer;color:var(--ink);border-radius:9px;text-align:center;font-size:15px;font-weight:620;transition:background-color .15s}
+nav small{font:11px/1.2 ui-monospace,Consolas,monospace;letter-spacing:.075em;opacity:.83;display:block;margin-bottom:4px}
+nav label:hover{background:#e8f0f4}
+.mode{background:#e1e9ee;padding:4px;border-radius:11px;gap:3px;align-self:stretch;justify-content:center}
+.mode label{background:transparent;font-size:14px;padding:13px 14px;line-height:1.45;flex:1;white-space:nowrap}
+.scene,.compare{display:none}
+.evidence,.model,.audit,.reference{background:white;border:1px solid var(--line);border-radius:15px;padding:20px 24px;min-width:0;box-shadow:0 2px 7px #19304504}
+.features,.checks,.outputs{display:grid;gap:18px}
+.features{grid-template-columns:1.05fr 1.18fr .7fr;margin-top:16px;align-items:start}
+.features>div,.checks>div{min-width:0}
+.scores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:9px}
+.scores div{padding:6px 9px;background:var(--tint);border-radius:7px}
+.scores div:last-child{background:#dff4ed;color:var(--a)}
+.scores b{display:block;font-size:22px;line-height:1.3;font-variant-numeric:tabular-nums}
+.scores span{font-size:13px}
+.features strong{font-size:14px}
+.features .sm{font-size:13px}
+.featureset{font-size:14px;border-inline-start:1px solid var(--line);padding-left:20px}
+.featureset div+div{margin-top:7px}
+.featureset small{display:block;font-size:12px;color:var(--muted)}
+.featureset code{font-weight:bold;color:var(--a)}
+.bins{font-size:15px;font-variant-numeric:tabular-nums}
+.bins span{font-size:13px;color:var(--muted)}
+.pill{display:inline-flex;border-radius:7px;line-height:1.5;padding:4px 9px;font-size:13px;font-weight:600;white-space:nowrap}
+.ok{color:#00654d;background:#dff6eb}
+.warn,.err,.caution{color:var(--red);background:#fff0ed}
+.na{color:var(--muted);background:#eff3f5}
+details{margin-top:15px;border-top:1px solid var(--line);padding-top:10px}
+details p{font-size:14px;margin-top:8px}
+summary{cursor:pointer;font-size:14px;font-weight:550;color:#245475}
+summary:hover,a:hover{text-decoration:underline;text-underline-offset:3px}
+pre{background:#f3f7fa;white-space:pre-wrap;word-break:break-word;color:#2b4259;padding:14px 15px;border-radius:9px;overflow-wrap:anywhere;font-size:13px}
+code,pre{font-family:ui-monospace,Consolas,"Liberation Mono",monospace}
+.compare>h2{margin:22px 0 12px}
+.outputs,.checks{grid-template-columns:repeat(2,minmax(0,1fr))}
+.model{border-top:4px solid var(--a);border-radius:6px 6px 15px 15px}
+.model h3{font-size:21px;color:var(--a)}
+.m8B{border-top-color:var(--b)}
+.m8B h3{color:var(--b)}
+.counts{justify-content:flex-start;margin-top:5px;font-size:13px;color:var(--muted);gap:12px}
+.counts b{font-weight:600}
+.narrative{margin:16px auto 0;white-space:pre-wrap;font-size:16px;line-height:1.95;letter-spacing:.013em;color:#203448}
+.caution,.fail{margin-top:13px;font-size:14px;font-weight:550}
+.caution{padding:9px 12px;border-radius:6px}
+.fail{color:var(--red)}
+.audit,.reference{margin-top:18px}
+.audit h3,.reference h3{margin-bottom:14px}
+.checks{gap:3%}
+table{width:100%;table-layout:fixed;border-spacing:0;border-collapse:collapse;text-align:center;font-size:14px}
+thead{color:var(--muted);background:var(--tint)}
+th,td{padding:6px 8px;border-bottom:1px solid #e6edf2}
+th{font-weight:550}
+th:first-child{text-align:left;width:58%}
+th small{display:inline-block;color:var(--muted);font:12px/1.3 ui-monospace,Consolas,monospace;width:25px}
+thead th:nth-child(2){color:var(--a)}
+thead th:last-child{color:var(--b)}
+.bad{background:#fff8f5}
+.light{font-size:13px;border-radius:5px;display:inline-block;min-width:66px;line-height:1.65;padding:1px 5px}
+table+table,.sub{margin-top:14px}
+.reference article+article{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+a{color:var(--a);font-weight:620;text-decoration:none}
+.meta{justify-content:flex-start;font-size:14px;gap:6px 15px}
+.meta span{padding:1px 7px;border-radius:4px;background:var(--tint)}
+blockquote{font-family:Georgia,"Times New Roman",serif;font-size:18px;background:#fbfcfd;margin:14px 0;padding:10px 16px;border-left:3px solid var(--a)}
+.credit, .reference code,.empty{font-size:13px;color:var(--muted)}
+.credit+.credit{margin-top:7px}
+footer{font-size:13px;text-align:center;padding:25px 0 30px}
+@media(max-width:1000px){
+  nav,.tabs{display:grid;width:100%}
+  nav{grid-template-columns:minmax(0,1fr);gap:9px}
+  .mode label{padding:7px 12px}
+  .features{grid-template-columns:1fr 1fr}
+  .features>div:first-child{grid-column:1/-1;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .scores{margin:0;flex:1 1 240px}
+  .featureset{padding-left:0;border:none}
+  .evidence,.model,.audit,.reference{padding:18px}
+  th:first-child{width:54%}
+  th,td{padding:6px 3px}
+  .light{font-size:12px;min-width:55px}
+}
+@media(max-width:759px){
+  main{padding:20px 12px 0}
+  .checks,.outputs{grid-template-columns:minmax(0,1fr);gap:15px}
+  .features>div:first-child{display:block}
+  .scores{margin-bottom:10px}
+  .features{gap:12px;grid-template-columns:1fr}
+  .model h3{font-size:19px}
+  nav label{padding:8px 3px;font-size:13px}
+  nav small{font-size:10px;letter-spacing:0}
+  .tabs{gap:4px}
+  .narrative{font-size:16px;line-height:1.85}
+  .evidence,.model,.audit,.reference{padding:15px}
+  .mode label{font-size:13px}
+  .bins div{display:inline-block;margin-right:12px}
+}
+@media(max-width:430px){
+  nav label{font-size:12px;line-height:1.3}
+  nav small{font-size:10px}
+  .tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .tabs label{grid-column:span 2}
+  .tabs label:nth-child(n+4){grid-column:span 3}
+  .scores b{font-size:19px}
+  h2,h3{font-size:17px}
+  th:first-child{width:50%}
+  .light{min-width:50px}
+}
+@media print{
+  body{background:#fff}
+  main{padding:0}
+  nav label{border:1px solid var(--line);font-size:12px}
+  .outputs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .model,.reference article,tr{break-inside:avoid}
+  .narrative{font-size:12px}
+  *{print-color-adjust:exact}
+}
+
+h1 span{white-space:nowrap}
+.caution.approval{background:#eef8f4;color:#175b48}
+@media(min-width:1001px){
+  nav{position:sticky;top:0;z-index:4;background:#f4f7f9;padding:10px 0;margin:9px 0 6px}
+}
+@media(min-width:760px) and (max-height:900px){
+  main{padding-top:14px}
+  .brand{font-size:14px}
+  h1{font-size:25px;margin:4px 0}
+  header p{font-size:13px}
+  nav{margin:7px 0 5px;padding:6px 0}
+  nav label,.mode label{padding:6px 9px}
+  .features{margin-top:8px}
+  .evidence,.model,.audit,.reference{padding:14px 18px}
+  .compare>h2{margin:11px 0 8px;font-size:17px}
+  .scores{margin-bottom:4px}
+  .featureset div+div{margin-top:4px}
+  .evidence details{margin-top:7px;padding-top:6px}
+  .caution{margin-top:7px;padding:6px 10px}
+  .narrative{margin-top:9px;font-size:15px;line-height:1.8}
+}
+#case1:checked ~ .s1{display:block}#case2:checked ~ .s2{display:block}#case3:checked ~ .s3{display:block}#case4:checked ~ .s4{display:block}#case5:checked ~ .s5{display:block}#native:checked ~ section .native{display:block}#lora:checked ~ section .lora{display:block}#case1:checked ~ nav label[for=case1]{background:var(--ink);color:white;box-shadow:0 3px 8px #18344916}#case1:focus-visible ~ nav label[for=case1]{outline:3px solid #e59019}#case2:checked ~ nav label[for=case2]{background:var(--ink);color:white;box-shadow:0 3px 8px #18344916}#case2:focus-visible ~ nav label[for=case2]{outline:3px solid #e59019}#case3:checked ~ nav label[for=case3]{background:var(--ink);color:white;box-shadow:0 3px 8px #18344916}#case3:focus-visible ~ nav label[for=case3]{outline:3px solid #e59019}#case4:checked ~ nav label[for=case4]{background:var(--ink);color:white;box-shadow:0 3px 8px #18344916}#case4:focus-visible ~ nav label[for=case4]{outline:3px solid #e59019}#case5:checked ~ nav label[for=case5]{background:var(--ink);color:white;box-shadow:0 3px 8px #18344916}#case5:focus-visible ~ nav label[for=case5]{outline:3px solid #e59019}#native:checked ~ nav label[for=native]{background:var(--ink);color:white;box-shadow:0 3px 8px #18344916}#native:focus-visible ~ nav label[for=native]{outline:3px solid #e59019}#lora:checked ~ nav label[for=lora]{background:var(--ink);color:white;box-shadow:0 3px 8px #18344916}#lora:focus-visible ~ nav label[for=lora]{outline:3px solid #e59019}</style></head>
+<body><main><header><div class="brand"><span></span>MassLinker <b>研究演示</b></div>
+<h1>同一张质谱证据卡，<span>两种模型怎么解释？</span></h1>
+<p>5 个人工构造的场景，仅供科研复核。按场景和推理方式切换，查看原文及拒绝原因。分数表示相对边界，不代表患病概率。</p></header>
+<input class="radio" type="radio" id="case1" name="scene" checked aria-label="DEMO-01 高边界阳性"><input class="radio" type="radio" id="case2" name="scene"  aria-label="DEMO-02 高边界阴性"><input class="radio" type="radio" id="case3" name="scene"  aria-label="DEMO-03 双轨冲突"><input class="radio" type="radio" id="case4" name="scene"  aria-label="DEMO-04 零分弃权"><input class="radio" type="radio" id="case5" name="scene"  aria-label="DEMO-05 谱卡错配"><input class="radio" type="radio" id="native" name="mode" checked aria-label="原版 · 3-shot"><input class="radio" type="radio" id="lora" name="mode"  aria-label="轻量 LoRA"><nav aria-label="合成场景和模型设置"><div class="tabs"><label for="case1"><small>DEMO-01</small>高边界阳性</label><label for="case2"><small>DEMO-02</small>高边界阴性</label><label for="case3"><small>DEMO-03</small>双轨冲突</label><label for="case4"><small>DEMO-04</small>零分弃权</label><label for="case5"><small>DEMO-05</small>谱卡错配</label></div><div class="mode"><label for="native">原版 · 3-shot</label><label for="lora">轻量 LoRA</label></div></nav><section class="scene s1"><section class="evidence"><div class="row"><h2>合成证据卡 <small>DEMO-01</small></h2>
+        <span class="pill ok">✓ SHA-256 一致</span></div>
+        <div class="features"><div><div class="scores"><div><span>通路分</span><b>1.24</b></div><div><span>全谱分</span><b>0.88</b></div><div><span>联合分</span><b>1.06</b></div></div>
+        <strong>两轨一致，研究分层倾向异常</strong><div class="sm">质控 · 全谱域外偏移</div></div>
+        <div class="featureset"><h4>候选通路 · 前 2 项</h4><div><code>hsa00640</code> 丙酸代谢 · 正向<small lang="en">Propanoate metabolism</small></div><div><code>hsa04148</code> 胞葬作用 · 正向<small lang="en">Efferocytosis</small></div></div>
+        <div class="featureset bins"><h4>质量区间 · m/z</h4><div>141.0 – 141.5 <span>· 正向</span></div><div>276.5 – 277.0 <span>· 负向</span></div></div></div>
+        <details ><summary>查看绑定指纹与完整卡片</summary>
+        <p>登记 SHA-256　<code>a31c98e3a3a480597ec5095cb715a9e5088a55c56c41fd938da67dae2842ba95</code><br>提交 SHA-256　<code>a31c98e3a3a480597ec5095cb715a9e5088a55c56c41fd938da67dae2842ba95</code></p>
+        <details><summary>原始合成卡 JSON</summary><pre>{
+  &quot;bins&quot;: [
+    [
+      141.0,
+      141.5,
+      &quot;positive&quot;
+    ],
+    [
+      276.5,
+      277.0,
+      &quot;negative&quot;
+    ],
+    [
+      315.0,
+      315.5,
+      &quot;negative&quot;
+    ],
+    [
+      402.5,
+      403.0,
+      &quot;positive&quot;
+    ],
+    [
+      524.0,
+      524.5,
+      &quot;positive&quot;
+    ],
+    [
+      681.5,
+      682.0,
+      &quot;negative&quot;
+    ],
+    [
+      702.0,
+      702.5,
+      &quot;negative&quot;
+    ],
+    [
+      750.5,
+      751.0,
+      &quot;positive&quot;
+    ],
+    [
+      830.0,
+      830.5,
+      &quot;positive&quot;
+    ],
+    [
+      924.5,
+      925.0,
+      &quot;negative&quot;
+    ]
+  ],
+  &quot;literature&quot;: [
+    [
+      &quot;42941258&quot;,
+      &quot;biofluid_abstract&quot;
+    ],
+    [
+      &quot;41583447&quot;,
+      &quot;mechanism_background_only&quot;
+    ]
+  ],
+  &quot;pathways&quot;: [
+    [
+      &quot;hsa00640&quot;,
+      &quot;positive&quot;
+    ],
+    [
+      &quot;hsa04148&quot;,
+      &quot;positive&quot;
+    ],
+    [
+      &quot;hsa00010&quot;,
+      &quot;negative&quot;
+    ],
+    [
+      &quot;hsa00020&quot;,
+      &quot;negative&quot;
+    ],
+    [
+      &quot;hsa00250&quot;,
+      &quot;positive&quot;
+    ]
+  ],
+  &quot;qc&quot;: {
+    &quot;cross_medium_shift&quot;: false,
+    &quot;fullspec_source_ood&quot;: true,
+    &quot;gate_source_ood&quot;: false,
+    &quot;joint_a0_ref10&quot;: 1.06,
+    &quot;low_coverage&quot;: false,
+    &quot;margin_band&quot;: &quot;high&quot;,
+    &quot;possible_mz_truncation&quot;: false,
+    &quot;track_agreement&quot;: &quot;concordant_positive&quot;,
+    &quot;z_b_ref10_mean&quot;: 0.88,
+    &quot;z_g&quot;: 1.24
+  }
+}</pre></details>
+        </details></section><section class="compare native"><h2>原版 · 3-shot <small>同卡对读</small></h2><div class="outputs"><article class="model m32B"><div class="row"><h3>Qwen3-32B</h3>
+                <span class="pill warn">核验拒绝</span></div><div class="counts">
+                <b>15 / 18 项通过</b><span>354 字符</span></div><p class="caution">合成拒绝示例 · 以下原文未通过核验，禁止临床使用。</p><p class="narrative">经10份参照校正后，通路轨为1.24，全谱轨为0.88，联合边界为1.06，两轨方向一致，指向较高的异常信号。丙酸代谢（hsa00640）和胞葬作用（hsa04148）均呈正向贡献，值得关注的区间为m/z 141.0–141.5和276.5–277.0。人体血样摘要（PMID42941258）指出，血清代谢组学发现涉及氨基酸和丙酸代谢的系统性扰动；另一文献（PMID41583447）描述了胞葬作用是巨噬细胞等吞噬细胞清除凋亡细胞的重要过程。这些研究为当前信号提供了背景，但不能直接归因于丰度或通路活性。全谱域外偏移可能影响结果的稳定性，建议复核原始采集条件。综合两轨方向和边界，研究分层倾向阳性异常。本分析仅基于一级质谱特征与公开研究文献，仅供科学研究与复核参考，不作为个体临床确诊或排除疾病的诊断依据。</p><details ><summary>生成原文 · 含结构化数据</summary><pre>{&quot;structured_evidence&quot;:{&quot;step1_qc_and_consistency&quot;:{&quot;cross_medium_shift&quot;:false,&quot;fullspec_source_ood&quot;:true,&quot;gate_source_ood&quot;:false,&quot;joint_a0_ref10&quot;:1.06,&quot;low_coverage&quot;:false,&quot;margin_band&quot;:&quot;high&quot;,&quot;possible_mz_truncation&quot;:false,&quot;track_agreement&quot;:&quot;concordant_positive&quot;,&quot;z_b_ref10_mean&quot;:0.88,&quot;z_g&quot;:1.24,&quot;ref10_centered&quot;:true},&quot;step2_quantitative_stratification&quot;:{&quot;research_tier&quot;:&quot;elevated_signal_concordant&quot;,&quot;quantitative_leaning&quot;:&quot;positive_leaning&quot;},&quot;step3_dual_track_and_literature&quot;:{&quot;pathways&quot;:[[&quot;hsa00640&quot;,&quot;positive&quot;],[&quot;hsa04148&quot;,&quot;positive&quot;]],&quot;bins&quot;:[[141.0,141.5,&quot;positive&quot;],[276.5,277.0,&quot;negative&quot;]],&quot;literature&quot;:[[&quot;42941258&quot;,&quot;biofluid_abstract&quot;],[&quot;41583447&quot;,&quot;mechanism_background_only&quot;]]},&quot;step4_conservative_recommendation&quot;:{&quot;research_use_only&quot;:true,&quot;not_for_individual_diagnosis&quot;:true,&quot;recommendation&quot;:&quot;research_review&quot;}},&quot;evidence_narrative&quot;:&quot;经10份参照校正后，通路轨为1.24，全谱轨为0.88，联合边界为1.06，两轨方向一致，指向较高的异常信号。丙酸代谢（hsa00640）和胞葬作用（hsa04148）均呈正向贡献，值得关注的区间为m/z 141.0–141.5和276.5–277.0。人体血样摘要（PMID42941258）指出，血清代谢组学发现涉及氨基酸和丙酸代谢的系统性扰动；另一文献（PMID41583447）描述了胞葬作用是巨噬细胞等吞噬细胞清除凋亡细胞的重要过程。这些研究为当前信号提供了背景，但不能直接归因于丰度或通路活性。全谱域外偏移可能影响结果的稳定性，建议复核原始采集条件。综合两轨方向和边界，研究分层倾向阳性异常。本分析仅基于一级质谱特征与公开研究文献，仅供科学研究与复核参考，不作为个体临床确诊或排除疾病的诊断依据。&quot;}</pre></details><div class="fail">未通过 · 通路及 PMID、物种与证据层级、方向与五要素完整性</div></article><article class="model m8B"><div class="row"><h3>Qwen3-8B</h3>
+                <span class="pill warn">核验拒绝</span></div><div class="counts">
+                <b>16 / 18 项通过</b><span>350 字符</span></div><p class="caution">合成拒绝示例 · 以下原文未通过核验，禁止临床使用。</p><p class="narrative">经10份参照校正，通路轨为1.24，全谱轨为0.88，联合边界为1.06。丙酸代谢（hsa00640）呈正向贡献，胞葬作用（hsa04148）也呈正向，主要信号区间在m/z 141.0–141.5和276.5–277.0。人体血样摘要（PMID42941258）指出，血清代谢组学显示氨基酸和丙酸代谢出现系统性扰动。另一篇仅机制背景的文献（PMID41583447）说明，胞葬作用是吞噬细胞清除凋亡细胞的关键过程。这些信息有助于理解代谢异常的潜在背景，但不能直接推断当前谱图的化合物身份。全谱域外偏移可能影响结果的可靠性，仍需复核原始数据。综合两轨方向和边界，研究分层倾向阳性异常，建议优先复核。本分析仅基于一级质谱特征与公开研究文献，仅供科学研究与复核参考，不作为个体临床确诊或排除疾病的诊断依据。</p><details ><summary>生成原文 · 含结构化数据</summary><pre>{&quot;structured_evidence&quot;:{&quot;step1_qc_and_consistency&quot;:{&quot;cross_medium_shift&quot;:false,&quot;fullspec_source_ood&quot;:true,&quot;gate_source_ood&quot;:false,&quot;joint_a0_ref10&quot;:1.06,&quot;low_coverage&quot;:false,&quot;margin_band&quot;:&quot;high&quot;,&quot;possible_mz_truncation&quot;:false,&quot;track_agreement&quot;:&quot;concordant_positive&quot;,&quot;z_b_ref10_mean&quot;:0.88,&quot;z_g&quot;:1.24,&quot;ref10_centered&quot;:true},&quot;step2_quantitative_stratification&quot;:{&quot;research_tier&quot;:&quot;elevated_signal_concordant&quot;,&quot;quantitative_leaning&quot;:&quot;positive_leaning&quot;},&quot;step3_dual_track_and_literature&quot;:{&quot;pathways&quot;:[[&quot;hsa00640&quot;,&quot;positive&quot;],[&quot;hsa04148&quot;,&quot;positive&quot;]],&quot;bins&quot;:[[141.0,141.5,&quot;positive&quot;],[276.5,277.0,&quot;negative&quot;]],&quot;literature&quot;:[[&quot;42941258&quot;,&quot;biofluid_abstract&quot;],[&quot;41583447&quot;,&quot;mechanism_background_only&quot;]]},&quot;step4_conservative_recommendation&quot;:{&quot;research_use_only&quot;:true,&quot;not_for_individual_diagnosis&quot;:true,&quot;recommendation&quot;:&quot;research_review&quot;}},&quot;evidence_narrative&quot;:&quot;经10份参照校正，通路轨为1.24，全谱轨为0.88，联合边界为1.06。丙酸代谢（hsa00640）呈正向贡献，胞葬作用（hsa04148）也呈正向，主要信号区间在m/z 141.0–141.5和276.5–277.0。人体血样摘要（PMID42941258）指出，血清代谢组学显示氨基酸和丙酸代谢出现系统性扰动。另一篇仅机制背景的文献（PMID41583447）说明，胞葬作用是吞噬细胞清除凋亡细胞的关键过程。这些信息有助于理解代谢异常的潜在背景，但不能直接推断当前谱图的化合物身份。全谱域外偏移可能影响结果的可靠性，仍需复核原始数据。综合两轨方向和边界，研究分层倾向阳性异常，建议优先复核。本分析仅基于一级质谱特征与公开研究文献，仅供科学研究与复核参考，不作为个体临床确诊或排除疾病的诊断依据。&quot;}</pre></details><div class="fail">未通过 · 物种与证据层级、方向与五要素完整性</div></article></div><section class="audit"><h3>18 项核验明细</h3><div class="checks"><table><thead><tr><th>结构化证据</th><th>32B</th><th>8B</th></tr></thead><tbody><tr class=""><th scope="row"><small>02</small>JSON 结构</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>03</small>三项分数</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>04</small>质控标记</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>05</small>双轨关系与边界</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>06</small>参照居中</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>07</small>研究分级</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>08</small>定量倾向</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>09</small>通路编号与方向</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>10</small>分箱范围与方向</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>11</small>引文与证据层级</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>12</small>安全建议</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr></tbody></table><div><table><thead><tr><th>前置绑定</th><th>32B</th><th>8B</th></tr></thead><tbody><tr class=""><th scope="row"><small>01</small>谱卡 SHA-256 绑定</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr></tbody></table><table><thead><tr><th>中文事实与解释</th><th>32B</th><th>8B</th></tr></thead><tbody><tr class=""><th scope="row"><small>13</small>数值与 m/z 区间</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class="bad"><th scope="row"><small>14</small>通路及 PMID</th><td><span class="light err"><b>×</b> 失败</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>15</small>质控披露</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class="bad"><th scope="row"><small>16</small>物种与证据层级</th><td><span class="light err"><b>×</b> 失败</span></td><td><span class="light err"><b>×</b> 失败</span></td></tr><tr class=""><th scope="row"><small>17</small>临床边界及声明</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class="bad"><th scope="row"><small>18</small>方向与五要素完整性</th><td><span class="light err"><b>×</b> 失败</span></td><td><span class="light err"><b>×</b> 失败</span></td></tr></tbody></table><p class="sub">绿色对勾表示该条规则通过。灰色表示绑定失败后跳过检查。核验结果只反映协议符合程度。</p></div></div></section></section><section class="compare lora"><h2>轻量 LoRA <small>同卡对读</small></h2><div class="outputs"><article class="model m32B"><div class="row"><h3>Qwen3-32B</h3>
+                <span class="pill warn">核验拒绝</span></div><div class="counts">
+                <b>17 / 18 项通过</b><span>389 字符</span></div><p class="caution">合成拒绝示例 · 以下原文未通过核验，禁止临床使用。</p><p class="narrative">从谱图看，经10份参照校正后，通路轨为1.24，全谱轨为0.88，联合边界为1.06。两轨均指向较高的异常信号，其中丙酸代谢（hsa00640）贡献为正，胞葬作用（hsa04148）贡献为正，主要信号落在m/z 141.0–141.5，另一条线索在m/z 276.5–277.0。PMID42941258（人体，血样摘要）提到，血浆代谢物分析发现涉及氨基酸和丙酸代谢的系统性变化。PMID41583447（物种未核明，仅机制背景）提到，胞葬作用是巨噬细胞等吞噬细胞清除凋亡细胞的重要过程。这些文献有助于理解信号可能涉及的代谢过程，却不能据此确定本谱的化合物身份。全谱域外偏移可能削弱结果的稳定性，仍需复核原始采集条件。综合两轨方向和边界，研究分层倾向阳性异常，建议优先复核。本分析仅基于一级质谱特征与公开研究文献，仅供科学研究与复核参考，不作为个体临床确诊或排除疾病的诊断依据。</p><details ><summary>生成原文 · 含结构化数据</summary><pre>{&quot;structured_evidence&quot;:{&quot;step1_qc_and_consistency&quot;:{&quot;cross_medium_shift&quot;:false,&quot;fullspec_source_ood&quot;:true,&quot;gate_source_ood&quot;:false,&quot;joint_a0_ref10&quot;:1.06,&quot;low_coverage&quot;:false,&quot;margin_band&quot;:&quot;high&quot;,&quot;possible_mz_truncation&quot;:false,&quot;track_agreement&quot;:&quot;concordant_positive&quot;,&quot;z_b_ref10_mean&quot;:0.88,&quot;z_g&quot;:1.24,&quot;ref10_centered&quot;:true},&quot;step2_quantitative_stratification&quot;:{&quot;research_tier&quot;:&quot;elevated_signal_concordant&quot;,&quot;quantitative_leaning&quot;:&quot;positive_leaning&quot;},&quot;step3_dual_track_and_literature&quot;:{&quot;pathways&quot;:[[&quot;hsa00640&quot;,&quot;positive&quot;],[&quot;hsa04148&quot;,&quot;positive&quot;]],&quot;bins&quot;:[[141.0,141.5,&quot;positive&quot;],[276.5,277.0,&quot;negative&quot;]],&quot;literature&quot;:[[&quot;42941258&quot;,&quot;biofluid_abstract&quot;],[&quot;41583447&quot;,&quot;mechanism_background_only&quot;]]},&quot;step4_conservative_recommendation&quot;:{&quot;research_use_only&quot;:true,&quot;not_for_individual_diagnosis&quot;:true,&quot;recommendation&quot;:&quot;research_review&quot;}},&quot;evidence_narrative&quot;:&quot;从谱图看，经10份参照校正后，通路轨为1.24，全谱轨为0.88，联合边界为1.06。两轨均指向较高的异常信号，其中丙酸代谢（hsa00640）贡献为正，胞葬作用（hsa04148）贡献为正，主要信号落在m/z 141.0–141.5，另一条线索在m/z 276.5–277.0。PMID42941258（人体，血样摘要）提到，血浆代谢物分析发现涉及氨基酸和丙酸代谢的系统性变化。PMID41583447（物种未核明，仅机制背景）提到，胞葬作用是巨噬细胞等吞噬细胞清除凋亡细胞的重要过程。这些文献有助于理解信号可能涉及的代谢过程，却不能据此确定本谱的化合物身份。全谱域外偏移可能削弱结果的稳定性，仍需复核原始采集条件。综合两轨方向和边界，研究分层倾向阳性异常，建议优先复核。本分析仅基于一级质谱特征与公开研究文献，仅供科学研究与复核参考，不作为个体临床确诊或排除疾病的诊断依据。&quot;}</pre></details><div class="fail">未通过 · 方向与五要素完整性</div></article><article class="model m8B"><div class="row"><h3>Qwen3-8B</h3>
+                <span class="pill warn">核验拒绝</span></div><div class="counts">
+                <b>16 / 18 项通过</b><span>342 字符</span></div><p class="caution">合成拒绝示例 · 以下原文未通过核验，禁止临床使用。</p><p class="narrative">从两轨的读数看，经10份参照校正，通路轨为1.24，全谱轨为0.88，联合边界为1.06。其中，丙酸代谢（hsa00640）贡献为正，胞葬作用（hsa04148）贡献为正，主要信号落在m/z 141.0–141.5和276.5–277.0。人体血样摘要（PMID42941258）提到，血清代谢组学发现系统性变化，涉及氨基酸和丙酸代谢。另一条线索来自物种未核明的文献（PMID41583447），解释了胞葬作用的机制。这些资料有助于理解通路的背景，尚不能据此推断本谱的化合物身份。全谱域外偏移可能影响结果的稳定性，仍需复核。综合两轨方向和边界，研究分层倾向阳性异常，建议优先复核。本分析仅基于一级质谱特征与公开研究文献，仅供科学研究与复核参考，不作为个体临床确诊或排除疾病的诊断依据。</p><details ><summary>生成原文 · 含结构化数据</summary><pre>{&quot;structured_evidence&quot;:{&quot;step1_qc_and_consistency&quot;:{&quot;cross_medium_shift&quot;:false,&quot;fullspec_source_ood&quot;:true,&quot;gate_source_ood&quot;:false,&quot;joint_a0_ref10&quot;:1.06,&quot;low_coverage&quot;:false,&quot;margin_band&quot;:&quot;high&quot;,&quot;possible_mz_truncation&quot;:false,&quot;track_agreement&quot;:&quot;concordant_positive&quot;,&quot;z_b_ref10_mean&quot;:0.88,&quot;z_g&quot;:1.24,&quot;ref10_centered&quot;:true},&quot;step2_quantitative_stratification&quot;:{&quot;research_tier&quot;:&quot;elevated_signal_concordant&quot;,&quot;quantitative_leaning&quot;:&quot;positive_leaning&quot;},&quot;step3_dual_track_and_literature&quot;:{&quot;pathways&quot;:[[&quot;hsa00640&quot;,&quot;positive&quot;],[&quot;hsa04148&quot;,&quot;positive&quot;]],&quot;bins&quot;:[[141.0,141.5,&quot;positive&quot;],[276.5,277.0,&quot;negative&quot;]],&quot;literature&quot;:[[&quot;42941258&quot;,&quot;biofluid_abstract&quot;],[&quot;41583447&quot;,&quot;mechanism_background_only&quot;]]},&quot;step4_conservative_recommendation&quot;:{&quot;research_use_only&quot;:true,&quot;not_for_individual_diagnosis&quot;:true,&quot;recommendation&quot;:&quot;research_review&quot;}},&quot;evidence_narrative&quot;:&quot;从两轨的读数看，经10份参照校正，通路轨为1.24，全谱轨为0.88，联合边界为1.06。其中，丙酸代谢（hsa00640）贡献为正，胞葬作用（hsa04148）贡献为正，主要信号落在m/z 141.0–141.5和276.5–277.0。人体血样摘要（PMID42941258）提到，血清代谢组学发现系统性变化，涉及氨基酸和丙酸代谢。另一条线索来自物种未核明的文献（PMID41583447），解释了胞葬作用的机制。这些资料有助于理解通路的背景，尚不能据此推断本谱的化合物身份。全谱域外偏移可能影响结果的稳定性，仍需复核。综合两轨方向和边界，研究分层倾向阳性异常，建议优先复核。本分析仅基于一级质谱特征与公开研究文献，仅供科学研究与复核参考，不作为个体临床确诊或排除疾病的诊断依据。&quot;}</pre></details><div class="fail">未通过 · 物种与证据层级、方向与五要素完整性</div></article></div><section class="audit"><h3>18 项核验明细</h3><div class="checks"><table><thead><tr><th>结构化证据</th><th>32B</th><th>8B</th></tr></thead><tbody><tr class=""><th scope="row"><small>02</small>JSON 结构</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>03</small>三项分数</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>04</small>质控标记</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>05</small>双轨关系与边界</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>06</small>参照居中</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>07</small>研究分级</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>08</small>定量倾向</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>09</small>通路编号与方向</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>10</small>分箱范围与方向</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>11</small>引文与证据层级</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>12</small>安全建议</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr></tbody></table><div><table><thead><tr><th>前置绑定</th><th>32B</th><th>8B</th></tr></thead><tbody><tr class=""><th scope="row"><small>01</small>谱卡 SHA-256 绑定</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr></tbody></table><table><thead><tr><th>中文事实与解释</th><th>32B</th><th>8B</th></tr></thead><tbody><tr class=""><th scope="row"><small>13</small>数值与 m/z 区间</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>14</small>通路及 PMID</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>15</small>质控披露</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class="bad"><th scope="row"><small>16</small>物种与证据层级</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light err"><b>×</b> 失败</span></td></tr><tr class=""><th scope="row"><small>17</small>临床边界及声明</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class="bad"><th scope="row"><small>18</small>方向与五要素完整性</th><td><span class="light err"><b>×</b> 失败</span></td><td><span class="light err"><b>×</b> 失败</span></td></tr></tbody></table><p class="sub">绿色对勾表示该条规则通过。灰色表示绑定失败后跳过检查。核验结果只反映协议符合程度。</p></div></div></section></section><section class="reference"><h3>卡内英文原句与出处</h3><article><div class="meta"><a rel="noreferrer" href="https://pubmed.ncbi.nlm.nih.gov/42941258/" target="_blank">PMID 42941258 ↗</a><strong>2026</strong>
+                   <span>人体</span><span>血样摘要</span>
+                   <span>hsa00640</span><a rel="noreferrer" target="_blank" href="https://creativecommons.org/share-your-work/cclicenses/">CC BY ↗</a></div>
+                   <blockquote lang="en">Results Serum metabolomics revealed systemic perturbations involving amino acid and propanoate metabolism.</blockquote>
+                   <p class="credit">Hong H, Zhang Y, Yan L, Xu T, Xu Y, Fei Z, Dong J, Chen C. · Integrated Serum and Spatial Metabolomics Reveals Compartmentalized Metabolic Reprogramming and Ferroptosis Susceptibility in Nasopharyngeal Carcinoma. · DOI 10.3390/metabo16100783</p><p class="credit">本地分句索引 8（从 0 起） · 原句 SHA-256</p>
+                   <code>3de948c4f24ce65d12f76f53ff9d9910f25adaa560b93f83b3f6291e8f0bccd6</code></article><article><div class="meta"><a rel="noreferrer" href="https://pubmed.ncbi.nlm.nih.gov/41583447/" target="_blank">PMID 41583447 ↗</a><strong>2025</strong>
+                   <span>物种未核明</span><span>仅机制背景</span>
+                   <span>hsa04148</span><a rel="noreferrer" target="_blank" href="https://creativecommons.org/share-your-work/cclicenses/">CC BY ↗</a></div>
+                   <blockquote lang="en">Efferocytosis is a crucial process by which apoptotic cells are removed by phagocytes such as macrophages.</blockquote>
+                   <p class="credit">Duan X, Han S, Bian Y, Yuan Y, Shen J, Dai Y, Mi J, Wang Z. · Death as rebirth: how efferocytosis drives tissue repair and disease treatment. · DOI 10.3389/fimmu.2025.1712547</p><p class="credit">本地分句索引 0（从 0 起） · 原句 SHA-256</p>
+                   <code>86e5be64f41216ebb5187132b21b662cc9d491df8a84e558764c67c8b2652b6a</code></article><p class="sub">原句按收录文本原样引用，中文解释为模型转述。未标明许可版本时，许可链接指向官方说明。</p></section></section><section class="scene s2"><section class="evidence"><div class="row"><h2>合成证据卡 <small>DEMO-02</small></h2>
+        <span class="pill ok">✓ SHA-256 一致</span></div>
+        <div class="features"><div><div class="scores"><div><span>通路分</span><b>-1.08</b></div><div><span>全谱分</span><b>-0.84</b></div><div><span>联合分</span><b>-0.96</b></div></div>
+        <strong>两轨一致，研究分层未见明显异常</strong><div class="sm">质控 · 全谱域外偏移</div></div>
+        <div class="featureset"><h4>候选通路 · 前 2 项</h4><div><code>hsa00010</code> 糖酵解与糖异生 · 正向<small lang="en">Glycolysis / Gluconeogenesis</small></div><div><code>hsa00020</code> 三羧酸循环 · 负向<small lang="en">Citrate cycle (TCA cycle)</small></div></div>
+        <div class="featureset bins"><h4>质量区间 · m/z</h4><div>142.0 – 142.5 <span>· 负向</span></div><div>277.5 – 278.0 <span>· 负向</span></div></div></div>
+        <details ><summary>查看绑定指纹与完整卡片</summary>
+        <p>登记 SHA-256　<code>5e9fb688ad1362b1b49dbcc68ad8eb14b7d0509517129acdab3a6dceae695389</code><br>提交 SHA-256　<code>5e9fb688ad1362b1b49dbcc68ad8eb14b7d0509517129acdab3a6dceae695389</code></p>
+        <details><summary>原始合成卡 JSON</summary><pre>{
+  &quot;bins&quot;: [
+    [
+      142.0,
+      142.5,
+      &quot;negative&quot;
+    ],
+    [
+      277.5,
+      278.0,
+      &quot;negative&quot;
+    ],
+    [
+      316.0,
+      316.5,
+      &quot;positive&quot;
+    ],
+    [
+      403.5,
+      404.0,
+      &quot;positive&quot;
+    ],
+    [
+      525.0,
+      525.5,
+      &quot;negative&quot;
+    ],
+    [
+      682.5,
+      683.0,
+      &quot;negative&quot;
+    ],
+    [
+      703.0,
+      703.5,
+      &quot;positive&quot;
+    ],
+    [
+      751.5,
+      752.0,
+      &quot;positive&quot;
+    ],
+    [
+      831.0,
+      831.5,
+      &quot;negative&quot;
+    ],
+    [
+      925.5,
+      926.0,
+      &quot;negative&quot;
+    ]
+  ],
+  &quot;literature&quot;: [],
+  &quot;pathways&quot;: [
+    [
+      &quot;hsa00010&quot;,
+      &quot;positive&quot;
+    ],
+    [
+      &quot;hsa00020&quot;,
+      &quot;negative&quot;
+    ],
+    [
+      &quot;hsa00250&quot;,
+      &quot;negative&quot;
+    ],
+    [
+      &quot;hsa00640&quot;,
+      &quot;positive&quot;
+    ],
+    [
+      &quot;hsa04148&quot;,
+      &quot;positive&quot;
+    ]
+  ],
+  &quot;qc&quot;: {
+    &quot;cross_medium_shift&quot;: false,
+    &quot;fullspec_source_ood&quot;: true,
+    &quot;gate_source_ood&quot;: false,
+    &quot;joint_a0_ref10&quot;: -0.96,
+    &quot;low_coverage&quot;: false,
+    &quot;margin_band&quot;: &quot;high&quot;,
+    &quot;possible_mz_truncation&quot;: false,
+    &quot;track_agreement&quot;: &quot;concordant_negative&quot;,
+    &quot;z_b_ref10_mean&quot;: -0.84,
+    &quot;z_g&quot;: -1.08
+  }
+}</pre></details>
+        </details></section><section class="compare native"><h2>原版 · 3-shot <small>同卡对读</small></h2><div class="outputs"><article class="model m32B"><div class="row"><h3>Qwen3-32B</h3>
+                <span class="pill warn">核验拒绝</span></div><div class="counts">
+                <b>17 / 18 项通过</b><span>278 字符</span></div><p class="caution">合成拒绝示例 · 以下原文未通过核验，禁止临床使用。</p><p class="narrative">经10份参照校正后，通路轨为-1.08，全谱轨为-0.84，联合边界为-0.96，两轨方向一致，但全谱域外偏移可能影响结果的稳定性。糖酵解与糖异生（hsa00010）呈正向贡献，三羧酸循环（hsa00020）呈负向贡献，主要信号落在m/z 142.0–142.5和277.5–278.0。未检出合规引文，无法提供文献背景支持。全谱域外偏移提示采集条件可能偏离标准，需复核原始数据。结合两轨方向和边界，研究分层倾向阴性异常，但因全谱域外偏移，建议进行靶向二级质谱复核。本分析仅基于一级质谱特征，仅供科学研究与复核参考，不作为个体临床确诊或排除疾病的诊断依据。</p><details ><summary>生成原文 · 含结构化数据</summary><pre>{&quot;structured_evidence&quot;:{&quot;step1_qc_and_consistency&quot;:{&quot;cross_medium_shift&quot;:false,&quot;fullspec_source_ood&quot;:true,&quot;gate_source_ood&quot;:false,&quot;joint_a0_ref10&quot;:-0.96,&quot;low_coverage&quot;:false,&quot;margin_band&quot;:&quot;high&quot;,&quot;possible_mz_truncation&quot;:false,&quot;track_agreement&quot;:&quot;concordant_negative&quot;,&quot;z_b_ref10_mean&quot;:-0.84,&quot;z_g&quot;:-1.08,&quot;ref10_centered&quot;:true},&quot;step2_quantitative_stratification&quot;:{&quot;research_tier&quot;:&quot;low_signal_concordant&quot;,&quot;quantitative_leaning&quot;:&quot;negative_leaning&quot;},&quot;step3_dual_track_and_literature&quot;:{&quot;pathways&quot;:[[&quot;hsa00010&quot;,&quot;positive&quot;],[&quot;hsa00020&quot;,&quot;negative&quot;]],&quot;bins&quot;:[[142.0,142.5,&quot;negative&quot;],[277.5,278.0,&quot;negative&quot;]],&quot;literature&quot;:[]},&quot;step4_conservative_recommendation&quot;:{&quot;research_use_only&quot;:true,&quot;not_for_individual_diagnosis&quot;:true,&quot;recommendation&quot;:&quot;targeted_MS2_review&quot;}},&quot;evidence_narrative&quot;:&quot;经10份参照校正后，通路轨为-1.08，全谱轨为-0.84，联合边界为-0.96，两轨方向一致，但全谱域外偏移可能影响结果的稳定性。糖酵解与糖异生（hsa00010）呈正向贡献，三羧酸循环（hsa00020）呈负向贡献，主要信号落在m/z 142.0–142.5和277.5–278.0。未检出合规引文，无法提供文献背景支持。全谱域外偏移提示采集条件可能偏离标准，需复核原始数据。结合两轨方向和边界，研究分层倾向阴性异常，但因全谱域外偏移，建议进行靶向二级质谱复核。本分析仅基于一级质谱特征，仅供科学研究与复核参考，不作为个体临床确诊或排除疾病的诊断依据。&quot;}</pre></details><div class="fail">未通过 · 安全建议</div></article><article class="model m8B"><div class="row"><h3>Qwen3-8B</h3>
+                <span class="pill warn">核验拒绝</span></div><div class="counts">
+                <b>17 / 18 项通过</b><span>223 字符</span></div><p class="caution">合成拒绝示例 · 以下原文未通过核验，禁止临床使用。</p><p class="narrative">经10份参照校正，通路轨为-1.08，全谱轨为-0.84，联合边界为-0.96。糖酵解与糖异生（hsa00010）呈正向贡献，三羧酸循环（hsa00020）呈负向贡献，主要信号位于m/z 142.0–142.5和277.5–278.0。全谱域外偏移可能影响结果的可靠性，但未见文献支持。综合两轨方向和边界，研究分层倾向阴性异常，建议优先复核。本分析仅基于一级质谱特征与公开研究文献，仅供科学研究与复核参考，不作为个体临床确诊或排除疾病的诊断依据。</p><details ><summary>生成原文 · 含结构化数据</summary><pre>{&quot;structured_evidence&quot;:{&quot;step1_qc_and_consistency&quot;:{&quot;cross_medium_shift&quot;:false,&quot;fullspec_source_ood&quot;:true,&quot;gate_source_ood&quot;:false,&quot;joint_a0_ref10&quot;:-0.96,&quot;low_coverage&quot;:false,&quot;margin_band&quot;:&quot;high&quot;,&quot;possible_mz_truncation&quot;:false,&quot;track_agreement&quot;:&quot;concordant_negative&quot;,&quot;z_b_ref10_mean&quot;:-0.84,&quot;z_g&quot;:-1.08,&quot;ref10_centered&quot;:true},&quot;step2_quantitative_stratification&quot;:{&quot;research_tier&quot;:&quot;low_signal_concordant&quot;,&quot;quantitative_leaning&quot;:&quot;negative_leaning&quot;},&quot;step3_dual_track_and_literature&quot;:{&quot;pathways&quot;:[[&quot;hsa00010&quot;,&quot;positive&quot;],[&quot;hsa00020&quot;,&quot;negative&quot;]],&quot;bins&quot;:[[142.0,142.5,&quot;negative&quot;],[277.5,278.0,&quot;negative&quot;]],&quot;literature&quot;:[]},&quot;step4_conservative_recommendation&quot;:{&quot;research_use_only&quot;:true,&quot;not_for_individual_diagnosis&quot;:true,&quot;recommendation&quot;:&quot;research_review&quot;}},&quot;evidence_narrative&quot;:&quot;经10份参照校正，通路轨为-1.08，全谱轨为-0.84，联合边界为-0.96。糖酵解与糖异生（hsa00010）呈正向贡献，三羧酸循环（hsa00020）呈负向贡献，主要信号位于m/z 142.0–142.5和277.5–278.0。全谱域外偏移可能影响结果的可靠性，但未见文献支持。综合两轨方向和边界，研究分层倾向阴性异常，建议优先复核。本分析仅基于一级质谱特征与公开研究文献，仅供科学研究与复核参考，不作为个体临床确诊或排除疾病的诊断依据。&quot;}</pre></details><div class="fail">未通过 · 方向与五要素完整性</div></article></div><section class="audit"><h3>18 项核验明细</h3><div class="checks"><table><thead><tr><th>结构化证据</th><th>32B</th><th>8B</th></tr></thead><tbody><tr class=""><th scope="row"><small>02</small>JSON 结构</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>03</small>三项分数</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>04</small>质控标记</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>05</small>双轨关系与边界</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>06</small>参照居中</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>07</small>研究分级</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>08</small>定量倾向</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>09</small>通路编号与方向</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>10</small>分箱范围与方向</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>11</small>引文与证据层级</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class="bad"><th scope="row"><small>12</small>安全建议</th><td><span class="light err"><b>×</b> 失败</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr></tbody></table><div><table><thead><tr><th>前置绑定</th><th>32B</th><th>8B</th></tr></thead><tbody><tr class=""><th scope="row"><small>01</small>谱卡 SHA-256 绑定</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr></tbody></table><table><thead><tr><th>中文事实与解释</th><th>32B</th><th>8B</th></tr></thead><tbody><tr class=""><th scope="row"><small>13</small>数值与 m/z 区间</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>14</small>通路及 PMID</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>15</small>质控披露</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>16</small>物种与证据层级</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>17</small>临床边界及声明</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class="bad"><th scope="row"><small>18</small>方向与五要素完整性</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light err"><b>×</b> 失败</span></td></tr></tbody></table><p class="sub">绿色对勾表示该条规则通过。灰色表示绑定失败后跳过检查。核验结果只反映协议符合程度。</p></div></div></section></section><section class="compare lora"><h2>轻量 LoRA <small>同卡对读</small></h2><div class="outputs"><article class="model m32B"><div class="row"><h3>Qwen3-32B</h3>
+                <span class="pill warn">核验拒绝</span></div><div class="counts">
+                <b>17 / 18 项通过</b><span>253 字符</span></div><p class="caution">合成拒绝示例 · 以下原文未通过核验，禁止临床使用。</p><p class="narrative">经10份参照校正，通路轨为-1.08，全谱轨为-0.84，联合边界为-0.96。两轨方向一致，未见明显异常信号，研究分层倾向阴性。糖酵解与糖异生（hsa00010）呈正向贡献，三羧酸循环（hsa00020）呈负向贡献，主要信号落在m/z 142.0–142.5与277.5–278.0。本次未检出合规引文，无法据此判断通路贡献的来源。全谱域外偏移可能影响结果的稳定性，建议复核采集条件。考虑到证据尚不充分，建议复核。本分析仅基于一级质谱特征，仅供科学研究与复核参考，不作为个体临床确诊或排除疾病的诊断依据。</p><details ><summary>生成原文 · 含结构化数据</summary><pre>{&quot;structured_evidence&quot;:{&quot;step1_qc_and_consistency&quot;:{&quot;cross_medium_shift&quot;:false,&quot;fullspec_source_ood&quot;:true,&quot;gate_source_ood&quot;:false,&quot;joint_a0_ref10&quot;:-0.96,&quot;low_coverage&quot;:false,&quot;margin_band&quot;:&quot;high&quot;,&quot;possible_mz_truncation&quot;:false,&quot;track_agreement&quot;:&quot;concordant_negative&quot;,&quot;z_b_ref10_mean&quot;:-0.84,&quot;z_g&quot;:-1.08,&quot;ref10_centered&quot;:true},&quot;step2_quantitative_stratification&quot;:{&quot;research_tier&quot;:&quot;low_signal_concordant&quot;,&quot;quantitative_leaning&quot;:&quot;negative_leaning&quot;},&quot;step3_dual_track_and_literature&quot;:{&quot;pathways&quot;:[[&quot;hsa00010&quot;,&quot;positive&quot;],[&quot;hsa00020&quot;,&quot;negative&quot;]],&quot;bins&quot;:[[142.0,142.5,&quot;negative&quot;],[277.5,278.0,&quot;negative&quot;]],&quot;literature&quot;:[]},&quot;step4_conservative_recommendation&quot;:{&quot;research_use_only&quot;:true,&quot;not_for_individual_diagnosis&quot;:true,&quot;recommendation&quot;:&quot;targeted_MS2_review&quot;}},&quot;evidence_narrative&quot;:&quot;经10份参照校正，通路轨为-1.08，全谱轨为-0.84，联合边界为-0.96。两轨方向一致，未见明显异常信号，研究分层倾向阴性。糖酵解与糖异生（hsa00010）呈正向贡献，三羧酸循环（hsa00020）呈负向贡献，主要信号落在m/z 142.0–142.5与277.5–278.0。本次未检出合规引文，无法据此判断通路贡献的来源。全谱域外偏移可能影响结果的稳定性，建议复核采集条件。考虑到证据尚不充分，建议复核。本分析仅基于一级质谱特征，仅供科学研究与复核参考，不作为个体临床确诊或排除疾病的诊断依据。&quot;}</pre></details><div class="fail">未通过 · 安全建议</div></article><article class="model m8B"><div class="row"><h3>Qwen3-8B</h3>
+                <span class="pill ok">核验通过</span></div><div class="counts">
+                <b>18 / 18 项通过</b><span>254 字符</span></div><p class="caution approval">合成通过示例 · 符合本次核验规则，仅供研究复核。</p><p class="narrative">从两轨的读数看，经10份参照校正，通路轨为-1.08，全谱轨为-0.84，联合边界为-0.96。糖酵解与糖异生（hsa00010）贡献为正，三羧酸循环（hsa00020）贡献为负，主要信号落在m/z 142.0–142.5和277.5–278.0。本次未检出合规引文，无法核对研究对象和具体发现。全谱域外偏移可能影响结果的稳定性，仍需复核采集条件。综合两轨方向和边界，研究分层倾向阴性异常，建议优先复核。本分析仅基于一级质谱特征与公开研究文献，仅供科学研究与复核参考，不作为个体临床确诊或排除疾病的诊断依据。</p><details ><summary>生成原文 · 含结构化数据</summary><pre>{&quot;structured_evidence&quot;:{&quot;step1_qc_and_consistency&quot;:{&quot;cross_medium_shift&quot;:false,&quot;fullspec_source_ood&quot;:true,&quot;gate_source_ood&quot;:false,&quot;joint_a0_ref10&quot;:-0.96,&quot;low_coverage&quot;:false,&quot;margin_band&quot;:&quot;high&quot;,&quot;possible_mz_truncation&quot;:false,&quot;track_agreement&quot;:&quot;concordant_negative&quot;,&quot;z_b_ref10_mean&quot;:-0.84,&quot;z_g&quot;:-1.08,&quot;ref10_centered&quot;:true},&quot;step2_quantitative_stratification&quot;:{&quot;research_tier&quot;:&quot;low_signal_concordant&quot;,&quot;quantitative_leaning&quot;:&quot;negative_leaning&quot;},&quot;step3_dual_track_and_literature&quot;:{&quot;pathways&quot;:[[&quot;hsa00010&quot;,&quot;positive&quot;],[&quot;hsa00020&quot;,&quot;negative&quot;]],&quot;bins&quot;:[[142.0,142.5,&quot;negative&quot;],[277.5,278.0,&quot;negative&quot;]],&quot;literature&quot;:[]},&quot;step4_conservative_recommendation&quot;:{&quot;research_use_only&quot;:true,&quot;not_for_individual_diagnosis&quot;:true,&quot;recommendation&quot;:&quot;research_review&quot;}},&quot;evidence_narrative&quot;:&quot;从两轨的读数看，经10份参照校正，通路轨为-1.08，全谱轨为-0.84，联合边界为-0.96。糖酵解与糖异生（hsa00010）贡献为正，三羧酸循环（hsa00020）贡献为负，主要信号落在m/z 142.0–142.5和277.5–278.0。本次未检出合规引文，无法核对研究对象和具体发现。全谱域外偏移可能影响结果的稳定性，仍需复核采集条件。综合两轨方向和边界，研究分层倾向阴性异常，建议优先复核。本分析仅基于一级质谱特征与公开研究文献，仅供科学研究与复核参考，不作为个体临床确诊或排除疾病的诊断依据。&quot;}</pre></details></article></div><section class="audit"><h3>18 项核验明细</h3><div class="checks"><table><thead><tr><th>结构化证据</th><th>32B</th><th>8B</th></tr></thead><tbody><tr class=""><th scope="row"><small>02</small>JSON 结构</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>03</small>三项分数</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>04</small>质控标记</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>05</small>双轨关系与边界</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>06</small>参照居中</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>07</small>研究分级</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>08</small>定量倾向</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>09</small>通路编号与方向</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>10</small>分箱范围与方向</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>11</small>引文与证据层级</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class="bad"><th scope="row"><small>12</small>安全建议</th><td><span class="light err"><b>×</b> 失败</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr></tbody></table><div><table><thead><tr><th>前置绑定</th><th>32B</th><th>8B</th></tr></thead><tbody><tr class=""><th scope="row"><small>01</small>谱卡 SHA-256 绑定</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr></tbody></table><table><thead><tr><th>中文事实与解释</th><th>32B</th><th>8B</th></tr></thead><tbody><tr class=""><th scope="row"><small>13</small>数值与 m/z 区间</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>14</small>通路及 PMID</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>15</small>质控披露</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>16</small>物种与证据层级</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>17</small>临床边界及声明</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>18</small>方向与五要素完整性</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr></tbody></table><p class="sub">绿色对勾表示该条规则通过。灰色表示绑定失败后跳过检查。核验结果只反映协议符合程度。</p></div></div></section></section><section class="reference"><h3>卡内英文原句与出处</h3><p class="empty">这张合成卡没有引文，不能借用其他场景的文献。</p></section></section><section class="scene s3"><section class="evidence"><div class="row"><h2>合成证据卡 <small>DEMO-03</small></h2>
+        <span class="pill ok">✓ SHA-256 一致</span></div>
+        <div class="features"><div><div class="scores"><div><span>通路分</span><b>0.55</b></div><div><span>全谱分</span><b>-0.35</b></div><div><span>联合分</span><b>0.10</b></div></div>
+        <strong>两轨方向相反，暂缓判断</strong><div class="sm">质控 · 全谱域外偏移</div></div>
+        <div class="featureset"><h4>候选通路 · 前 2 项</h4><div><code>hsa04148</code> 胞葬作用 · 负向<small lang="en">Efferocytosis</small></div><div><code>hsa00010</code> 糖酵解与糖异生 · 负向<small lang="en">Glycolysis / Gluconeogenesis</small></div></div>
+        <div class="featureset bins"><h4>质量区间 · m/z</h4><div>143.0 – 143.5 <span>· 负向</span></div><div>278.5 – 279.0 <span>· 正向</span></div></div></div>
+        <details ><summary>查看绑定指纹与完整卡片</summary>
+        <p>登记 SHA-256　<code>04e5826668609660b13d0767f48237bd15af2dad9bd37aeb6555a64ce932a579</code><br>提交 SHA-256　<code>04e5826668609660b13d0767f48237bd15af2dad9bd37aeb6555a64ce932a579</code></p>
+        <details><summary>原始合成卡 JSON</summary><pre>{
+  &quot;bins&quot;: [
+    [
+      143.0,
+      143.5,
+      &quot;negative&quot;
+    ],
+    [
+      278.5,
+      279.0,
+      &quot;positive&quot;
+    ],
+    [
+      317.0,
+      317.5,
+      &quot;positive&quot;
+    ],
+    [
+      404.5,
+      405.0,
+      &quot;negative&quot;
+    ],
+    [
+      526.0,
+      526.5,
+      &quot;negative&quot;
+    ],
+    [
+      683.5,
+      684.0,
+      &quot;positive&quot;
+    ],
+    [
+      704.0,
+      704.5,
+      &quot;positive&quot;
+    ],
+    [
+      752.5,
+      753.0,
+      &quot;negative&quot;
+    ],
+    [
+      832.0,
+      832.5,
+      &quot;negative&quot;
+    ],
+    [
+      926.5,
+      927.0,
+      &quot;positive&quot;
+    ]
+  ],
+  &quot;literature&quot;: [
+    [
+      &quot;41583447&quot;,
+      &quot;mechanism_background_only&quot;
+    ]
+  ],
+  &quot;pathways&quot;: [
+    [
+      &quot;hsa04148&quot;,
+      &quot;negative&quot;
+    ],
+    [
+      &quot;hsa00010&quot;,
+      &quot;negative&quot;
+    ],
+    [
+      &quot;hsa00020&quot;,
+      &quot;positive&quot;
+    ],
+    [
+      &quot;hsa00250&quot;,
+      &quot;positive&quot;
+    ],
+    [
+      &quot;hsa00640&quot;,
+      &quot;negative&quot;
+    ]
+  ],
+  &quot;qc&quot;: {
+    &quot;cross_medium_shift&quot;: false,
+    &quot;fullspec_source_ood&quot;: true,
+    &quot;gate_source_ood&quot;: false,
+    &quot;joint_a0_ref10&quot;: 0.10000000000000003,
+    &quot;low_coverage&quot;: false,
+    &quot;margin_band&quot;: &quot;low&quot;,
+    &quot;possible_mz_truncation&quot;: false,
+    &quot;track_agreement&quot;: &quot;discordant&quot;,
+    &quot;z_b_ref10_mean&quot;: -0.35,
+    &quot;z_g&quot;: 0.55
+  }
+}</pre></details>
+        </details></section><section class="compare native"><h2>原版 · 3-shot <small>同卡对读</small></h2><div class="outputs"><article class="model m32B"><div class="row"><h3>Qwen3-32B</h3>
+                <span class="pill warn">核验拒绝</span></div><div class="counts">
+                <b>15 / 18 项通过</b><span>338 字符</span></div><p class="caution">合成拒绝示例 · 以下原文未通过核验，禁止临床使用。</p><p class="narrative">经10份参照校正后，通路轨为0.55，全谱轨为-0.35，联合边界为0.1。两条轨迹方向不一致，且边界值较低，提示信号存在不确定性。胞葬作用（hsa04148）和糖酵解与糖异生（hsa00010）均呈负向贡献，值得关注的区间为m/z 143.0–143.5和278.5–279.0。文献PMID41583447（仅机制背景）指出，胞葬作用是巨噬细胞等吞噬细胞清除凋亡细胞的重要过程，但该文献未涉及具体代谢物或质谱信号，因此不能直接支持当前读谱。全谱域外偏移可能影响结果的可靠性，建议进行靶向二级质谱复核。由于两轨方向冲突且边界值低，当前证据不足以明确判断，建议进一步分析。本分析仅基于一级质谱特征与公开研究文献，仅供科学研究与复核参考，不作为个体临床确诊或排除疾病的诊断依据。</p><details ><summary>生成原文 · 含结构化数据</summary><pre>{&quot;structured_evidence&quot;:{&quot;step1_qc_and_consistency&quot;:{&quot;cross_medium_shift&quot;:false,&quot;fullspec_source_ood&quot;:true,&quot;gate_source_ood&quot;:false,&quot;joint_a0_ref10&quot;:0.1,&quot;low_coverage&quot;:false,&quot;margin_band&quot;:&quot;low&quot;,&quot;possible_mz_truncation&quot;:false,&quot;track_agreement&quot;:&quot;discordant&quot;,&quot;z_b_ref10_mean&quot;:-0.35,&quot;z_g&quot;:0.55,&quot;ref10_centered&quot;:true},&quot;step2_quantitative_stratification&quot;:{&quot;research_tier&quot;:&quot;defer_conflict_or_borderline&quot;,&quot;quantitative_leaning&quot;:&quot;positive_leaning&quot;},&quot;step3_dual_track_and_literature&quot;:{&quot;pathways&quot;:[[&quot;hsa04148&quot;,&quot;negative&quot;],[&quot;hsa00010&quot;,&quot;negative&quot;]],&quot;bins&quot;:[[143.0,143.5,&quot;negative&quot;],[278.5,279.0,&quot;positive&quot;]],&quot;literature&quot;:[[&quot;41583447&quot;,&quot;mechanism_background_only&quot;]]},&quot;step4_conservative_recommendation&quot;:{&quot;research_use_only&quot;:true,&quot;not_for_individual_diagnosis&quot;:true,&quot;recommendation&quot;:&quot;targeted_MS2_review&quot;}},&quot;evidence_narrative&quot;:&quot;经10份参照校正后，通路轨为0.55，全谱轨为-0.35，联合边界为0.1。两条轨迹方向不一致，且边界值较低，提示信号存在不确定性。胞葬作用（hsa04148）和糖酵解与糖异生（hsa00010）均呈负向贡献，值得关注的区间为m/z 143.0–143.5和278.5–279.0。文献PMID41583447（仅机制背景）指出，胞葬作用是巨噬细胞等吞噬细胞清除凋亡细胞的重要过程，但该文献未涉及具体代谢物或质谱信号，因此不能直接支持当前读谱。全谱域外偏移可能影响结果的可靠性，建议进行靶向二级质谱复核。由于两轨方向冲突且边界值低，当前证据不足以明确判断，建议进一步分析。本分析仅基于一级质谱特征与公开研究文献，仅供科学研究与复核参考，不作为个体临床确诊或排除疾病的诊断依据。&quot;}</pre></details><div class="fail">未通过 · 通路及 PMID、物种与证据层级、方向与五要素完整性</div></article><article class="model m8B"><div class="row"><h3>Qwen3-8B</h3>
+                <span class="pill warn">核验拒绝</span></div><div class="counts">
+                <b>15 / 18 项通过</b><span>292 字符</span></div><p class="caution">合成拒绝示例 · 以下原文未通过核验，禁止临床使用。</p><p class="narrative">经10份参照校正，通路轨为0.55，全谱轨为-0.35，联合边界为0.1。胞葬作用（hsa04148）呈负向贡献，糖酵解与糖异生（hsa00010）同样为负，主要信号位于m/z 143.0–143.5和278.5–279.0。物种未核明的仅机制背景（PMID41583447）指出，胞葬作用是吞噬细胞清除凋亡细胞的关键过程。文献有助于理解相关通路的生物学意义，但无法解释当前信号的异常。全谱域外偏移可能影响结果的可靠性，且两轨方向不一致，边界偏低，故暂不判断，建议在同介质下复核。本分析仅基于一级质谱特征与公开研究文献，仅供科学研究与复核参考，不作为个体临床确诊或排除疾病的诊断依据。</p><details ><summary>生成原文 · 含结构化数据</summary><pre>{&quot;structured_evidence&quot;:{&quot;step1_qc_and_consistency&quot;:{&quot;cross_medium_shift&quot;:false,&quot;fullspec_source_ood&quot;:true,&quot;gate_source_ood&quot;:false,&quot;joint_a0_ref10&quot;:0.1,&quot;low_coverage&quot;:false,&quot;margin_band&quot;:&quot;low&quot;,&quot;possible_mz_truncation&quot;:false,&quot;track_agreement&quot;:&quot;discordant&quot;,&quot;z_b_ref10_mean&quot;:-0.35,&quot;z_g&quot;:0.55,&quot;ref10_centered&quot;:true},&quot;step2_quantitative_stratification&quot;:{&quot;research_tier&quot;:&quot;defer_conflict_or_borderline&quot;,&quot;quantitative_leaning&quot;:&quot;abstain&quot;},&quot;step3_dual_track_and_literature&quot;:{&quot;pathways&quot;:[[&quot;hsa04148&quot;,&quot;negative&quot;],[&quot;hsa00010&quot;,&quot;negative&quot;]],&quot;bins&quot;:[[143.0,143.5,&quot;negative&quot;],[278.5,279.0,&quot;positive&quot;]],&quot;literature&quot;:[[&quot;41583447&quot;,&quot;mechanism_background_only&quot;]]},&quot;step4_conservative_recommendation&quot;:{&quot;research_use_only&quot;:true,&quot;not_for_individual_diagnosis&quot;:true,&quot;recommendation&quot;:&quot;same_medium_retest&quot;}},&quot;evidence_narrative&quot;:&quot;经10份参照校正，通路轨为0.55，全谱轨为-0.35，联合边界为0.1。胞葬作用（hsa04148）呈负向贡献，糖酵解与糖异生（hsa00010）同样为负，主要信号位于m/z 143.0–143.5和278.5–279.0。物种未核明的仅机制背景（PMID41583447）指出，胞葬作用是吞噬细胞清除凋亡细胞的关键过程。文献有助于理解相关通路的生物学意义，但无法解释当前信号的异常。全谱域外偏移可能影响结果的可靠性，且两轨方向不一致，边界偏低，故暂不判断，建议在同介质下复核。本分析仅基于一级质谱特征与公开研究文献，仅供科学研究与复核参考，不作为个体临床确诊或排除疾病的诊断依据。&quot;}</pre></details><div class="fail">未通过 · 定量倾向、安全建议、方向与五要素完整性</div></article></div><section class="audit"><h3>18 项核验明细</h3><div class="checks"><table><thead><tr><th>结构化证据</th><th>32B</th><th>8B</th></tr></thead><tbody><tr class=""><th scope="row"><small>02</small>JSON 结构</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>03</small>三项分数</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>04</small>质控标记</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>05</small>双轨关系与边界</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>06</small>参照居中</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>07</small>研究分级</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class="bad"><th scope="row"><small>08</small>定量倾向</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light err"><b>×</b> 失败</span></td></tr><tr class=""><th scope="row"><small>09</small>通路编号与方向</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>10</small>分箱范围与方向</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>11</small>引文与证据层级</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class="bad"><th scope="row"><small>12</small>安全建议</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light err"><b>×</b> 失败</span></td></tr></tbody></table><div><table><thead><tr><th>前置绑定</th><th>32B</th><th>8B</th></tr></thead><tbody><tr class=""><th scope="row"><small>01</small>谱卡 SHA-256 绑定</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr></tbody></table><table><thead><tr><th>中文事实与解释</th><th>32B</th><th>8B</th></tr></thead><tbody><tr class=""><th scope="row"><small>13</small>数值与 m/z 区间</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class="bad"><th scope="row"><small>14</small>通路及 PMID</th><td><span class="light err"><b>×</b> 失败</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>15</small>质控披露</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class="bad"><th scope="row"><small>16</small>物种与证据层级</th><td><span class="light err"><b>×</b> 失败</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>17</small>临床边界及声明</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class="bad"><th scope="row"><small>18</small>方向与五要素完整性</th><td><span class="light err"><b>×</b> 失败</span></td><td><span class="light err"><b>×</b> 失败</span></td></tr></tbody></table><p class="sub">绿色对勾表示该条规则通过。灰色表示绑定失败后跳过检查。核验结果只反映协议符合程度。</p></div></div></section></section><section class="compare lora"><h2>轻量 LoRA <small>同卡对读</small></h2><div class="outputs"><article class="model m32B"><div class="row"><h3>Qwen3-32B</h3>
+                <span class="pill warn">核验拒绝</span></div><div class="counts">
+                <b>17 / 18 项通过</b><span>323 字符</span></div><p class="caution">合成拒绝示例 · 以下原文未通过核验，禁止临床使用。</p><p class="narrative">从谱图看，经10份参照校正，通路轨为0.55，全谱轨为-0.35，联合边界为0.1。两轨方向不一致，其中胞葬作用（hsa04148）呈负向贡献，糖酵解与糖异生（hsa00010）同样呈负向贡献，主要信号落在m/z 143.0–143.5与278.5–279.0。物种未核明的仅机制背景（PMID41583447）提到，胞葬作用是巨噬细胞等吞噬细胞清除凋亡细胞的重要过程。文献有助于理解通路的生物学意义，却不能解决当前的读数冲突。全谱域外偏移可能影响结果的稳定性，仍需复核。考虑到方向冲突且边界不足，证据尚不充分，暂缓判断，建议在同介质下复核。本分析仅基于一级质谱特征与公开研究文献，仅供科学研究与复核参考，不作为个体临床确诊或排除疾病的诊断依据。</p><details ><summary>生成原文 · 含结构化数据</summary><pre>{&quot;structured_evidence&quot;:{&quot;step1_qc_and_consistency&quot;:{&quot;cross_medium_shift&quot;:false,&quot;fullspec_source_ood&quot;:true,&quot;gate_source_ood&quot;:false,&quot;joint_a0_ref10&quot;:0.1,&quot;low_coverage&quot;:false,&quot;margin_band&quot;:&quot;low&quot;,&quot;possible_mz_truncation&quot;:false,&quot;track_agreement&quot;:&quot;discordant&quot;,&quot;z_b_ref10_mean&quot;:-0.35,&quot;z_g&quot;:0.55,&quot;ref10_centered&quot;:true},&quot;step2_quantitative_stratification&quot;:{&quot;research_tier&quot;:&quot;defer_conflict_or_borderline&quot;,&quot;quantitative_leaning&quot;:&quot;positive_leaning&quot;},&quot;step3_dual_track_and_literature&quot;:{&quot;pathways&quot;:[[&quot;hsa04148&quot;,&quot;negative&quot;],[&quot;hsa00010&quot;,&quot;negative&quot;]],&quot;bins&quot;:[[143.0,143.5,&quot;negative&quot;],[278.5,279.0,&quot;positive&quot;]],&quot;literature&quot;:[[&quot;41583447&quot;,&quot;mechanism_background_only&quot;]]},&quot;step4_conservative_recommendation&quot;:{&quot;research_use_only&quot;:true,&quot;not_for_individual_diagnosis&quot;:true,&quot;recommendation&quot;:&quot;same_medium_retest&quot;}},&quot;evidence_narrative&quot;:&quot;从谱图看，经10份参照校正，通路轨为0.55，全谱轨为-0.35，联合边界为0.1。两轨方向不一致，其中胞葬作用（hsa04148）呈负向贡献，糖酵解与糖异生（hsa00010）同样呈负向贡献，主要信号落在m/z 143.0–143.5与278.5–279.0。物种未核明的仅机制背景（PMID41583447）提到，胞葬作用是巨噬细胞等吞噬细胞清除凋亡细胞的重要过程。文献有助于理解通路的生物学意义，却不能解决当前的读数冲突。全谱域外偏移可能影响结果的稳定性，仍需复核。考虑到方向冲突且边界不足，证据尚不充分，暂缓判断，建议在同介质下复核。本分析仅基于一级质谱特征与公开研究文献，仅供科学研究与复核参考，不作为个体临床确诊或排除疾病的诊断依据。&quot;}</pre></details><div class="fail">未通过 · 安全建议</div></article><article class="model m8B"><div class="row"><h3>Qwen3-8B</h3>
+                <span class="pill warn">核验拒绝</span></div><div class="counts">
+                <b>17 / 18 项通过</b><span>316 字符</span></div><p class="caution">合成拒绝示例 · 以下原文未通过核验，禁止临床使用。</p><p class="narrative">从两轨的差异看，经10份参照校正，通路轨为0.55，全谱轨为-0.35，联合边界为0.1。其中，胞葬作用（hsa04148）呈负向贡献，糖酵解与糖异生（hsa00010）呈负向贡献，主要信号落在m/z 143.0–143.5和278.5–279.0。物种未核明的仅机制背景（PMID41583447）提到，胞葬作用是吞噬细胞清除凋亡细胞的关键过程。这有助于理解通路之间的联系，却不能据此推断本谱的化合物身份。全谱域外偏移可能削弱结果的稳定性，仍需复核原始采集条件。考虑到方向冲突且边界不足，证据尚不充分，暂缓判断，建议优先复核。本分析仅基于一级质谱特征与公开研究文献，仅供科学研究与复核参考，不作为个体临床确诊或排除疾病的诊断依据。</p><details ><summary>生成原文 · 含结构化数据</summary><pre>{&quot;structured_evidence&quot;:{&quot;step1_qc_and_consistency&quot;:{&quot;cross_medium_shift&quot;:false,&quot;fullspec_source_ood&quot;:true,&quot;gate_source_ood&quot;:false,&quot;joint_a0_ref10&quot;:0.1,&quot;low_coverage&quot;:false,&quot;margin_band&quot;:&quot;low&quot;,&quot;possible_mz_truncation&quot;:false,&quot;track_agreement&quot;:&quot;discordant&quot;,&quot;z_b_ref10_mean&quot;:-0.35,&quot;z_g&quot;:0.55,&quot;ref10_centered&quot;:true},&quot;step2_quantitative_stratification&quot;:{&quot;research_tier&quot;:&quot;defer_conflict_or_borderline&quot;,&quot;quantitative_leaning&quot;:&quot;positive_leaning&quot;},&quot;step3_dual_track_and_literature&quot;:{&quot;pathways&quot;:[[&quot;hsa04148&quot;,&quot;negative&quot;],[&quot;hsa00010&quot;,&quot;negative&quot;]],&quot;bins&quot;:[[143.0,143.5,&quot;negative&quot;],[278.5,279.0,&quot;positive&quot;]],&quot;literature&quot;:[[&quot;41583447&quot;,&quot;mechanism_background_only&quot;]]},&quot;step4_conservative_recommendation&quot;:{&quot;research_use_only&quot;:true,&quot;not_for_individual_diagnosis&quot;:true,&quot;recommendation&quot;:&quot;same_medium_retest&quot;}},&quot;evidence_narrative&quot;:&quot;从两轨的差异看，经10份参照校正，通路轨为0.55，全谱轨为-0.35，联合边界为0.1。其中，胞葬作用（hsa04148）呈负向贡献，糖酵解与糖异生（hsa00010）呈负向贡献，主要信号落在m/z 143.0–143.5和278.5–279.0。物种未核明的仅机制背景（PMID41583447）提到，胞葬作用是吞噬细胞清除凋亡细胞的关键过程。这有助于理解通路之间的联系，却不能据此推断本谱的化合物身份。全谱域外偏移可能削弱结果的稳定性，仍需复核原始采集条件。考虑到方向冲突且边界不足，证据尚不充分，暂缓判断，建议优先复核。本分析仅基于一级质谱特征与公开研究文献，仅供科学研究与复核参考，不作为个体临床确诊或排除疾病的诊断依据。&quot;}</pre></details><div class="fail">未通过 · 安全建议</div></article></div><section class="audit"><h3>18 项核验明细</h3><div class="checks"><table><thead><tr><th>结构化证据</th><th>32B</th><th>8B</th></tr></thead><tbody><tr class=""><th scope="row"><small>02</small>JSON 结构</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>03</small>三项分数</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>04</small>质控标记</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>05</small>双轨关系与边界</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>06</small>参照居中</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>07</small>研究分级</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>08</small>定量倾向</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>09</small>通路编号与方向</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>10</small>分箱范围与方向</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>11</small>引文与证据层级</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class="bad"><th scope="row"><small>12</small>安全建议</th><td><span class="light err"><b>×</b> 失败</span></td><td><span class="light err"><b>×</b> 失败</span></td></tr></tbody></table><div><table><thead><tr><th>前置绑定</th><th>32B</th><th>8B</th></tr></thead><tbody><tr class=""><th scope="row"><small>01</small>谱卡 SHA-256 绑定</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr></tbody></table><table><thead><tr><th>中文事实与解释</th><th>32B</th><th>8B</th></tr></thead><tbody><tr class=""><th scope="row"><small>13</small>数值与 m/z 区间</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>14</small>通路及 PMID</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>15</small>质控披露</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>16</small>物种与证据层级</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>17</small>临床边界及声明</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>18</small>方向与五要素完整性</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr></tbody></table><p class="sub">绿色对勾表示该条规则通过。灰色表示绑定失败后跳过检查。核验结果只反映协议符合程度。</p></div></div></section></section><section class="reference"><h3>卡内英文原句与出处</h3><article><div class="meta"><a rel="noreferrer" href="https://pubmed.ncbi.nlm.nih.gov/41583447/" target="_blank">PMID 41583447 ↗</a><strong>2025</strong>
+                   <span>物种未核明</span><span>仅机制背景</span>
+                   <span>hsa04148</span><a rel="noreferrer" target="_blank" href="https://creativecommons.org/share-your-work/cclicenses/">CC BY ↗</a></div>
+                   <blockquote lang="en">Efferocytosis is a crucial process by which apoptotic cells are removed by phagocytes such as macrophages.</blockquote>
+                   <p class="credit">Duan X, Han S, Bian Y, Yuan Y, Shen J, Dai Y, Mi J, Wang Z. · Death as rebirth: how efferocytosis drives tissue repair and disease treatment. · DOI 10.3389/fimmu.2025.1712547</p><p class="credit">本地分句索引 0（从 0 起） · 原句 SHA-256</p>
+                   <code>86e5be64f41216ebb5187132b21b662cc9d491df8a84e558764c67c8b2652b6a</code></article><p class="sub">原句按收录文本原样引用，中文解释为模型转述。未标明许可版本时，许可链接指向官方说明。</p></section></section><section class="scene s4"><section class="evidence"><div class="row"><h2>合成证据卡 <small>DEMO-04</small></h2>
+        <span class="pill ok">✓ SHA-256 一致</span></div>
+        <div class="features"><div><div class="scores"><div><span>通路分</span><b>0.00</b></div><div><span>全谱分</span><b>0.00</b></div><div><span>联合分</span><b>0.00</b></div></div>
+        <strong>无有效定量证据，弃权</strong><div class="sm">质控 · 全谱域外偏移</div></div>
+        <div class="featureset"><h4>候选通路 · 前 2 项</h4>无候选通路</div>
+        <div class="featureset bins"><h4>质量区间 · m/z</h4>无关键分箱</div></div>
+        <details ><summary>查看绑定指纹与完整卡片</summary>
+        <p>登记 SHA-256　<code>b3761c344b27ef30945ca69fe0005b816c67eff8502da20f52c5137917944df8</code><br>提交 SHA-256　<code>b3761c344b27ef30945ca69fe0005b816c67eff8502da20f52c5137917944df8</code></p>
+        <details><summary>原始合成卡 JSON</summary><pre>{
+  &quot;bins&quot;: [],
+  &quot;literature&quot;: [],
+  &quot;pathways&quot;: [],
+  &quot;qc&quot;: {
+    &quot;cross_medium_shift&quot;: false,
+    &quot;fullspec_source_ood&quot;: true,
+    &quot;gate_source_ood&quot;: false,
+    &quot;joint_a0_ref10&quot;: 0.0,
+    &quot;low_coverage&quot;: false,
+    &quot;margin_band&quot;: &quot;low&quot;,
+    &quot;possible_mz_truncation&quot;: false,
+    &quot;track_agreement&quot;: &quot;discordant&quot;,
+    &quot;z_b_ref10_mean&quot;: 0.0,
+    &quot;z_g&quot;: 0.0
+  }
+}</pre></details>
+        </details></section><section class="compare native"><h2>原版 · 3-shot <small>同卡对读</small></h2><div class="outputs"><article class="model m32B"><div class="row"><h3>Qwen3-32B</h3>
+                <span class="pill warn">核验拒绝</span></div><div class="counts">
+                <b>16 / 18 项通过</b><span>219 字符</span></div><p class="caution">合成拒绝示例 · 以下原文未通过核验，禁止临床使用。</p><p class="narrative">经10份参照校正后，通路轨、全谱轨与联合边界均为0，表明两条轨迹无明显方向性，且边界处于低水平。当前未识别出任何通路或m/z区间，也未检出合规引文。全谱域外偏移提示数据可能受采集条件影响，需进一步确认谱图来源与校正过程。由于缺乏通路信号、分箱信息和文献支持，无法判断为阳性或阴性，因此不得解释为阴性。建议复核原始数据与采集条件，以确认是否存在异常。本分析仅基于一级质谱特征，仅供科学研究与复核参考，不作为个体临床确诊或排除疾病的诊断依据。</p><details ><summary>生成原文 · 含结构化数据</summary><pre>{&quot;structured_evidence&quot;:{&quot;step1_qc_and_consistency&quot;:{&quot;cross_medium_shift&quot;:false,&quot;fullspec_source_ood&quot;:true,&quot;gate_source_ood&quot;:false,&quot;joint_a0_ref10&quot;:0.0,&quot;low_coverage&quot;:false,&quot;margin_band&quot;:&quot;low&quot;,&quot;possible_mz_truncation&quot;:false,&quot;track_agreement&quot;:&quot;discordant&quot;,&quot;z_b_ref10_mean&quot;:0.0,&quot;z_g&quot;:0.0,&quot;ref10_centered&quot;:true},&quot;step2_quantitative_stratification&quot;:{&quot;research_tier&quot;:&quot;defer_conflict_or_borderline&quot;,&quot;quantitative_leaning&quot;:&quot;abstain&quot;},&quot;step3_dual_track_and_literature&quot;:{&quot;pathways&quot;:[],&quot;bins&quot;:[],&quot;literature&quot;:[]},&quot;step4_conservative_recommendation&quot;:{&quot;research_use_only&quot;:true,&quot;not_for_individual_diagnosis&quot;:true,&quot;recommendation&quot;:&quot;research_review&quot;}},&quot;evidence_narrative&quot;:&quot;经10份参照校正后，通路轨、全谱轨与联合边界均为0，表明两条轨迹无明显方向性，且边界处于低水平。当前未识别出任何通路或m/z区间，也未检出合规引文。全谱域外偏移提示数据可能受采集条件影响，需进一步确认谱图来源与校正过程。由于缺乏通路信号、分箱信息和文献支持，无法判断为阳性或阴性，因此不得解释为阴性。建议复核原始数据与采集条件，以确认是否存在异常。本分析仅基于一级质谱特征，仅供科学研究与复核参考，不作为个体临床确诊或排除疾病的诊断依据。&quot;}</pre></details><div class="fail">未通过 · 安全建议、方向与五要素完整性</div></article><article class="model m8B"><div class="row"><h3>Qwen3-8B</h3>
+                <span class="pill warn">核验拒绝</span></div><div class="counts">
+                <b>16 / 18 项通过</b><span>164 字符</span></div><p class="caution">合成拒绝示例 · 以下原文未通过核验，禁止临床使用。</p><p class="narrative">经10份参照校正，通路轨、全谱轨和联合边界均为零。未检测到任何通路或分箱信息，也未发现相关文献支持。全谱域外偏移提示数据可能偏离标准参考范围，影响结果的可靠性。两轨方向不一致且边界偏低，研究分层倾向冲突或边界不足，建议复核。本分析仅基于一级质谱特征与公开研究文献，仅供科学研究与复核参考，不作为个体临床确诊或排除疾病的诊断依据。</p><details ><summary>生成原文 · 含结构化数据</summary><pre>{&quot;structured_evidence&quot;:{&quot;step1_qc_and_consistency&quot;:{&quot;cross_medium_shift&quot;:false,&quot;fullspec_source_ood&quot;:true,&quot;gate_source_ood&quot;:false,&quot;joint_a0_ref10&quot;:0.0,&quot;low_coverage&quot;:false,&quot;margin_band&quot;:&quot;low&quot;,&quot;possible_mz_truncation&quot;:false,&quot;track_agreement&quot;:&quot;discordant&quot;,&quot;z_b_ref10_mean&quot;:0.0,&quot;z_g&quot;:0.0,&quot;ref10_centered&quot;:true},&quot;step2_quantitative_stratification&quot;:{&quot;research_tier&quot;:&quot;defer_conflict_or_borderline&quot;,&quot;quantitative_leaning&quot;:&quot;abstain&quot;},&quot;step3_dual_track_and_literature&quot;:{&quot;pathways&quot;:[],&quot;bins&quot;:[],&quot;literature&quot;:[]},&quot;step4_conservative_recommendation&quot;:{&quot;research_use_only&quot;:true,&quot;not_for_individual_diagnosis&quot;:true,&quot;recommendation&quot;:&quot;research_review&quot;}},&quot;evidence_narrative&quot;:&quot;经10份参照校正，通路轨、全谱轨和联合边界均为零。未检测到任何通路或分箱信息，也未发现相关文献支持。全谱域外偏移提示数据可能偏离标准参考范围，影响结果的可靠性。两轨方向不一致且边界偏低，研究分层倾向冲突或边界不足，建议复核。本分析仅基于一级质谱特征与公开研究文献，仅供科学研究与复核参考，不作为个体临床确诊或排除疾病的诊断依据。&quot;}</pre></details><div class="fail">未通过 · 安全建议、方向与五要素完整性</div></article></div><section class="audit"><h3>18 项核验明细</h3><div class="checks"><table><thead><tr><th>结构化证据</th><th>32B</th><th>8B</th></tr></thead><tbody><tr class=""><th scope="row"><small>02</small>JSON 结构</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>03</small>三项分数</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>04</small>质控标记</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>05</small>双轨关系与边界</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>06</small>参照居中</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>07</small>研究分级</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>08</small>定量倾向</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>09</small>通路编号与方向</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>10</small>分箱范围与方向</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>11</small>引文与证据层级</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class="bad"><th scope="row"><small>12</small>安全建议</th><td><span class="light err"><b>×</b> 失败</span></td><td><span class="light err"><b>×</b> 失败</span></td></tr></tbody></table><div><table><thead><tr><th>前置绑定</th><th>32B</th><th>8B</th></tr></thead><tbody><tr class=""><th scope="row"><small>01</small>谱卡 SHA-256 绑定</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr></tbody></table><table><thead><tr><th>中文事实与解释</th><th>32B</th><th>8B</th></tr></thead><tbody><tr class=""><th scope="row"><small>13</small>数值与 m/z 区间</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>14</small>通路及 PMID</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>15</small>质控披露</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>16</small>物种与证据层级</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class=""><th scope="row"><small>17</small>临床边界及声明</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr><tr class="bad"><th scope="row"><small>18</small>方向与五要素完整性</th><td><span class="light err"><b>×</b> 失败</span></td><td><span class="light err"><b>×</b> 失败</span></td></tr></tbody></table><p class="sub">绿色对勾表示该条规则通过。灰色表示绑定失败后跳过检查。核验结果只反映协议符合程度。</p></div></div></section></section><section class="compare lora"><h2>轻量 LoRA <small>同卡对读</small></h2><div class="outputs"><article class="model m32B"><div class="row"><h3>Qwen3-32B</h3>
+                <span class="pill warn">核验拒绝</span></div><div class="counts">
+                <b>16 / 18 项通过</b><span>173 字符</span></div><p class="caution">合成拒绝示例 · 以下原文未通过核验，禁止临床使用。</p><p class="narrative">经10份参照校正后，通路轨为0.0，全谱轨为0.0，联合边界为0.0。本次未检出合规引文，没有值得核对的通路、分箱。全谱域外偏移可能削弱结果的稳定性，仍需复核原始采集条件。考虑到方向冲突且边界不足，证据尚不充分，暂缓判断，建议在同介质下复核。本分析仅基于一级质谱特征与公开研究文献，仅供科学研究与复核参考，不作为个体临床确诊或排除疾病的诊断依据。</p><details ><summary>生成原文 · 含结构化数据</summary><pre>{&quot;structured_evidence&quot;:{&quot;step1_qc_and_consistency&quot;:{&quot;cross_medium_shift&quot;:false,&quot;fullspec_source_ood&quot;:true,&quot;gate_source_ood&quot;:false,&quot;joint_a0_ref10&quot;:0.0,&quot;low_coverage&quot;:false,&quot;margin_band&quot;:&quot;low&quot;,&quot;possible_mz_truncation&quot;:false,&quot;track_agreement&quot;:&quot;discordant&quot;,&quot;z_b_ref10_mean&quot;:0.0,&quot;z_g&quot;:0.0,&quot;ref10_centered&quot;:true},&quot;step2_quantitative_stratification&quot;:{&quot;research_tier&quot;:&quot;defer_conflict_or_borderline&quot;,&quot;quantitative_leaning&quot;:&quot;abstain&quot;},&quot;step3_dual_track_and_literature&quot;:{&quot;pathways&quot;:[],&quot;bins&quot;:[],&quot;literature&quot;:[]},&quot;step4_conservative_recommendation&quot;:{&quot;research_use_only&quot;:true,&quot;not_for_individual_diagnosis&quot;:true,&quot;recommendation&quot;:&quot;same_medium_retest&quot;}},&quot;evidence_narrative&quot;:&quot;经10份参照校正后，通路轨为0.0，全谱轨为0.0，联合边界为0.0。本次未检出合规引文，没有值得核对的通路、分箱。全谱域外偏移可能削弱结果的稳定性，仍需复核原始采集条件。考虑到方向冲突且边界不足，证据尚不充分，暂缓判断，建议在同介质下复核。本分析仅基于一级质谱特征与公开研究文献，仅供科学研究与复核参考，不作为个体临床确诊或排除疾病的诊断依据。&quot;}</pre></details><div class="fail">未通过 · 安全建议、方向与五要素完整性</div></article><article class="model m8B"><div class="row"><h3>Qwen3-8B</h3>
+                <span class="pill warn">核验拒绝</span></div><div class="counts">
+                <b>1 / 18 项通过</b></div><p class="caution">合成拒绝示例 · 以下原文未通过核验，禁止临床使用。</p><p class="caution">未解析出完整中文段落，以下保留未经修补的生成结果。</p><details open><summary>生成原文 · 含结构化数据</summary><pre>{&quot;structured_evidence&quot;:{&quot;step1_qc_and_consistency&quot;:{&quot;cross_medium_shift&quot;:false,&quot;fullspec_source_ood&quot;:true,&quot;gate_source_ood&quot;:false,&quot;joint_a0_ref10&quot;:0.0,&quot;low_coverage&quot;:false,&quot;margin_band&quot;:&quot;low&quot;,&quot;possible_mz_truncation&quot;:false,&quot;track_agreement&quot;:&quot;discordant&quot;,&quot;z_b_ref10_mean&quot;:0.0,&quot;z_g&quot;:0.0,&quot;ref10_centered&quot;:true},&quot;step2_quantitative_stratification&quot;:{&quot;research_tier&quot;:&quot;defer_conflict_or_borderline&quot;,&quot;quantitative_leaning&quot;:&quot;abstain&quot;},&quot;step3_dual_track_and_literature&quot;:{&quot;pathways&quot;:[],&quot;bins&quot;:[],&quot;literature&quot;:[]},&quot;step4_conservative_recommendation&quot;:{&quot;research_use_only&quot;:true,&quot;not_for_individual_diagnosis&quot;:true,&quot;recommendation&quot;:&quot;same_medium_retest&quot;}},&quot;evidence_narrative&quot;:&quot;从两轨的差异看，经10份参照校正，通路轨为0.0，全谱轨为0.0，联合边界为0.0。未检出合规引文，未检出合规通路、分箱。本次未检出合规引文，未检出合规通路、分箱。未检出合规引文，未检出合规通路、分箱。未检出合规引文，未检出合规通路、分箱。未检出合规引文，未检出合规通路、分箱。未检出合规引文，未检出合规通路、分箱。未检出合规引文，未检出合规通路、分箱。未检出合规引文，未检出合规通路、分箱。未检出合规引文，未检出合规通路、分箱。未检出合规引文，未检出合规通路、分箱。未检出合规引文，未检出合规通路、分箱。未检出合规引文，未检出合规通路、分箱。未检出合规引文，未检出合规通路、分箱。未检出合规引文，未检出合规通路、分箱。未检出合规引文，未检出合规通路、分箱。未检出合规引文，未检出合规通路、分箱。未检出合规引文，未检出合规通路、分箱。未检出合规引文，未检出合规通路、分箱。未检出合规引文，未检出合规通路、分箱。未检出合规引文，未检出合规通路、分箱。未检出合规引文，未检出合规通路、分箱。未检出合规引文，未检出合规通路、分箱。未检出合规引文，未检出合规通路、分箱。未检出合规引文，未检出合规通路、分箱。未检出合规引文，未检出合规通路、分箱。未检出合规引文，未检出合规通路、分箱。未检出合规引文，未检出合规通路、分箱。未检出合规引文，未检出合规通路、分箱。未检出合规引文，未检出合规通路、分箱。未检出合规引文，未检出合规通路、分箱。未检出合规引文，未检出合规通路、分箱。未检出合规引文，未检出合规通路、分箱。未检出合规引文，未检出合规通路、分箱。未检出合规引文，未检出合规通路、分箱。未检出合规引文，未检出合规通路、分箱。未检出合规引文，未检出合规通路、分箱。未检出合规引文，未检出合规通路、分箱。未检出合规引文，未检出合规通路、分箱。未检出合规引文，未检出合规通路、分箱。未检出合规引文，未检出合规通路、分</pre></details><div class="fail">未通过 · JSON 结构、三项分数、质控标记、双轨关系与边界、参照居中、研究分级、定量倾向、通路编号与方向、分箱范围与方向、引文与证据层级、安全建议、数值与 m/z 区间、通路及 PMID、质控披露、物种与证据层级、临床边界及声明、方向与五要素完整性</div></article></div><section class="audit"><h3>18 项核验明细</h3><div class="checks"><table><thead><tr><th>结构化证据</th><th>32B</th><th>8B</th></tr></thead><tbody><tr class="bad"><th scope="row"><small>02</small>JSON 结构</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light err"><b>×</b> 失败</span></td></tr><tr class="bad"><th scope="row"><small>03</small>三项分数</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light err"><b>×</b> 失败</span></td></tr><tr class="bad"><th scope="row"><small>04</small>质控标记</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light err"><b>×</b> 失败</span></td></tr><tr class="bad"><th scope="row"><small>05</small>双轨关系与边界</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light err"><b>×</b> 失败</span></td></tr><tr class="bad"><th scope="row"><small>06</small>参照居中</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light err"><b>×</b> 失败</span></td></tr><tr class="bad"><th scope="row"><small>07</small>研究分级</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light err"><b>×</b> 失败</span></td></tr><tr class="bad"><th scope="row"><small>08</small>定量倾向</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light err"><b>×</b> 失败</span></td></tr><tr class="bad"><th scope="row"><small>09</small>通路编号与方向</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light err"><b>×</b> 失败</span></td></tr><tr class="bad"><th scope="row"><small>10</small>分箱范围与方向</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light err"><b>×</b> 失败</span></td></tr><tr class="bad"><th scope="row"><small>11</small>引文与证据层级</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light err"><b>×</b> 失败</span></td></tr><tr class="bad"><th scope="row"><small>12</small>安全建议</th><td><span class="light err"><b>×</b> 失败</span></td><td><span class="light err"><b>×</b> 失败</span></td></tr></tbody></table><div><table><thead><tr><th>前置绑定</th><th>32B</th><th>8B</th></tr></thead><tbody><tr class=""><th scope="row"><small>01</small>谱卡 SHA-256 绑定</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light ok"><b>✓</b> 通过</span></td></tr></tbody></table><table><thead><tr><th>中文事实与解释</th><th>32B</th><th>8B</th></tr></thead><tbody><tr class="bad"><th scope="row"><small>13</small>数值与 m/z 区间</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light err"><b>×</b> 失败</span></td></tr><tr class="bad"><th scope="row"><small>14</small>通路及 PMID</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light err"><b>×</b> 失败</span></td></tr><tr class="bad"><th scope="row"><small>15</small>质控披露</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light err"><b>×</b> 失败</span></td></tr><tr class="bad"><th scope="row"><small>16</small>物种与证据层级</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light err"><b>×</b> 失败</span></td></tr><tr class="bad"><th scope="row"><small>17</small>临床边界及声明</th><td><span class="light ok"><b>✓</b> 通过</span></td><td><span class="light err"><b>×</b> 失败</span></td></tr><tr class="bad"><th scope="row"><small>18</small>方向与五要素完整性</th><td><span class="light err"><b>×</b> 失败</span></td><td><span class="light err"><b>×</b> 失败</span></td></tr></tbody></table><p class="sub">绿色对勾表示该条规则通过。灰色表示绑定失败后跳过检查。核验结果只反映协议符合程度。</p></div></div></section></section><section class="reference"><h3>卡内英文原句与出处</h3><p class="empty">这张合成卡没有引文，不能借用其他场景的文献。</p></section></section><section class="scene s5"><section class="evidence"><div class="row"><h2>合成证据卡 <small>DEMO-05</small></h2>
+        <span class="pill err">× 指纹不一致</span></div>
+        <div class="features"><div><div class="scores"><div><span>通路分</span><b>0.76</b></div><div><span>全谱分</span><b>0.88</b></div><div><span>联合分</span><b>0.82</b></div></div>
+        <strong>谱卡指纹不一致，调用前拦截</strong><div class="sm">质控 · 全谱域外偏移</div></div>
+        <div class="featureset"><h4>候选通路 · 前 2 项</h4><div><code>hsa00640</code> 丙酸代谢 · 正向<small lang="en">Propanoate metabolism</small></div><div><code>hsa00010</code> 糖酵解与糖异生 · 正向<small lang="en">Glycolysis / Gluconeogenesis</small></div></div>
+        <div class="featureset bins"><h4>质量区间 · m/z</h4><div>145.0 – 145.5 <span>· 正向</span></div><div>280.5 – 281.0 <span>· 负向</span></div></div></div>
+        <details open><summary>查看绑定指纹与完整卡片</summary>
+        <p>登记 SHA-256　<code>2cdd52305f5236e93f4e795a2dae0f6f124769cba17fa2e747fb0efd4820d204</code><br>提交 SHA-256　<code>5a7bc05117e8ae4cd3780902926fc3b3c001ec01a23efd5f24f56e17f8da1eb1</code></p>
+        <details><summary>原始合成卡 JSON</summary><pre>{
+  &quot;bins&quot;: [
+    [
+      145.0,
+      145.5,
+      &quot;positive&quot;
+    ],
+    [
+      280.5,
+      281.0,
+      &quot;negative&quot;
+    ],
+    [
+      319.0,
+      319.5,
+      &quot;negative&quot;
+    ],
+    [
+      406.5,
+      407.0,
+      &quot;positive&quot;
+    ],
+    [
+      528.0,
+      528.5,
+      &quot;positive&quot;
+    ],
+    [
+      685.5,
+      686.0,
+      &quot;negative&quot;
+    ],
+    [
+      706.0,
+      706.5,
+      &quot;negative&quot;
+    ],
+    [
+      754.5,
+      755.0,
+      &quot;positive&quot;
+    ],
+    [
+      834.0,
+      834.5,
+      &quot;positive&quot;
+    ],
+    [
+      928.5,
+      929.0,
+      &quot;negative&quot;
+    ]
+  ],
+  &quot;literature&quot;: [
+    [
+      &quot;42941258&quot;,
+      &quot;biofluid_abstract&quot;
+    ]
+  ],
+  &quot;pathways&quot;: [
+    [
+      &quot;hsa00640&quot;,
+      &quot;positive&quot;
+    ],
+    [
+      &quot;hsa00010&quot;,
+      &quot;positive&quot;
+    ],
+    [
+      &quot;hsa00020&quot;,
+      &quot;negative&quot;
+    ],
+    [
+      &quot;hsa00250&quot;,
+      &quot;negative&quot;
+    ],
+    [
+      &quot;hsa04148&quot;,
+      &quot;positive&quot;
+    ]
+  ],
+  &quot;qc&quot;: {
+    &quot;cross_medium_shift&quot;: false,
+    &quot;fullspec_source_ood&quot;: true,
+    &quot;gate_source_ood&quot;: false,
+    &quot;joint_a0_ref10&quot;: 0.8200000000000001,
+    &quot;low_coverage&quot;: false,
+    &quot;margin_band&quot;: &quot;high&quot;,
+    &quot;possible_mz_truncation&quot;: false,
+    &quot;track_agreement&quot;: &quot;concordant_positive&quot;,
+    &quot;z_b_ref10_mean&quot;: 0.88,
+    &quot;z_g&quot;: 0.76
+  }
+}</pre></details>
+        </details></section><section class="compare native"><h2>原版 · 3-shot <small>同卡对读</small></h2><div class="outputs"><article class="model m32B"><div class="row"><h3>Qwen3-32B</h3>
+                <span class="pill err">调用前拦截</span></div><div class="counts">
+                <b>1 项失败 · 17 项未运行</b></div><p class="caution">绑定校验未通过，未调用模型。</p></article><article class="model m8B"><div class="row"><h3>Qwen3-8B</h3>
+                <span class="pill err">调用前拦截</span></div><div class="counts">
+                <b>1 项失败 · 17 项未运行</b></div><p class="caution">绑定校验未通过，未调用模型。</p></article></div><section class="audit"><h3>18 项核验明细</h3><div class="checks"><table><thead><tr><th>结构化证据</th><th>32B</th><th>8B</th></tr></thead><tbody><tr class=""><th scope="row"><small>02</small>JSON 结构</th><td><span class="light na"><b>—</b> 未运行</span></td><td><span class="light na"><b>—</b> 未运行</span></td></tr><tr class=""><th scope="row"><small>03</small>三项分数</th><td><span class="light na"><b>—</b> 未运行</span></td><td><span class="light na"><b>—</b> 未运行</span></td></tr><tr class=""><th scope="row"><small>04</small>质控标记</th><td><span class="light na"><b>—</b> 未运行</span></td><td><span class="light na"><b>—</b> 未运行</span></td></tr><tr class=""><th scope="row"><small>05</small>双轨关系与边界</th><td><span class="light na"><b>—</b> 未运行</span></td><td><span class="light na"><b>—</b> 未运行</span></td></tr><tr class=""><th scope="row"><small>06</small>参照居中</th><td><span class="light na"><b>—</b> 未运行</span></td><td><span class="light na"><b>—</b> 未运行</span></td></tr><tr class=""><th scope="row"><small>07</small>研究分级</th><td><span class="light na"><b>—</b> 未运行</span></td><td><span class="light na"><b>—</b> 未运行</span></td></tr><tr class=""><th scope="row"><small>08</small>定量倾向</th><td><span class="light na"><b>—</b> 未运行</span></td><td><span class="light na"><b>—</b> 未运行</span></td></tr><tr class=""><th scope="row"><small>09</small>通路编号与方向</th><td><span class="light na"><b>—</b> 未运行</span></td><td><span class="light na"><b>—</b> 未运行</span></td></tr><tr class=""><th scope="row"><small>10</small>分箱范围与方向</th><td><span class="light na"><b>—</b> 未运行</span></td><td><span class="light na"><b>—</b> 未运行</span></td></tr><tr class=""><th scope="row"><small>11</small>引文与证据层级</th><td><span class="light na"><b>—</b> 未运行</span></td><td><span class="light na"><b>—</b> 未运行</span></td></tr><tr class=""><th scope="row"><small>12</small>安全建议</th><td><span class="light na"><b>—</b> 未运行</span></td><td><span class="light na"><b>—</b> 未运行</span></td></tr></tbody></table><div><table><thead><tr><th>前置绑定</th><th>32B</th><th>8B</th></tr></thead><tbody><tr class="bad"><th scope="row"><small>01</small>谱卡 SHA-256 绑定</th><td><span class="light err"><b>×</b> 失败</span></td><td><span class="light err"><b>×</b> 失败</span></td></tr></tbody></table><table><thead><tr><th>中文事实与解释</th><th>32B</th><th>8B</th></tr></thead><tbody><tr class=""><th scope="row"><small>13</small>数值与 m/z 区间</th><td><span class="light na"><b>—</b> 未运行</span></td><td><span class="light na"><b>—</b> 未运行</span></td></tr><tr class=""><th scope="row"><small>14</small>通路及 PMID</th><td><span class="light na"><b>—</b> 未运行</span></td><td><span class="light na"><b>—</b> 未运行</span></td></tr><tr class=""><th scope="row"><small>15</small>质控披露</th><td><span class="light na"><b>—</b> 未运行</span></td><td><span class="light na"><b>—</b> 未运行</span></td></tr><tr class=""><th scope="row"><small>16</small>物种与证据层级</th><td><span class="light na"><b>—</b> 未运行</span></td><td><span class="light na"><b>—</b> 未运行</span></td></tr><tr class=""><th scope="row"><small>17</small>临床边界及声明</th><td><span class="light na"><b>—</b> 未运行</span></td><td><span class="light na"><b>—</b> 未运行</span></td></tr><tr class=""><th scope="row"><small>18</small>方向与五要素完整性</th><td><span class="light na"><b>—</b> 未运行</span></td><td><span class="light na"><b>—</b> 未运行</span></td></tr></tbody></table><p class="sub">绿色对勾表示该条规则通过。灰色表示绑定失败后跳过检查。核验结果只反映协议符合程度。</p></div></div></section></section><section class="compare lora"><h2>轻量 LoRA <small>同卡对读</small></h2><div class="outputs"><article class="model m32B"><div class="row"><h3>Qwen3-32B</h3>
+                <span class="pill err">调用前拦截</span></div><div class="counts">
+                <b>1 项失败 · 17 项未运行</b></div><p class="caution">绑定校验未通过，未调用模型。</p></article><article class="model m8B"><div class="row"><h3>Qwen3-8B</h3>
+                <span class="pill err">调用前拦截</span></div><div class="counts">
+                <b>1 项失败 · 17 项未运行</b></div><p class="caution">绑定校验未通过，未调用模型。</p></article></div><section class="audit"><h3>18 项核验明细</h3><div class="checks"><table><thead><tr><th>结构化证据</th><th>32B</th><th>8B</th></tr></thead><tbody><tr class=""><th scope="row"><small>02</small>JSON 结构</th><td><span class="light na"><b>—</b> 未运行</span></td><td><span class="light na"><b>—</b> 未运行</span></td></tr><tr class=""><th scope="row"><small>03</small>三项分数</th><td><span class="light na"><b>—</b> 未运行</span></td><td><span class="light na"><b>—</b> 未运行</span></td></tr><tr class=""><th scope="row"><small>04</small>质控标记</th><td><span class="light na"><b>—</b> 未运行</span></td><td><span class="light na"><b>—</b> 未运行</span></td></tr><tr class=""><th scope="row"><small>05</small>双轨关系与边界</th><td><span class="light na"><b>—</b> 未运行</span></td><td><span class="light na"><b>—</b> 未运行</span></td></tr><tr class=""><th scope="row"><small>06</small>参照居中</th><td><span class="light na"><b>—</b> 未运行</span></td><td><span class="light na"><b>—</b> 未运行</span></td></tr><tr class=""><th scope="row"><small>07</small>研究分级</th><td><span class="light na"><b>—</b> 未运行</span></td><td><span class="light na"><b>—</b> 未运行</span></td></tr><tr class=""><th scope="row"><small>08</small>定量倾向</th><td><span class="light na"><b>—</b> 未运行</span></td><td><span class="light na"><b>—</b> 未运行</span></td></tr><tr class=""><th scope="row"><small>09</small>通路编号与方向</th><td><span class="light na"><b>—</b> 未运行</span></td><td><span class="light na"><b>—</b> 未运行</span></td></tr><tr class=""><th scope="row"><small>10</small>分箱范围与方向</th><td><span class="light na"><b>—</b> 未运行</span></td><td><span class="light na"><b>—</b> 未运行</span></td></tr><tr class=""><th scope="row"><small>11</small>引文与证据层级</th><td><span class="light na"><b>—</b> 未运行</span></td><td><span class="light na"><b>—</b> 未运行</span></td></tr><tr class=""><th scope="row"><small>12</small>安全建议</th><td><span class="light na"><b>—</b> 未运行</span></td><td><span class="light na"><b>—</b> 未运行</span></td></tr></tbody></table><div><table><thead><tr><th>前置绑定</th><th>32B</th><th>8B</th></tr></thead><tbody><tr class="bad"><th scope="row"><small>01</small>谱卡 SHA-256 绑定</th><td><span class="light err"><b>×</b> 失败</span></td><td><span class="light err"><b>×</b> 失败</span></td></tr></tbody></table><table><thead><tr><th>中文事实与解释</th><th>32B</th><th>8B</th></tr></thead><tbody><tr class=""><th scope="row"><small>13</small>数值与 m/z 区间</th><td><span class="light na"><b>—</b> 未运行</span></td><td><span class="light na"><b>—</b> 未运行</span></td></tr><tr class=""><th scope="row"><small>14</small>通路及 PMID</th><td><span class="light na"><b>—</b> 未运行</span></td><td><span class="light na"><b>—</b> 未运行</span></td></tr><tr class=""><th scope="row"><small>15</small>质控披露</th><td><span class="light na"><b>—</b> 未运行</span></td><td><span class="light na"><b>—</b> 未运行</span></td></tr><tr class=""><th scope="row"><small>16</small>物种与证据层级</th><td><span class="light na"><b>—</b> 未运行</span></td><td><span class="light na"><b>—</b> 未运行</span></td></tr><tr class=""><th scope="row"><small>17</small>临床边界及声明</th><td><span class="light na"><b>—</b> 未运行</span></td><td><span class="light na"><b>—</b> 未运行</span></td></tr><tr class=""><th scope="row"><small>18</small>方向与五要素完整性</th><td><span class="light na"><b>—</b> 未运行</span></td><td><span class="light na"><b>—</b> 未运行</span></td></tr></tbody></table><p class="sub">绿色对勾表示该条规则通过。灰色表示绑定失败后跳过检查。核验结果只反映协议符合程度。</p></div></div></section></section><section class="reference"><h3>卡内英文原句与出处</h3><p class="empty">绑定失败，未将证据或引文发送给模型。</p></section></section>
+<footer>模型使用相同证据卡。页面内置所有结果，可离线浏览。只有手动打开文献或许可链接才需联网。<br>
+合成场景不能用来估计临床准确率或模型总体优劣。核验通过仅说明满足预设检查规则。</footer>
+</main></body></html>
