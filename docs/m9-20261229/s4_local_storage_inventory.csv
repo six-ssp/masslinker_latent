@@ -1,0 +1,297 @@
+scope,group,study,canonical,topic,path_alias,format,registered,positive,negative,original_mounts,registered_direct,registered_zip,original_mounted,file_count,readable_nonempty,bytes,disk_allocated,current_cache_sha_checks,local_source_confirmed,direct_rehashed,zip_rehashed,prior_digest_and_size,prior_zst_digest_key,not_located,new_fm_ready,serum,plasma,metabolomics,lipidomics,empty
+legacy,remainder,MTBLS10066,MTBLS10066,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,305,153,152,disk5,305,0,0,305,305,134944810,136171520,3,0,0,0,0,0,305,0,,,,,
+legacy,remainder,MTBLS103,MTBLS103,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,23,23,0,disk5,23,0,0,23,23,10176166,10268672,3,0,0,0,0,0,23,0,,,,,
+legacy,remainder,MTBLS1033,MTBLS1033,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,91,45,46,disk5,91,0,0,91,91,40262222,40628224,3,1,1,0,0,0,90,0,,,,,
+legacy,remainder,MTBLS10392,MTBLS10392,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,68,60,8,disk5,68,0,0,68,68,30086056,30359552,3,0,0,0,0,0,68,0,,,,,
+legacy,remainder,MTBLS1041,MTBLS1041,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,187,187,0,disk5,187,0,0,187,187,82736654,83488768,3,1,1,0,0,0,186,0,,,,,
+legacy,remainder,MTBLS10841,MTBLS10841,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,238,159,79,disk3,238,0,0,238,238,105301196,106258432,3,0,0,0,0,0,238,0,,,,,
+legacy,remainder,MTBLS11232,MTBLS11232,肺癌,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,327,163,164,disk3,327,0,0,327,327,144678534,145993728,3,0,0,0,0,0,327,0,,,,,
+legacy,remainder,MTBLS11406,MTBLS11406,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,99,50,49,disk5,99,0,0,99,99,43801758,44199936,3,0,0,0,0,0,99,0,,,,,
+legacy,remainder,MTBLS11656,MTBLS11656,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,257,128,129,disk5,257,0,0,257,257,113707594,114741248,3,1,1,0,0,0,256,0,,,,,
+legacy,remainder,MTBLS1183,MTBLS1183,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,416,208,208,disk5,416,0,0,416,416,184055872,185729024,3,1,1,0,0,0,415,0,,,,,
+legacy,remainder,MTBLS11987,MTBLS11987,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,58,0,58,disk5,58,0,0,58,58,25661636,25894912,3,0,0,0,0,0,58,0,,,,,
+legacy,remainder,MTBLS11996,MTBLS11996,肝细胞癌,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,483,242,241,disk5,483,0,0,483,483,213699486,215642112,3,1,1,0,0,0,482,0,,,,,
+legacy,remainder,MTBLS12326,MTBLS12326,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,227,114,113,disk5,227,0,0,227,227,100434334,101347328,3,0,0,0,0,0,227,0,,,,,
+legacy,remainder,MTBLS12328,MTBLS12328,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,79,40,39,disk5,79,0,0,79,79,34952918,35270656,3,0,0,0,0,0,79,0,,,,,
+legacy,remainder,MTBLS12705,MTBLS12705,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,279,140,139,disk3,279,0,0,279,279,123441318,124563456,3,1,1,0,0,0,278,0,,,,,
+legacy,remainder,MTBLS12765,MTBLS12765,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,30,6,24,disk5,30,0,0,30,30,13273260,13393920,3,0,0,0,0,0,30,0,,,,,
+legacy,remainder,MTBLS12820,MTBLS12820,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,152,136,16,disk5,152,0,0,152,152,67251184,67862528,3,1,1,0,0,0,151,0,,,,,
+legacy,withheld,MTBLS12985,MTBLS12985,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,135,68,67,disk5,135,0,0,135,135,59729670,60272640,3,40,2,0,0,38,95,0,,,,,
+legacy,remainder,MTBLS13030,MTBLS13030,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,20,0,20,disk1,20,0,0,20,20,8848840,8929280,3,0,0,0,0,0,20,0,,,,,
+legacy,remainder,MTBLS13031,MTBLS13031,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,20,0,20,disk1,20,0,0,20,20,8848840,8929280,3,0,0,0,0,0,20,0,,,,,
+legacy,remainder,MTBLS13032,MTBLS13032,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,20,0,20,disk1,20,0,0,20,20,8848840,8929280,3,0,0,0,0,0,20,0,,,,,
+legacy,remainder,MTBLS13039,MTBLS13039,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,149,74,75,disk5,149,0,0,149,149,65923858,66523136,3,0,0,0,0,0,149,0,,,,,
+legacy,remainder,MTBLS13094,MTBLS13094,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,211,106,105,disk5,211,0,0,211,211,93355262,94203904,3,0,0,0,0,0,211,0,,,,,
+legacy,remainder,MTBLS13112,MTBLS13112,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,387,1,386,disk5,387,0,0,387,387,171225054,172781568,3,0,0,0,0,0,387,0,,,,,
+legacy,remainder,MTBLS13155,MTBLS13155,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,1255,626,629,disk3,1255,0,0,1255,1255,555264710,560312320,3,0,0,0,0,0,1255,0,,,,,
+legacy,remainder,MTBLS13388,MTBLS13388,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,59,30,29,disk5,59,0,0,59,59,26104078,26341376,3,0,0,0,0,0,59,0,,,,,
+legacy,remainder,MTBLS13538,MTBLS13538,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,73,0,73,disk3,73,0,0,73,73,32298266,32591872,3,0,0,0,0,0,73,0,,,,,
+legacy,remainder,MTBLS13589,MTBLS13589,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,124,124,0,disk5,124,0,0,124,124,54862808,55361536,3,1,1,0,0,0,123,0,,,,,
+legacy,remainder,MTBLS136,MTBLS136,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,6184,3247,2937,disk2,6184,0,0,6184,6184,2736061328,2760933376,3,1,1,0,0,0,6183,0,,,,,
+legacy,remainder,MTBLS13608,MTBLS13608,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,119,59,60,disk5,119,0,0,119,119,52650598,53129216,3,0,0,0,0,0,119,0,,,,,
+legacy,remainder,MTBLS146,MTBLS146,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,339,178,161,disk2,339,0,0,339,339,149987838,151351296,3,0,0,0,0,0,339,0,,,,,
+legacy,remainder,MTBLS1584,MTBLS1584,结肠癌,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,18,7,11,disk5,18,0,0,18,18,7963956,8036352,3,0,0,0,0,0,18,0,,,,,
+legacy,withheld,MTBLS1839,MTBLS1839,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,160,0,160,disk5,160,0,0,160,160,70790720,71434240,3,138,0,0,0,138,22,0,,,,,
+legacy,remainder,MTBLS1866,MTBLS1866,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,446,291,155,disk5|disk9,446,0,0,446,446,197329132,199122944,3,2,2,0,0,0,444,0,,,,,
+legacy,remainder,MTBLS1987,MTBLS1987,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,210,114,96,disk5,210,0,0,210,210,92912820,93757440,3,0,0,0,0,0,210,0,,,,,
+legacy,remainder,MTBLS1991,MTBLS1991,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,783,392,391,disk5,783,0,0,783,783,346432086,349581312,3,1,1,0,0,0,782,0,,,,,
+legacy,remainder,MTBLS204,MTBLS204,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,343,172,171,disk5,343,0,0,343,343,151757606,153137152,3,0,0,0,0,0,343,0,,,,,
+legacy,remainder,MTBLS205,MTBLS205,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,263,132,131,disk5,263,0,0,263,263,116362246,117420032,3,0,0,0,0,0,263,0,,,,,
+legacy,remainder,MTBLS220,MTBLS220,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,271,136,135,disk5,271,0,0,271,271,119901782,120991744,3,0,0,0,0,0,271,0,,,,,
+legacy,remainder,MTBLS221,MTBLS221,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,383,192,191,disk5,383,0,0,383,383,169455286,170995712,3,0,0,0,0,0,383,0,,,,,
+legacy,remainder,MTBLS2224,MTBLS2224,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,157,157,0,disk2,157,0,0,157,157,69463394,70094848,3,0,0,0,0,0,157,0,,,,,
+legacy,remainder,MTBLS2262,MTBLS2262,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,122,122,0,disk5,122,0,0,122,122,53977924,54468608,3,0,0,0,0,0,122,0,,,,,
+legacy,remainder,MTBLS2291,MTBLS2291,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,317,317,0,disk5,317,0,0,317,317,140254114,141529088,3,0,0,0,0,0,317,0,,,,,
+legacy,remainder,MTBLS2311,MTBLS2311,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,71,36,35,disk2,71,0,0,71,71,31413382,31698944,3,0,0,0,0,0,71,0,,,,,
+legacy,T2,MTBLS2319,MTBLS2319,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,430,215,215,disk5,430,0,0,430,430,190250060,191979520,3,430,0,0,430,0,0,0,,,,,
+legacy,remainder,MTBLS2394,MTBLS2394,急性白血病,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,382,162,220,disk2,382,0,0,382,382,169012844,170549248,3,0,0,0,0,0,382,0,,,,,
+legacy,T2,MTBLS2542,MTBLS2542,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,640,318,322,disk5,640,0,0,640,640,283162880,285736960,3,640,0,0,640,0,0,0,,,,,
+legacy,remainder,MTBLS264,MTBLS264,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,31,15,16,disk2,31,0,0,31,31,13715702,13840384,3,0,0,0,0,0,31,0,,,,,
+legacy,remainder,MTBLS266,MTBLS266,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,59,29,30,disk2,59,0,0,59,59,26104078,26341376,3,0,0,0,0,0,59,0,,,,,
+legacy,remainder,MTBLS2679,MTBLS2679,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,122,122,0,disk5,122,0,0,122,122,53977924,54468608,3,0,0,0,0,0,122,0,,,,,
+legacy,remainder,MTBLS2746,MTBLS2746,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,20,20,0,disk2,20,0,0,20,20,8848840,8929280,3,0,0,0,0,0,20,0,,,,,
+legacy,remainder,MTBLS2774,MTBLS2774,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,646,324,322,disk5,646,0,0,646,646,285817532,288415744,3,1,1,0,0,0,645,0,,,,,
+legacy,remainder,MTBLS279,MTBLS279,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,175,88,87,disk5,175,0,0,175,175,77427350,78131200,3,0,0,0,0,0,175,0,,,,,
+legacy,remainder,MTBLS310,MTBLS310,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,320,160,160,disk2,320,0,0,320,320,141581440,142868480,3,0,0,0,0,0,320,0,,,,,
+legacy,remainder,MTBLS3128,MTBLS3128,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,76,40,36,disk2,76,0,0,76,76,33625592,33931264,3,0,0,0,0,0,76,0,,,,,
+legacy,remainder,MTBLS315,MTBLS315,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,182,121,61,disk5,182,0,0,182,182,80524444,81256448,3,1,1,0,0,0,181,0,,,,,
+legacy,remainder,MTBLS3444,MTBLS3444,子宫内膜癌,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,522,522,0,disk5,522,0,0,522,522,230954724,233054208,3,0,0,0,0,0,522,0,,,,,
+legacy,remainder,MTBLS3505,MTBLS3505,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,262,130,132,disk5,262,0,0,262,262,115919804,116973568,3,0,0,0,0,0,262,0,,,,,
+legacy,remainder,MTBLS352,MTBLS352,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,716,361,355,disk5,716,0,0,716,716,316788472,319668224,3,0,0,0,0,0,716,0,,,,,
+legacy,T2,MTBLS354,MTBLS354,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,471,239,232,disk5,471,0,0,471,471,208390182,210284544,3,471,0,0,471,0,0,0,,,,,
+legacy,withheld,MTBLS3628,MTBLS3628,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,59,30,29,disk5,59,0,0,59,59,26104078,26341376,3,29,0,0,0,29,30,0,,,,,
+legacy,remainder,MTBLS3800,MTBLS3800,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,174,63,111,disk5,174,0,0,174,174,76984908,77684736,3,0,0,0,0,0,174,0,,,,,
+legacy,remainder,MTBLS406,MTBLS406,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,936,468,468,disk2,936,0,0,936,936,414125712,417890304,3,1,1,0,0,0,935,0,,,,,
+legacy,remainder,MTBLS407,MTBLS407,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,499,250,249,disk2,499,0,0,499,499,220778558,222785536,3,0,0,0,0,0,499,0,,,,,
+legacy,remainder,MTBLS408,MTBLS408,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,179,90,89,disk5,179,0,0,179,179,79197118,79917056,3,0,0,0,0,0,179,0,,,,,
+legacy,remainder,MTBLS413,MTBLS413,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,40,19,21,disk5,40,0,0,40,40,17697680,17858560,3,0,0,0,0,0,40,0,,,,,
+legacy,remainder,MTBLS414,MTBLS414,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,76,38,38,disk2,76,0,0,76,76,33625592,33931264,3,0,0,0,0,0,76,0,,,,,
+legacy,remainder,MTBLS4187,MTBLS4187,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,265,177,88,disk5,265,0,0,265,265,117247130,118312960,3,0,0,0,0,0,265,0,,,,,
+legacy,remainder,MTBLS423,MTBLS423,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,67,67,0,disk2,67,0,0,67,67,29643614,29913088,3,0,0,0,0,0,67,0,,,,,
+legacy,T2,MTBLS4294,ST002238,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,360,185,175,disk5,360,0,0,360,360,159279120,160727040,3,0,0,0,0,0,360,0,,,,,
+legacy,remainder,MTBLS449,MTBLS449,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,54,27,27,disk2,54,0,0,54,54,23891868,24109056,3,0,0,0,0,0,54,0,,,,,
+legacy,remainder,MTBLS469,MTBLS469,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,320,160,160,disk2,320,0,0,320,320,141581440,142868480,3,0,0,0,0,0,320,0,,,,,
+legacy,remainder,MTBLS473,MTBLS473,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,186,93,93,disk2,186,0,0,186,186,82294212,83042304,3,0,0,0,0,0,186,0,,,,,
+legacy,remainder,MTBLS4895,MTBLS4895,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,100,46,54,disk5|disk9,100,0,0,100,100,44244200,44646400,3,0,0,0,0,0,100,0,,,,,
+legacy,remainder,MTBLS5130,MTBLS5130,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,259,259,0,disk5,259,0,0,259,259,114592478,115634176,3,0,0,0,0,0,259,0,,,,,
+legacy,remainder,MTBLS5185,MTBLS5185,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,39,19,20,disk5,39,0,0,39,39,17255238,17412096,3,0,0,0,0,0,39,0,,,,,
+legacy,remainder,MTBLS5297,MTBLS5297,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,243,121,122,disk5,243,0,0,243,243,107513406,108490752,3,0,0,0,0,0,243,0,,,,,
+legacy,remainder,MTBLS549,MTBLS549,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,23,11,12,disk2,23,0,0,23,23,10176166,10268672,3,0,0,0,0,0,23,0,,,,,
+legacy,remainder,MTBLS5568,MTBLS5568,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,716,358,358,disk2,716,0,0,716,716,316788472,319668224,3,0,0,0,0,0,716,0,,,,,
+legacy,remainder,MTBLS5665,MTBLS5665,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,103,52,51,disk5,103,0,0,103,103,45571526,45985792,3,0,0,0,0,0,103,0,,,,,
+legacy,remainder,MTBLS620,MTBLS620,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,427,427,0,disk5,427,0,0,427,427,188922734,190640128,3,0,0,0,0,0,427,0,,,,,
+legacy,remainder,MTBLS6732,MTBLS6732,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,174,87,87,disk5,174,0,0,174,174,76984908,77684736,3,2,2,0,0,0,172,0,,,,,
+legacy,withheld,MTBLS6990,MTBLS6990,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,336,336,0,disk5,336,0,0,336,336,148660512,150011904,3,336,336,0,0,0,0,0,,,,,
+legacy,remainder,MTBLS700,MTBLS700,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,577,289,288,disk5,577,0,0,577,577,255289034,257609728,3,0,0,0,0,0,577,0,,,,,
+legacy,remainder,MTBLS711,MTBLS711,黑色素瘤,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,155,77,78,disk2,155,0,0,155,155,68578510,69201920,3,0,0,0,0,0,155,0,,,,,
+legacy,remainder,MTBLS718,MTBLS718,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,783,545,238,disk5,783,0,0,783,783,346432086,349581312,3,0,0,0,0,0,783,0,,,,,
+legacy,remainder,MTBLS72,MTBLS72,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,492,238,254,disk5,492,0,0,492,492,217681464,219660288,3,0,0,0,0,0,492,0,,,,,
+legacy,remainder,MTBLS7315,MTBLS7315,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,89,44,45,disk5,89,0,0,89,89,39377338,39735296,3,0,0,0,0,0,89,0,,,,,
+legacy,remainder,MTBLS7438,MTBLS7438,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,515,258,257,disk5,515,0,0,515,515,227857630,229928960,3,0,0,0,0,0,515,0,,,,,
+legacy,remainder,MTBLS7753,MTBLS7753,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,123,62,61,disk5,123,0,0,123,123,54420366,54915072,3,0,0,0,0,0,123,0,,,,,
+legacy,remainder,MTBLS7878,MTBLS7878,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,51,25,26,disk5,51,0,0,51,51,22564542,22769664,3,0,0,0,0,0,51,0,,,,,
+legacy,remainder,MTBLS833,MTBLS833,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,252,126,126,disk2,252,0,0,252,252,111495384,112508928,3,0,0,0,0,0,252,0,,,,,
+legacy,remainder,MTBLS834,MTBLS834,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,247,124,123,disk9,247,0,0,247,247,109283174,110276608,3,0,0,0,0,0,247,0,,,,,
+legacy,remainder,MTBLS850,MTBLS850,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,499,250,249,disk9,499,0,0,499,499,220778558,222785536,3,0,0,0,0,0,499,0,,,,,
+legacy,remainder,MTBLS8764,MTBLS8764,肝细胞癌,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,2447,1224,1223,disk5,2447,0,0,2447,2447,1082655574,1092497408,3,0,0,0,0,0,2447,0,,,,,
+legacy,remainder,MTBLS89,MTBLS89,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,3064,1399,1665,disk2,3064,0,0,3064,3064,1355642288,1367965696,3,0,0,0,0,0,3064,0,,,,,
+legacy,remainder,MTBLS948,MTBLS948,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,675,338,337,disk9,675,0,0,675,675,298648350,301363200,3,0,0,0,0,0,675,0,,,,,
+legacy,remainder,MTBLS9586,MTBLS9586,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,227,118,109,disk5,227,0,0,227,227,100434334,101347328,3,0,0,0,0,0,227,0,,,,,
+legacy,remainder,MTBLS980,MTBLS980,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,211,106,105,disk3,211,0,0,211,211,93355262,94203904,3,0,0,0,0,0,211,0,,,,,
+legacy,remainder,MTBLS9877,MTBLS9877,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,116,58,58,disk3,116,0,0,116,116,51323272,51789824,3,0,0,0,0,0,116,0,,,,,
+legacy,remainder,ST000270,ST000270,急性白血病,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,54,27,27,disk2,0,54,0,54,54,23891868,24109056,3,0,0,0,0,0,54,0,,,,,
+legacy,remainder,ST001430,ST001430,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,1558,781,777,disk2,0,1558,0,1558,1558,689324636,695590912,3,0,0,0,0,0,1558,0,,,,,
+legacy,remainder,ST002044,ST002044,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,1140,570,570,disk9,0,1140,0,1140,1140,504383880,508968960,3,0,0,0,0,0,1140,0,,,,,
+legacy,remainder,ST002235,ST002235,乳腺癌,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,88,88,0,disk2,0,88,0,88,88,38934896,39288832,3,0,0,0,0,0,88,0,,,,,
+legacy,remainder,ST002291,ST002291,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,214,214,0,disk2,0,214,0,214,214,94682588,95543296,3,0,0,0,0,0,214,0,,,,,
+legacy,remainder,ST002302,ST002302,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,264,132,132,disk2,0,264,0,264,264,116804688,117866496,3,0,0,0,0,0,264,0,,,,,
+legacy,remainder,ST002331,ST002331,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,2645,1322,1323,disk6,0,2645,0,2645,2645,1170259090,1180897280,3,0,0,0,0,0,2645,0,,,,,
+legacy,remainder,ST002432,ST002432,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,355,178,177,disk2,0,355,0,355,355,157066910,158494720,3,0,0,0,0,0,355,0,,,,,
+legacy,remainder,ST002554,ST002554,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,90,0,90,disk9,0,90,0,90,90,39819780,40181760,3,0,0,0,0,0,90,0,,,,,
+legacy,remainder,ST002826,ST002826,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,91,91,0,disk2,0,91,0,91,91,40262222,40628224,3,0,0,0,0,0,91,0,,,,,
+legacy,remainder,ST002845,ST002845,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,130,130,0,disk2,0,130,0,130,130,57517460,58040320,3,0,0,0,0,0,130,0,,,,,
+legacy,remainder,ST002858,ST002858,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,470,188,282,disk2,0,470,0,470,470,207947740,209838080,3,1,1,0,0,0,469,0,,,,,
+legacy,remainder,ST002866,ST002866,肝细胞癌,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,5887,2939,2948,disk6,0,5887,0,5887,5887,2604656054,2628333568,3,1,1,0,0,0,5886,0,,,,,
+legacy,remainder,ST003062,ST003062,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,56,56,0,disk9,0,56,0,56,56,24776752,25001984,3,0,0,0,0,0,56,0,,,,,
+legacy,remainder,ST003075,ST003075,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,52,0,52,disk2,0,52,0,52,52,23006984,23216128,3,0,0,0,0,0,52,0,,,,,
+legacy,remainder,ST003109,ST003109,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,2659,1329,1330,disk2,0,2659,0,2659,2659,1176453278,1187147776,3,0,0,0,0,0,2659,0,,,,,
+legacy,remainder,ST003110,ST003110,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,104,104,0,disk2,0,104,0,104,104,46013968,46432256,3,0,0,0,0,0,104,0,,,,,
+legacy,remainder,ST003124,ST003124,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,620,310,310,disk9,0,620,0,620,620,274314040,276807680,3,0,0,0,0,0,620,0,,,,,
+legacy,remainder,ST003137,ST003137,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,599,0,599,disk2,0,599,0,599,599,265022758,267431936,3,0,0,0,0,0,599,0,,,,,
+legacy,remainder,ST003138,ST003138,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,299,299,0,disk2,0,299,0,299,299,132290158,133492736,3,0,0,0,0,0,299,0,,,,,
+legacy,remainder,ST003189,ST003189,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,124,124,0,disk9,0,124,0,124,124,54862808,55361536,3,0,0,0,0,0,124,0,,,,,
+legacy,remainder,ST003312,ST003312,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,202,202,0,disk9,0,202,0,202,202,89373284,90185728,3,0,0,0,0,0,202,0,,,,,
+legacy,remainder,ST003348,ST003348,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,152,76,76,disk2,0,152,0,152,152,67251184,67862528,3,0,0,0,0,0,152,0,,,,,
+legacy,remainder,ST003439,ST003439,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,915,455,460,disk9,0,915,0,915,915,404834430,408514560,3,0,0,0,0,0,915,0,,,,,
+legacy,remainder,ST003474,ST003474,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,180,180,0,disk2,0,180,0,180,180,79639560,80363520,3,0,0,0,0,0,180,0,,,,,
+legacy,remainder,ST003579,ST003579,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,68,0,68,disk9,0,68,0,68,68,30086056,30359552,3,0,0,0,0,0,68,0,,,,,
+legacy,remainder,ST003587,ST003587,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,144,144,0,disk9,0,144,0,144,144,63711648,64290816,3,0,0,0,0,0,144,0,,,,,
+legacy,remainder,ST003632,ST003632,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,64,32,32,disk9,0,64,0,64,64,28316288,28573696,3,0,0,0,0,0,64,0,,,,,
+legacy,remainder,ST003636,ST003636,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,339,226,113,disk2,0,339,0,339,339,149987838,151351296,3,0,0,0,0,0,339,0,,,,,
+legacy,remainder,ST003671,ST003671,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,52,52,0,disk9,0,52,0,52,52,23006984,23216128,3,0,0,0,0,0,52,0,,,,,
+legacy,remainder,ST003686,ST003686,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,468,0,468,disk2,0,468,0,468,468,207062856,208945152,3,0,0,0,0,0,468,0,,,,,
+legacy,remainder,ST003699,ST003699,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,532,532,0,disk9,0,532,0,532,532,235379144,237518848,3,0,0,0,0,0,532,0,,,,,
+legacy,remainder,ST003710,ST003710,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,31,31,0,disk2,0,31,0,31,31,13715702,13840384,3,0,0,0,0,0,31,0,,,,,
+legacy,withheld,ST003740,ST003740,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,208,104,104,disk9,0,208,0,208,208,92027936,92864512,3,1,1,0,0,0,207,0,,,,,
+legacy,remainder,ST003807,ST003807,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,360,180,180,disk2,0,360,0,360,360,159279120,160727040,3,0,0,0,0,0,360,0,,,,,
+legacy,remainder,ST003809,ST003809,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,61,0,61,disk9,0,61,0,61,61,26988962,27234304,3,0,0,0,0,0,61,0,,,,,
+legacy,remainder,ST003853,ST003853,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,40,40,0,disk2,0,40,0,40,40,17697680,17858560,3,0,0,0,0,0,40,0,,,,,
+legacy,remainder,ST003874,ST003874,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,354,354,0,disk2,0,354,0,354,354,156624468,158048256,3,0,0,0,0,0,354,0,,,,,
+legacy,remainder,ST003882,ST003882,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,81,0,81,disk9,0,81,0,81,81,35837802,36163584,3,0,0,0,0,0,81,0,,,,,
+legacy,remainder,ST003894,ST003894,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,480,480,0,disk2,0,480,0,480,480,212372160,214302720,3,0,0,0,0,0,480,0,,,,,
+legacy,remainder,ST003895,ST003895,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,478,478,0,disk2,0,478,0,478,478,211487276,213409792,3,1,1,0,0,0,477,0,,,,,
+legacy,remainder,ST003896,ST003896,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,439,439,0,disk2,0,439,0,439,439,194232038,195997696,3,0,0,0,0,0,439,0,,,,,
+legacy,remainder,ST003897,ST003897,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,439,439,0,disk2,0,439,0,439,439,194232038,195997696,3,0,0,0,0,0,439,0,,,,,
+legacy,withheld,ST003936,ST003936,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,71,71,0,disk2,0,71,0,71,71,31413382,31698944,3,71,71,0,0,0,0,0,,,,,
+legacy,remainder,ST004080,ST004080,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,76,38,38,disk9,0,76,0,76,76,33625592,33931264,3,0,0,0,0,0,76,0,,,,,
+legacy,withheld,ST004098,ST004098,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,65,65,0,disk9,0,65,0,65,65,28758730,29020160,3,65,65,0,0,0,0,0,,,,,
+legacy,remainder,ST004185,ST004185,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,120,60,60,disk9,0,120,0,120,120,53093040,53575680,3,0,0,0,0,0,120,0,,,,,
+legacy,remainder,ST004186,ST004186,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,182,91,91,disk9,0,182,0,182,182,80524444,81256448,3,0,0,0,0,0,182,0,,,,,
+legacy,remainder,ST004198,ST004198,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,227,227,0,disk9,0,227,0,227,227,100434334,101347328,3,0,0,0,0,0,227,0,,,,,
+legacy,remainder,ST004208,ST004208,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,470,235,235,disk9,0,470,0,470,470,207947740,209838080,3,0,0,0,0,0,470,0,,,,,
+legacy,remainder,ST004248,ST004248,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,140,70,70,disk2,0,140,0,140,140,61941880,62504960,3,0,0,0,0,0,140,0,,,,,
+legacy,remainder,ST004266,ST004266,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,84,42,42,disk9,0,84,0,84,84,37165128,37502976,3,0,0,0,0,0,84,0,,,,,
+legacy,remainder,ST004581,ST004581,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,400,200,200,disk9,0,400,0,400,400,176976800,178585600,3,0,0,0,0,0,400,0,,,,,
+legacy,remainder,ST004606,ST004606,,data/serum_20261016/*/collapsed.npz,NPZ 1828x60,216,108,108,disk2,0,216,0,216,216,95567472,96436224,3,0,0,0,0,0,216,0,,,,,
+t2,val,MTBLS12058,MTBLS12058,,fm2_corpus_v1/private/val.npz,NPZ 8192,188,94,94,,,,,,,,,,,,,,,,0,0,188,0,188,
+t2,train,MTBLS12576,MTBLS12576,,fm2_corpus_v1/private/train.npz,NPZ 8192,96,48,48,,,,,,,,,,,,,,,,0,96,0,96,0,
+t2,val,MTBLS2319,MTBLS2319,,fm2_corpus_v1/private/val.npz,NPZ 8192,430,215,215,,,,,,,,,,,,,,,,0,430,0,430,0,
+t2,val,MTBLS2542,MTBLS2542,,fm2_corpus_v1/private/val.npz,NPZ 8192,640,318,322,,,,,,,,,,,,,,,,0,0,640,319,321,
+t2,train,MTBLS354,MTBLS354,,fm2_corpus_v1/private/train.npz,NPZ 8192,407,204,203,,,,,,,,,,,,,,,,0,0,407,407,0,
+t2,train,MTBLS6039,MTBLS6039,,fm2_corpus_v1/private/train.npz,NPZ 8192,158,79,79,,,,,,,,,,,,,,,,0,158,0,158,0,
+t2,train,MTBLS7776,MTBLS7776,,fm2_corpus_v1/private/train.npz,NPZ 8192,876,438,438,,,,,,,,,,,,,,,,0,876,0,0,876,
+t2,train,ST000292,ST000292,,fm2_corpus_v1/private/train.npz,NPZ 8192,105,51,54,,,,,,,,,,,,,,,,0,0,105,105,0,
+t2,train,ST000552,ST000552,,fm2_corpus_v1/private/train.npz,NPZ 8192,80,40,40,,,,,,,,,,,,,,,,0,0,80,80,0,
+t2,train,ST000919,ST000919,,fm2_corpus_v1/private/train.npz,NPZ 8192,140,1,139,,,,,,,,,,,,,,,,0,0,140,140,0,
+t2,train,ST001814,ST001814,,fm2_corpus_v1/private/train.npz,NPZ 8192,156,78,78,,,,,,,,,,,,,,,,0,0,156,156,0,
+t2,train,ST001849,ST001849,,fm2_corpus_v1/private/train.npz,NPZ 8192,2799,1399,1400,,,,,,,,,,,,,,,,0,0,2799,1399,1400,
+t2,train,ST001930,ST001930,,fm2_corpus_v1/private/train.npz,NPZ 8192,380,380,0,,,,,,,,,,,,,,,,0,0,380,380,0,
+t2,train,ST002183,ST002183,,fm2_corpus_v1/private/train.npz,NPZ 8192,252,126,126,,,,,,,,,,,,,,,,0,0,252,252,0,
+t2,val,ST002238,ST002238,,fm2_corpus_v1/private/val.npz,NPZ 8192,408,210,198,,,,,,,,,,,,,,,,0,0,408,408,0,
+t2,train,ST002459,ST002459,,fm2_corpus_v1/private/train.npz,NPZ 8192,162,108,54,,,,,,,,,,,,,,,,0,0,162,162,0,
+t2,train,ST003780,ST003780,,fm2_corpus_v1/private/train.npz,NPZ 8192,117,117,0,,,,,,,,,,,,,,,,0,117,0,117,0,
+t2,train,ST004066,ST004066,,fm2_corpus_v1/private/train.npz,NPZ 8192,229,114,115,,,,,,,,,,,,,,,,0,0,229,229,0,
+t2,train,ST004826,ST004826,,fm2_corpus_v1/private/train.npz,NPZ 8192,312,156,156,,,,,,,,,,,,,,,,0,0,312,312,0,
+t2,train,ST005390,ST005390,,fm2_corpus_v1/private/train.npz,NPZ 8192,240,120,120,,,,,,,,,,,,,,,,0,240,0,240,0,
+t2_file,train,,,,fm2_corpus_v1/private/train.npz,NPZ 8192,,,,,,,,1,1,111631437,111636480,,,,,,,,,,,,,
+t2_file,val,,,,fm2_corpus_v1/private/val.npz,NPZ 8192,,,,,,,,1,1,26317689,26320896,,,,,,,,,,,,,
+storage,paths,,,,data/audit,NPZ,,,,,,,,299455,299455,60657081665,61260869632,,,,,,,,,,,,,0
+storage,paths,,,,data/audit,tar,,,,,,,,218,218,7909068800,7909302272,,,,,,,,,,,,,0
+storage,paths,,,,data/audit,tar.gz,,,,,,,,432,432,26936717386,26937298944,,,,,,,,,,,,,0
+storage,paths,MSV000087756,,,data/audit/MSV000087756_PDAC_serum_20261124_v1,RAW file,,,,,,,,1,1,180561686,180563968,,,,,,,,,,,,,0
+storage,paths,MSV000087756,,,data/audit/MSV000087756_PDAC_serum_20261124_v1,mzML,,,,,,,,34,34,1889910723,1889955840,,,,,,,,,,,,,0
+storage,paths,MSV000093325,,,data/audit/MSV000093325_candidate_20261118_v1,mzML,,,,,,,,1,1,53773393,53776384,,,,,,,,,,,,,0
+storage,paths,MSV000093325,,,data/audit/MSV000093325_raw_fingerprint_20261119_v1,mzML,,,,,,,,48,48,2581611717,2581704704,,,,,,,,,,,,,0
+storage,paths,MSV000097229,,,data/audit/MSV000097229_human_plasma_20261119_v2,RAW file,,,,,,,,4,4,466815423,466821120,,,,,,,,,,,,,0
+storage,paths,MSV000097229,,,data/audit/MSV000097229_human_plasma_20261119_v2,mzML,,,,,,,,4,4,121213499,121221120,,,,,,,,,,,,,0
+storage,paths,MSV000097229,,,data/audit/MSV000097229_retention_20261122_v1,RAW file,,,,,,,,4,4,247463936,247463936,,,,,,,,,,,,,0
+storage,paths,MTBLS10170,,,data/audit/MTBLS10170_QC_20261111_v1,RAW file,,,,,,,,8,8,1758073644,1758085120,,,,,,,,,,,,,0
+storage,paths,MTBLS10170,,,data/audit/MTBLS10170_QC_20261111_v1,mzML,,,,,,,,8,8,3530971703,3530989568,,,,,,,,,,,,,0
+storage,paths,MTBLS10170,,,data/audit/MTBLS10170_cohort1500_QC_20261111_v1,RAW file,,,,,,,,276,276,84163370533,84163973120,,,,,,,,,,,,,0
+storage,paths,MTBLS10170,,,data/audit/MTBLS10170_cohort1500_QC_20261111_v1,mzML,,,,,,,,276,276,224482825893,224483414016,,,,,,,,,,,,,0
+storage,paths,MTBLS10170,,,data/audit/MTBLS10170_full_QC_20261111_v1,RAW file,,,,,,,,10,10,2817479771,2817507328,,,,,,,,,,,,,0
+storage,paths,MTBLS10170,,,data/audit/MTBLS10170_full_QC_20261111_v1,mzML,,,,,,,,10,10,6243184236,6243209216,,,,,,,,,,,,,0
+storage,paths,MTBLS10170,,,data/audit/MTBLS10170_full_QC_20261111_v2,RAW file,,,,,,,,26,26,5262155624,5262204928,,,,,,,,,,,,,0
+storage,paths,MTBLS10170,,,data/audit/MTBLS10170_full_QC_20261111_v2,mzML,,,,,,,,36,36,16532666164,16532742144,,,,,,,,,,,,,0
+storage,paths,MTBLS10170,,,data/audit/MTBLS10170_published_case_20261111_v1,RAW file,,,,,,,,1,1,292402375,292405248,,,,,,,,,,,,,0
+storage,paths,MTBLS10170,,,data/audit/MTBLS10170_published_case_20261111_v1,mzML,,,,,,,,1,1,781977676,781979648,,,,,,,,,,,,,0
+storage,paths,MTBLS10792,,,data/audit/MTBLS10792_QC_transfer_20261119_v1,mzML,,,,,,,,36,36,617494091,617566208,,,,,,,,,,,,,0
+storage,paths,MTBLS12319,,,data/audit/MTBLS12319_QC_bridge_20261111_v1,RAW file,,,,,,,,8,8,643181238,643198976,,,,,,,,,,,,,0
+storage,paths,MTBLS12319,,,data/audit/MTBLS12319_QC_bridge_20261111_v1,mzML,,,,,,,,8,8,96074597,96092160,,,,,,,,,,,,,0
+storage,paths,MTBLS12319,,,data/audit/MTBLS12319_QC_profile_20261111_v1,mzML,,,,,,,,8,8,1044331055,1044344832,,,,,,,,,,,,,0
+storage,paths,MTBLS13111,,,data/audit/MTBLS13111_serum_cpu_20261123_v1,RAW file,,,,,,,,2,2,394264576,394264576,,,,,,,,,,,,,0
+storage,paths,MTBLS15433,,,data/audit/MTBLS15433_conversion_20261025_v2,mzML,,,,,,,,2,2,57787164,57790464,,,,,,,,,,,,,0
+storage,paths,MTBLS15433,,,data/audit/MTBLS15433_raw_pilot_20261025_v1,RAW file,,,,,,,,1,1,174653325,174653440,,,,,,,,,,,,,0
+storage,paths,MTBLS15433,,,data/audit/MTBLS15433_raw_pilot_20261025_v2,RAW file,,,,,,,,1,1,114538170,114540544,,,,,,,,,,,,,0
+storage,vendor_or_derived,,,,data/audit/MTBLS1839_control_recovery_20261101_v1,raw directory metadata,,,,,,,,1,1,444644383,444649472,,,,,,,,,,,,,0
+storage,vendor_or_derived,,,,data/audit/MTBLS1839_control_recovery_20261101_v2,raw directory,,,,,,,,6,6,9991534562,9991593984,,,,,,,,,,,,,0
+storage,vendor_or_derived,,,,data/audit/MTBLS1839_native_reference_20261101_v1,raw directory,,,,,,,,1,1,1685686748,34881536,,,,,,,,,,,,,0
+storage,vendor_or_derived,,,,data/audit/MTBLS1839_second_native_20261101_v1,raw directory,,,,,,,,1,1,788369251,19353600,,,,,,,,,,,,,0
+storage,vendor_or_derived,,,,data/audit/MTBLS6990_controls_native_20261101_v1,raw directory,,,,,,,,4,4,355240528,355287040,,,,,,,,,,,,,0
+storage,vendor_or_derived,,,,data/audit/MTBLS6990_native_metadata_20261101_v2,raw directory metadata,,,,,,,,5,5,266180,307200,,,,,,,,,,,,,0
+storage,vendor_or_derived,,,,data/audit/MTBLS6990_sample_native_20261101_v1,raw directory,,,,,,,,1,1,83669212,83681280,,,,,,,,,,,,,0
+storage,vendor_or_derived,,,,data/audit/MTBLS6990_second_date_metadata_20261101_v2,raw directory metadata,,,,,,,,3,3,159679,184320,,,,,,,,,,,,,0
+storage,vendor_or_derived,,,,data/audit/MTBLS6990_second_date_native_20261101_v1,raw directory,,,,,,,,3,3,185584567,185614336,,,,,,,,,,,,,0
+storage,paths,MTBLS8920,,,data/audit/MTBLS8920_pooled_qc_20261119_v1,mzXML,,,,,,,,14,14,169987400,170012672,,,,,,,,,,,,,0
+storage,paths,MTBLS8920,,,data/audit/MTBLS8920_pooled_quality_20261119_v1,mzXML,,,,,,,,14,14,169987400,170012672,,,,,,,,,,,,,0
+storage,vendor_or_derived,,,,data/audit/PDAC_interstudy_shared_mass_20261124_v1,raw directory metadata,,,,,,,,255,255,6786166,8355840,,,,,,,,,,,,,0
+storage,paths,ST000292,,,data/audit/ST000292_full_20261114_v3,mzXML,,,,,,,,105,105,5212204614,5212418048,,,,,,,,,,,,,0
+storage,paths,ST000552,,,data/audit/ST000552_full_20261114_v1,mzML,,,,,,,,77,77,4145062223,4145209344,,,,,,,,,,,,,0
+storage,paths,ST000552,,,data/audit/ST000552_pilot_20261114_v1,mzML,,,,,,,,3,3,167807274,167817216,,,,,,,,,,,,,0
+storage,paths,ST000919,,,data/audit/ST000919_full_20261114_v1,mzXML,,,,,,,,137,137,10141677698,10141949952,,,,,,,,,,,,,0
+storage,paths,ST000919,,,data/audit/ST000919_pilot_20261114_v1,mzXML,,,,,,,,3,3,224721326,224727040,,,,,,,,,,,,,0
+storage,vendor_or_derived,,,,data/audit/ST001099_plasma_tubes_20261119_v1,d directory,,,,,,,,12,12,79189447,79437824,,,,,,,,,,,,,0
+storage,vendor_or_derived,,,,data/audit/ST001099_plasma_tubes_donors23_20261119_v1,d directory,,,,,,,,12,12,147307299,147558400,,,,,,,,,,,,,0
+storage,vendor_or_derived,,,,data/audit/ST001814_cohort_conversion_20261025_v1,d directory,,,,,,,,36,36,561878973,562659328,,,,,,,,,,,,,0
+storage,vendor_or_derived,,,,data/audit/ST001814_cohort_conversion_20261025_v1,d directory metadata,,,,,,,,1,1,131445,135168,,,,,,,,,,,,,0
+storage,paths,ST001814,,,data/audit/ST001814_cohort_conversion_20261025_v1,mzML,,,,,,,,84,84,2501297200,2501476352,,,,,,,,,,,,,0
+storage,vendor_or_derived,,,,data/audit/ST001814_cohort_conversion_20261025_v2,d directory,,,,,,,,156,156,2673201564,2676854784,,,,,,,,,,,,,0
+storage,paths,ST001814,,,data/audit/ST001814_cohort_conversion_20261025_v2,mzML,,,,,,,,324,324,10499229120,10499887104,,,,,,,,,,,,,0
+storage,vendor_or_derived,,,,data/audit/ST001814_control_qc_probe_20261025,d directory,,,,,,,,4,4,69330571,69423104,,,,,,,,,,,,,0
+storage,paths,ST001814,,,data/audit/ST001814_encoding_probe_20261025,mzML,,,,,,,,4,4,127705330,127713280,,,,,,,,,,,,,0
+storage,vendor_or_derived,,,,data/audit/ST001814_raw_probe_20261025,d directory,,,,,,,,2,2,36300982,36487168,,,,,,,,,,,,,0
+storage,paths,ST001849,,,data/audit/ST001849_cross_method_pair_20261114_v1,mzML,,,,,,,,1,1,6625645,6627328,,,,,,,,,,,,,0
+storage,paths,ST001849,,,data/audit/ST001849_full_20261114_v1,mzML,,,,,,,,2792,2792,176879285570,176884961280,,,,,,,,,,,,,0
+storage,paths,ST001849,,,data/audit/ST001849_pilot_20261114_v1,mzML,,,,,,,,8,8,566701273,566722560,,,,,,,,,,,,,0
+storage,paths,ST002521,,,data/audit/ST002521_serum_cpu_20261123_v1,RAW file,,,,,,,,6,6,297795584,297795584,,,,,,,,,,,,,0
+storage,paths,ST002773,,,data/audit/ST002773_clinical_candidate_20261118_v1,RAW file,,,,,,,,6,6,327757174,327770112,,,,,,,,,,,,,0
+storage,paths,ST002773,,,data/audit/ST002773_clinical_candidate_20261118_v1,mzML,,,,,,,,6,6,887488016,887496704,,,,,,,,,,,,,0
+storage,paths,ST004826,,,data/audit/ST004826_full_20261114_v1,mzXML,,,,,,,,324,324,11062209022,11062890496,,,,,,,,,,,,,0
+storage,paths,ST004826,,,data/audit/ST004826_pilot_20261114_v1,mzXML,,,,,,,,6,6,210429179,210440192,,,,,,,,,,,,,0
+storage,paths,ST005219,,,data/audit/ST005219_pilot_20261114_v1,mzXML,,,,,,,,4,4,8957264,8962048,,,,,,,,,,,,,0
+storage,paths,ST005390,,,data/audit/ST005390_full_20261114_v1,mzML,,,,,,,,237,237,14176787379,14177288192,,,,,,,,,,,,,0
+storage,paths,ST005390,,,data/audit/ST005390_pilot_20261114_v2,mzML,,,,,,,,3,3,180396427,180400128,,,,,,,,,,,,,0
+storage,paths,MTBLS1041|MTBLS11656|MTBLS1183|MTBLS11996|MTBLS12705|MTBLS13589|MTBLS136|MTBLS1866|MTBLS1991|MTBLS2774|MTBLS315|MTBLS406,,,data/audit/acquisition_missingness_20261030_v1,mzML,,,,,,,,12,12,318982120,319012864,,,,,,,,,,,,,0
+storage,paths,MTBLS1041|MTBLS11656|MTBLS1183|MTBLS11996|MTBLS12705|MTBLS13589|MTBLS136|MTBLS1866|MTBLS1991|MTBLS2774|MTBLS315|MTBLS406,,,data/audit/acquisition_missingness_20261030_v2,mzML,,,,,,,,12,12,318982120,319012864,,,,,,,,,,,,,0
+storage,paths,ST003895,,,data/audit/blood_20261017,mzML,,,,,,,,2,2,45802158,45805568,,,,,,,,,,,,,0
+storage,paths,ST002858,,,data/audit/blood_20261017,mzXML,,,,,,,,4,4,129492669,129503232,,,,,,,,,,,,,0
+storage,paths,,,,data/audit/breast_lesion_profile_replay_20261123_v1,RAW file,,,,,,,,1,1,33554432,33554432,,,,,,,,,,,,,0
+storage,paths,ST002238,,,data/audit/c18neg_controls_recovery_20261031_v1,mzML,,,,,,,,29,29,20130584726,20130643968,,,,,,,,,,,,,0
+storage,paths,,,,data/audit/deflate64_20261017,mzML,,,,,,,,1,1,58030029,58032128,,,,,,,,,,,,,0
+storage,paths,,,,data/audit/encoder_speed_20261017,mzXML,,,,,,,,4,4,12614061,12619776,,,,,,,,,,,,,0
+storage,paths,,,,data/audit/local_dense_reference_20261026_v1,mzML,,,,,,,,2,2,5103364798,5103366144,,,,,,,,,,,,,0
+storage,paths,MTBLS417|MTBLS9118,,,data/audit/other_encoding_queue_20261030_v1,mzML,,,,,,,,14,12,879716839,879734784,,,,,,,,,,,,,2
+storage,paths,,,,data/audit/proton_cross_host_replay_20261025,mzML,,,,,,,,2,2,186979916,186986496,,,,,,,,,,,,,0
+storage,paths,,,,data/audit/proton_cross_host_replay_20261025_v2,mzML,,,,,,,,1,1,66064703,66068480,,,,,,,,,,,,,0
+storage,paths,,,,data/audit/public_blood_discovery_20261113_v1,mzXML,,,,,,,,2,2,17320572,17321984,,,,,,,,,,,,,0
+storage,paths,MTBLS93,,,data/audit/public_cpu_expansion_20261122_v1,CDF,,,,,,,,18,16,1615483664,1615486976,,,,,,,,,,,,,2
+storage,paths,MTBLS12186|MTBLS13634,,,data/audit/public_cpu_expansion_20261122_v1,RAW file,,,,,,,,20,14,2031748253,2031755264,,,,,,,,,,,,,6
+storage,paths,MTBLS12186,,,data/audit/public_cpu_expansion_20261122_v1,mzML,,,,,,,,2,2,160507035,160509952,,,,,,,,,,,,,0
+storage,paths,ST002183,,,data/audit/qc_blank_recovery_20261031_v1,mzML,,,,,,,,44,44,5656071266,5656154112,,,,,,,,,,,,,0
+storage,paths,MTBLS12058|MTBLS12576|MTBLS6039|MTBLS743,,,data/audit/quality_expansion_pilot_20261030_v1,mzML,,,,,,,,14,14,1670280234,1670307840,,,,,,,,,,,,,0
+storage,paths,MTBLS8735,,,data/audit/quality_expansion_pilot_20261030_v2,mzML,,,,,,,,2,2,121527954,121532416,,,,,,,,,,,,,0
+storage,paths,MTBLS12058|MTBLS12576|MTBLS6039,,,data/audit/quality_expansion_remaining_20261030_v1,mzML,,,,,,,,440,440,59495420042,59496316928,,,,,,,,,,,,,0
+storage,paths,,,,data/audit/rbf_column_cache_20261027_v1,mzXML,,,,,,,,1,1,12605915,12607488,,,,,,,,,,,,,0
+storage,paths,,,,data/audit/rbf_column_cache_high_scan_20261027_v1,mzML,,,,,,,,2,2,5369158825,5369163776,,,,,,,,,,,,,0
+storage,paths,,,,data/audit/rbf_fixed_point_encoder_20261026_v1,mzXML,,,,,,,,1,1,12605915,12607488,,,,,,,,,,,,,0
+storage,paths,,,,data/audit/released_intensity_check_20261025_v1,mzXML,,,,,,,,1,1,12746191,12746752,,,,,,,,,,,,,0
+storage,paths,,,,data/audit/same_RAW_centroid_20261118_v1,mzML,,,,,,,,45,45,1811220366,1811312640,,,,,,,,,,,,,0
+storage,paths,,,,data/audit/serum_20261017_discovery,mzML,,,,,,,,1,1,24399747,24399872,,,,,,,,,,,,,0
+storage,paths,MTBLS11232,,,data/audit/serum_20261017_discovery,mzXML,,,,,,,,2,2,25400154,25403392,,,,,,,,,,,,,0
+storage,paths,,,,data/audit/streamed_mzml_check_20261026_v1,mzXML,,,,,,,,1,1,12746191,12746752,,,,,,,,,,,,,0
+storage,paths,ST003780,,,data/audit/technical_controls_recovery_20261031_v1,mzML,,,,,,,,34,34,4930267408,4930347008,,,,,,,,,,,,,0
+storage,paths,MTBLS6732,,,data/audit/two_node_reference_20261029_v1,mzML,,,,,,,,1,1,13837961,13840384,,,,,,,,,,,,,0
+storage,paths,MTBLS6732,,,data/audit/two_node_reference_20261029_v3,mzML,,,,,,,,1,0,0,0,,,,,,,,,,,,,1
+storage,paths,ZENODO15409053,,,data/audit/zenodo15409053_PDAC_serum_external_20261124_v1,mzXML,,,,,,,,255,255,10927643325,10928214016,,,,,,,,,,,,,0
+storage,vendor_or_derived,,,,data/audit/zenodo15409053_PDAC_serum_external_20261124_v1,raw directory metadata,,,,,,,,253,253,3832436,5902336,,,,,,,,,,,,,0
+storage,paths,,,,data/encoded_full,mzML,,,,,,,,12,12,1171068210,1171091456,,,,,,,,,,,,,0
+storage,paths,MTBLS7776|MTBLS8920,,,data/full_mzml,mzML,,,,,,,,990,990,86023456129,86025490432,,,,,,,,,,,,,0
+storage,paths,,,,data/full_mzml,mzML.zst,,,,,,,,207,207,110566489767,110566899712,,,,,,,,,,,,,0
+storage,paths,MTBLS2319|MTBLS2542|MTBLS354|MTBLS6990,,,data/l1_mzml,mzML,,,,,,,,1884,1884,229452234068,229456146432,,,,,,,,,,,,,0
+storage,paths,ST002183|ST002238|ST002459|ST003780,,,data/native_sources_20261017,mzML,,,,,,,,1013,1013,387117152755,387119235072,,,,,,,,,,,,,0
+storage,paths,ST001930,,,data/native_sources_20261017,mzXML,,,,,,,,380,380,177342352787,177343115264,,,,,,,,,,,,,0
+storage,paths,,,,data/other,7z,,,,,,,,1,1,2594633348,2594635776,,,,,,,,,,,,,0
+storage,paths,,,,data/other,NPZ,,,,,,,,76068,76068,33549487128,33650049024,,,,,,,,,,,,,0
+storage,paths,,,,data/other,ZIP,,,,,,,,27,27,1949942370,1950003200,,,,,,,,,,,,,0
+storage,paths,MTBLS6039|MTBLS6990|MTBLS7776|MTBLS8920,,,data/pilot_mzml,mzML,,,,,,,,40,40,3130047046,3130138624,,,,,,,,,,,,,0
+storage,paths,,,,data/serum_20261016,NPZ,,,,,,,,109958,109958,48591337032,48920055808,,,,,,,,,,,,,0
+storage,paths,MTBLS12820,,,data/serum_20261016,mzML,,,,,,,,2,2,355368781,355373056,,,,,,,,,,,,,0
+storage,paths,,,,reports/other,NPZ,,,,,,,,26462,26462,63874142211,63928680448,,,,,,,,,,,,,0
+storage,paths,,,,reports/other,ZIP,,,,,,,,23,23,212260397,212303872,,,,,,,,,,,,,0
+storage,paths,,,,reports/phase0_baseline_20261226,NPZ,,,,,,,,17184,17184,28994077005,29030604800,,,,,,,,,,,,,0
+storage,paths,,,,reports/phase0_baseline_20261226/fm2_corpus_v1,RAW file,,,,,,,,151,151,17314221190,17314750464,,,,,,,,,,,,,0
+storage,paths,,,,reports/phase0_baseline_20261226/fm2_corpus_v1,mzML,,,,,,,,136,136,16810530518,16810885120,,,,,,,,,,,,,0
+storage,paths,,,,reports/phase0_baseline_20261226/m5_intake_v1,mzML,,,,,,,,10,10,2881231107,2881269760,,,,,,,,,,,,,0
+storage,paths,,,,reports/phase0_baseline_20261226/m5_intake_v1,mzXML,,,,,,,,2,2,234187348,234192896,,,,,,,,,,,,,0
+storage,paths,,,,reports/phase0_baseline_20261226/m5_spain_v1,mzML,,,,,,,,332,332,12018977206,12019679232,,,,,,,,,,,,,0
+storage,paths,,,,project,Parquet,,,,,,,,0,0,0,0,,,,,,,,,,,,,0
