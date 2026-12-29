@@ -1,0 +1,45 @@
+study,path_alias,provenance,mzml_paths,bytes,allocated_GB,first_mtime,last_mtime,admissible_new,reason
+MSV000087756,data/audit/MSV000087756_PDAC_serum_20261124_v1,local_original,36,2035283221,2.035331072,2026-11-24,2026-11-26,0,疾病评测对象
+MSV000093325,data/audit/MSV000093325_candidate_20261118_v1,local_original,1,53773393,0.053776384,2026-11-18,2026-11-18,0,极性视图共享文件，角色与受试者绑定不足
+MSV000093325,data/audit/MSV000093325_raw_fingerprint_20261119_v1,local_original,48,2581611717,2.581704704,2026-11-19,2026-11-19,0,极性视图共享文件，角色与受试者绑定不足
+MSV000097229,data/audit/MSV000097229_human_plasma_20261119_v2,local_original,4,121213499,0.121221120,2026-11-19,2026-11-19,0,疾病评测对象
+MTBLS10170,data/audit/MTBLS10170_QC_20261111_v1,local_original,8,3530971703,3.530989568,2026-11-11,2026-11-11,0,6 混池 QC + 2 转换桥接
+MTBLS10170,data/audit/MTBLS10170_cohort1500_QC_20261111_v1,local_original,276,224482825893,224.483414016,2026-11-11,2026-11-12,0,276 技术 QC 候选缺正式样本映射
+MTBLS10170,data/audit/MTBLS10170_full_QC_20261111_v1,local_original,10,6243184236,6.243209216,2026-11-11,2026-11-11,0,混池 QC，版本间合计重复 10 次
+MTBLS10170,data/audit/MTBLS10170_full_QC_20261111_v2,local_original,36,16532666164,16.532742144,2026-11-11,2026-11-11,0,混池 QC，版本间合计重复 10 次
+MTBLS10170,data/audit/MTBLS10170_published_case_20261111_v1,local_original,1,781977676,0.781979648,2026-11-11,2026-11-11,0,1 项旧回放，缺独立准入记录
+MTBLS10792,data/audit/MTBLS10792_QC_transfer_20261119_v1,local_original,36,617494091,0.617566208,2026-11-19,2026-11-19,0,5 混池 QC + 31 既定技术留出，独立身份未证实
+MTBLS12319,data/audit/MTBLS12319_QC_bridge_20261111_v1,local_original,8,96074597,0.096092160,2026-11-11,2026-11-11,0,质控、复转或方法核查，未证实新增独立人血
+MTBLS12319,data/audit/MTBLS12319_QC_profile_20261111_v1,local_original,8,1044331055,1.044344832,2026-11-11,2026-11-11,0,质控、复转或方法核查，未证实新增独立人血
+MTBLS15433,data/audit/MTBLS15433_conversion_20261025_v2,local_original,2,57787164,0.057790464,2026-10-25,2026-10-25,0,技术零件或混合来源，缺少可独立入训的完整绑定
+ST000552,data/audit/ST000552_full_20261114_v1,local_original,77,4145062223,4.145209344,2026-11-14,2026-11-14,0,已有训练或验证研究
+ST000552,data/audit/ST000552_pilot_20261114_v1,local_original,3,167807274,0.167817216,2026-11-14,2026-11-14,0,已有训练或验证研究
+ST001814,data/audit/ST001814_cohort_conversion_20261025_v1,local_original,84,2501297200,2.501476352,2026-10-25,2026-10-25,0,已有训练研究，完整件与预检/裁剪/重转交叠
+ST001814,data/audit/ST001814_cohort_conversion_20261025_v2,local_original,324,10499229120,10.499887104,2026-10-25,2026-10-25,0,已有训练研究，完整件与预检/裁剪/重转交叠
+ST001814,data/audit/ST001814_encoding_probe_20261025,local_original,4,127705330,0.127713280,2026-10-25,2026-10-25,0,已有训练研究，完整件与预检/裁剪/重转交叠
+ST001849,data/audit/ST001849_cross_method_pair_20261114_v1,local_original,1,6625645,0.006627328,2026-11-14,2026-11-14,0,已有训练或验证研究
+ST001849,data/audit/ST001849_full_20261114_v1,local_original,2792,176879285570,176.884961280,2026-11-14,2026-11-19,0,已有训练或验证研究
+ST001849,data/audit/ST001849_pilot_20261114_v1,local_original,8,566701273,0.566722560,2026-11-14,2026-11-14,0,已有训练或验证研究
+ST002773,data/audit/ST002773_clinical_candidate_20261118_v1,local_original,6,887488016,0.887496704,2026-11-18,2026-11-18,0,技术零件或混合来源，缺少可独立入训的完整绑定
+ST005390,data/audit/ST005390_full_20261114_v1,local_original,237,14176787379,14.177288192,2026-11-14,2026-11-14,0,已有训练或验证研究
+ST005390,data/audit/ST005390_pilot_20261114_v2,local_original,3,180396427,0.180400128,2026-11-14,2026-11-14,0,已有训练或验证研究
+MTBLS1041|MTBLS11656|MTBLS1183|MTBLS11996|MTBLS12705|MTBLS13589|MTBLS136|MTBLS1866|MTBLS1991|MTBLS2774|MTBLS315|MTBLS406,data/audit/acquisition_missingness_20261030_v1,local_original,12,318982120,0.319012864,2026-10-30,2026-10-30,0,质控、复转或方法核查，未证实新增独立人血
+MTBLS1041|MTBLS11656|MTBLS1183|MTBLS11996|MTBLS12705|MTBLS13589|MTBLS136|MTBLS1866|MTBLS1991|MTBLS2774|MTBLS315|MTBLS406,data/audit/acquisition_missingness_20261030_v2,local_original,12,318982120,0.319012864,2026-10-30,2026-10-30,0,质控、复转或方法核查，未证实新增独立人血
+ST003895,data/audit/blood_20261017,local_original,2,45802158,0.045805568,2026-10-17,2026-10-17,0,技术零件或混合来源，缺少可独立入训的完整绑定
+ST002238,data/audit/c18neg_controls_recovery_20261031_v1,local_original,29,20130584726,20.130643968,2026-10-31,2026-10-31,0,已有训练或验证研究
+unassigned,data/audit/deflate64_20261017,local_original,1,58030029,0.058032128,2026-10-17,2026-10-17,0,技术零件或混合来源，缺少可独立入训的完整绑定
+unassigned,data/audit/local_dense_reference_20261026_v1,local_original,2,5103364798,5.103366144,2026-10-26,2026-10-26,0,质控、复转或方法核查，未证实新增独立人血
+MTBLS417|MTBLS9118,data/audit/other_encoding_queue_20261030_v1,local_original,14,879716839,0.879734784,2026-10-30,2026-10-31,0,技术零件或混合来源，缺少可独立入训的完整绑定
+unassigned,data/audit/proton_cross_host_replay_20261025,local_original,2,186979916,0.186986496,2026-10-25,2026-10-25,0,质控、复转或方法核查，未证实新增独立人血
+unassigned,data/audit/proton_cross_host_replay_20261025_v2,local_original,1,66064703,0.066068480,2026-10-25,2026-10-25,0,质控、复转或方法核查，未证实新增独立人血
+MTBLS12186,data/audit/public_cpu_expansion_20261122_v1,local_original,2,160507035,0.160509952,2026-11-22,2026-11-22,0,技术零件或混合来源，缺少可独立入训的完整绑定
+ST002183,data/audit/qc_blank_recovery_20261031_v1,local_original,44,5656071266,5.656154112,2026-10-31,2026-10-31,0,已有训练或验证研究
+MTBLS12058|MTBLS12576|MTBLS6039|MTBLS743,data/audit/quality_expansion_pilot_20261030_v1,local_original,14,1670280234,1.670307840,2026-10-30,2026-10-30,0,技术零件或混合来源，缺少可独立入训的完整绑定
+MTBLS8735,data/audit/quality_expansion_pilot_20261030_v2,local_original,2,121527954,0.121532416,2026-10-30,2026-10-30,0,技术零件或混合来源，缺少可独立入训的完整绑定
+MTBLS12058|MTBLS12576|MTBLS6039,data/audit/quality_expansion_remaining_20261030_v1,local_original,440,59495420042,59.496316928,2026-10-30,2026-10-30,0,188 验证 + 96 和 156 训练，按原登记排除
+unassigned,data/audit/rbf_column_cache_high_scan_20261027_v1,local_original,2,5369158825,5.369163776,2026-10-27,2026-10-27,0,质控、复转或方法核查，未证实新增独立人血
+unassigned,data/audit/same_RAW_centroid_20261118_v1,local_original,45,1811220366,1.811312640,2026-11-18,2026-11-18,0,质控、复转或方法核查，未证实新增独立人血
+unassigned,data/audit/serum_20261017_discovery,local_original,1,24399747,0.024399872,2026-07-20,2026-07-20,0,技术零件或混合来源，缺少可独立入训的完整绑定
+ST003780,data/audit/technical_controls_recovery_20261031_v1,local_original,34,4930267408,4.930347008,2026-10-31,2026-10-31,0,已有训练或验证研究
+MTBLS6732,data/audit/two_node_reference_20261029_v1,local_original,1,13837961,0.013840384,2026-10-29,2026-10-29,0,质控、复转或方法核查，未证实新增独立人血
+MTBLS6732,data/audit/two_node_reference_20261029_v3,local_original,1,0,0.000000000,2026-10-29,2026-10-29,0,质控、复转或方法核查，未证实新增独立人血
